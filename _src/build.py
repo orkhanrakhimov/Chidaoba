@@ -18,7 +18,7 @@ WA_SHOW = "+995 595 606 670"
 WA = "https://wa.me/" + WA_NUM + "?text=" + "Hi%20CHIDAOBA%2C%20"
 UNESCO = "https://ich.unesco.org/en/RL/chidaoba-wrestling-in-georgia-01371"
 
-NAV = [("/", "Home"), ("/culture/", "Our story"), ("/camps/", "Camps &amp; Events"),
+NAV = [("/", "Home"), ("/culture/", "Our story"), ("/camps/", "Camps"),
        ("/georgia/", "Why Georgia"), ("/shop/", "Shop")]
 
 def hero_draw():
@@ -170,7 +170,7 @@ def footer(path=""):
     <div class="foot-grid">
       {news}
       <nav class="foot-col" aria-label="Explore"><h3>Explore</h3><ul>
-        <li><a href="/culture/">Our story</a></li><li><a href="/camps/">Camps &amp; Events</a></li><li><a href="/camps/bjj-grappling-georgia/">BJJ and grappling camps</a></li><li><a href="/camps/wrestling-georgia/">Wrestling camps</a></li><li><a href="/camps/judo-georgia/">Judo camps</a></li><li><a href="/camps/prepare/">Before you go</a></li>
+        <li><a href="/culture/">Our story</a></li><li><a href="/camps/">Camps</a></li><li><a href="/camps/bjj-grappling-georgia/">BJJ and grappling camps</a></li><li><a href="/camps/wrestling-georgia/">Wrestling camps</a></li><li><a href="/camps/judo-georgia/">Judo camps</a></li><li><a href="/camps/prepare/">Before you go</a></li>
         <li><a href="/georgia/">Why Georgia</a></li><li><a href="/shop/">Shop</a></li></ul></nav>
       <div class="foot-col"><h3>Connect</h3>{socials()}<ul style="margin-top:22px"><li><a href="/contact/">Contact</a></li></ul></div>
       <div class="foot-col"><h3>Legal</h3><ul><li><a href="/privacy/">Privacy</a></li></ul></div>
@@ -187,7 +187,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "104"
+ASSET_V = "106"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -212,6 +212,14 @@ CATS = ["Training Camps", "Wrestling Seminars", "BJJ / No-Gi Camps",
 JCATS = ["Heritage", "Wrestling", "Grappling", "Training", "Athletes", "Culture", "Interviews"]
 
 # ------------------------------------------------------------------ home
+def door_art():
+    from shop_art import art
+    out = ""
+    for name in ("BJJ gi", "Wrestling singlet", "Rashguard, long sleeve"):
+        p = next(x for x in PRODUCTS if x[0] == name)
+        out += f'<span class="da">{art(p[8], p[6][0])}</span>'
+    return out
+
 def home_picks():
     from shop_art import art
     picks = [("BJJ gi", "bjj"), ("Rashguard, long sleeve", "train"), ("Wrestling singlet", "wrestling"), ("Judogi", "judo")]
@@ -230,10 +238,18 @@ def home():
   <div class="wrap">
     <div>
       <h1 id="hero-title" class="display h-xl"><span class="ln"><span>A culture</span></span><span class="ln"><span>that moves<span class="dot">.</span></span></span></h1>
-      <p class="lead soft fade-load">Born in Georgia, CHIDAOBA brings wrestling heritage into modern grappling culture through training camps, apparel and a growing community of athletes.</p>
-      <div class="ctas fade-load">
-        <a class="btn btn-primary" href="/camps/">Explore camps {arrow()}</a>
-        <a class="btn btn-ghost" href="/shop/">Shop {arrow()}</a>
+      <p class="lead soft fade-load">Training camps in Georgia and gear for wrestling, BJJ and judo.</p>
+      <div class="doors fade-load">
+        <a class="door door-camps" href="/camps/">
+          <img src="/assets/venues/mulakhi/training-hall.webp" srcset="/assets/venues/mulakhi/training-hall-sm.webp 800w, /assets/venues/mulakhi/training-hall.webp 1600w" sizes="(max-width:800px) 100vw, 46vw" alt="" fetchpriority="high" decoding="async">
+          <span class="door-txt"><b>Camps</b><span>Train in the mountains of Georgia with local coaches.</span></span>
+          <span class="door-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        </a>
+        <a class="door door-shop" href="/shop/">
+          <span class="door-art" aria-hidden="true">{door_art()}</span>
+          <span class="door-txt"><b>Shop</b><span>Gis, singlets, judogi and training wear. Order on WhatsApp.</span></span>
+          <span class="door-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        </a>
       </div>
     </div>
   </div>
@@ -273,7 +289,7 @@ def home():
         <p class="body soft">We are preparing our first training camps and experiences in Georgia. Dates, coaches, locations and registration will be published here first.</p>
         <ul class="chips"><li>BJJ &amp; grappling</li><li>Wrestling</li><li>Judo</li></ul>
         <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
-          <a class="btn btn-primary" href="/camps/">Explore camps &amp; events {arrow()}</a>
+          <a class="btn btn-primary" href="/camps/">Explore camps {arrow()}</a>
           <a class="btn btn-ghost" href="/camps/#notify">Get dates by email {arrow()}</a>
         </div>
       </div>
@@ -282,10 +298,21 @@ def home():
 </section>
 
 <section class="section light home-shop" aria-labelledby="drop-title">
-  <div class="wrap home-shop-band reveal">
-    <h2 id="drop-title" class="display h-md">Shop</h2>
-    <p class="body muted">Gis, training wear and gear for adults and kids. Order on WhatsApp.</p>
-    <a class="btn btn-primary" href="/shop/">View the shop {arrow()}</a>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="drop-title" class="display h-lg reveal">Shop</h2>
+      <p class="body muted reveal">Gis, singlets, judogi, training wear and gear for men, women and kids. Choose your size and colour, then order on WhatsApp.</p>
+    </div>
+    <div class="hpicks stagger">{home_picks()}</div>
+    <div class="home-shop-foot reveal">
+      <ul class="hs-cats">
+        <li><a href="/shop/?sport=bjj">BJJ &amp; grappling</a></li>
+        <li><a href="/shop/?sport=wrestling">Wrestling</a></li>
+        <li><a href="/shop/?sport=judo">Judo</a></li>
+        <li><a href="/shop/?sport=train">Training wear</a></li>
+      </ul>
+      <a class="btn btn-primary" href="/shop/">View the shop {arrow()}</a>
+    </div>
   </div>
 </section>
 

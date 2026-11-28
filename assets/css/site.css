@@ -2327,3 +2327,36 @@ p,li,dd,.body,label span{text-wrap:pretty}
 /* camp links written into the page for search engines; the camp script replaces them with full cards */
 .camp-pre{display:block;padding:26px 28px;border-radius:var(--r-card,18px);background:#181818;color:#FFFFFF;text-decoration:none}
 .camp-pre .body{margin:10px 0 14px;color:#C6C6C6}
+
+/* ===== home: two doors (camps, shop) on the first screen, and the shop section with products ===== */
+.hero:has(.doors) h1.h-xl{font-size:clamp(40px,6.6vw,108px)}
+.hero .lead{color:#fff}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.door{position:relative;display:flex;align-items:flex-end;min-height:clamp(230px,40vh,420px);border-radius:var(--r-card);overflow:hidden;text-decoration:none;color:#fff;background:#181818;isolation:isolate}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.door-camps::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.42)}
+.door-shop{background:#F2F2F2;color:#0A0A0A}
+.door-art{position:absolute;left:0;right:0;top:0;height:64%;display:flex;justify-content:center;align-items:center;gap:3%;padding:5% 22% 0 8%;z-index:-1;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.da{flex:1 1 0;max-width:150px}.da svg{width:100%;height:auto;display:block}
+.door-art .part .f{fill:var(--pc);stroke:#0A0A0A;stroke-width:2.4;stroke-linejoin:round}
+.door-art .part .d{fill:none;stroke:var(--pd);stroke-width:2;stroke-linecap:round}
+.door-art .part .belt{fill:#0A0A0A}
+.door-txt{display:flex;flex-direction:column;gap:8px;padding:26px 96px 26px 28px}
+.door-txt b{font-weight:900;font-size:clamp(30px,3.2vw,48px);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+.door-txt span{font-size:16px;line-height:1.45;max-width:28em}
+.door-go{position:absolute;right:22px;bottom:24px;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .25s ease}
+.door-go svg,.door-go .arr{width:18px;height:18px}
+.door:hover .door-go,.door:focus-visible .door-go{transform:translateX(5px)}
+.door:hover img,.door:hover .door-art{transform:scale(1.04)}
+.door:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (max-width:760px){.doors{grid-template-columns:1fr;gap:12px;margin-top:28px}.door{min-height:190px}.door-txt{padding:20px 84px 20px 20px}.door-txt b{font-size:30px}.door-go{right:18px;bottom:20px;width:46px;height:46px}.door-art{padding:16px 26% 0 4%;height:52%}.da{max-width:84px}}
+@media (prefers-reduced-motion:reduce){.door img,.door-art,.door-go{transition:none}}
+.home-shop .sec-head{margin-bottom:clamp(28px,4vw,48px)}
+.hpicks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hpick b{font-size:18px;margin-top:4px}.hpick span{font-size:15px}
+.home-shop-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px}
+.hs-cats{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.hs-cats a{display:inline-flex;padding:12px 18px;border-radius:999px;background:#F2F2F2;color:#0A0A0A;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.hs-cats a:hover,.hs-cats a:focus-visible{background:#0A0A0A;color:#fff}
+@media (max-width:760px){.hpicks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-shop-foot{flex-direction:column;align-items:flex-start}}
+@media (max-width:760px){.door-shop{flex-direction:column;align-items:stretch;justify-content:flex-end}.door-shop .door-art{position:static;height:auto;padding:20px 20px 0;justify-content:flex-start;gap:14px}.door-shop .da{max-width:76px}}
