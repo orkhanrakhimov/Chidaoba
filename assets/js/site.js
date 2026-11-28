@@ -311,10 +311,10 @@ document.addEventListener('click', function (ev) {
       void s.getBoundingClientRect();
     }
     s.style.transition = ''; s.style.transform = '';
-    setTimeout(function () { s.classList.add('drawn'); s.classList.remove('go'); root.classList.remove('op-out'); watch(); lean(); }, 1500);
+    setTimeout(function () { s.classList.add('drawn'); s.classList.remove('go'); root.classList.remove('op-out'); watch(); lean(); }, 900);
   }
   play();
-  setTimeout(finish, 2350);
+  setTimeout(finish, 1450);
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, finish, { once: true, passive: true }); });
 })();
 

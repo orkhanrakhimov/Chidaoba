@@ -84,12 +84,13 @@
         '<p class="body soft">' + (KA ? 'დაგვიტოვეთ თქვენი მონაცემები და რეგისტრაციის გახსნისას პირველს მოგწერთ.' : 'Leave your details and we write to you first when registration opens.') + '</p>' +
         '<div class="row-btns"><a class="btn btn-primary" href="' + lk + '">' + (KA ? 'მაინტერესებს' : 'I am interested') + '</a></div></div>';
     };
-    sc.innerHTML = '<p class="body soft loading">' + (KA ? 'იტვირთება…' : 'Loading camps…') + '</p>';
+    var scPre = sc.querySelector('.camp-pre') ? sc.innerHTML : '';
+    if (!scPre) sc.innerHTML = '<p class="body soft loading">' + (KA ? 'იტვირთება…' : 'Loading camps…') + '</p>';
     H.api.listCamps().then(function (c) {
       var up = (c || []).map(loc).filter(function (x) { return x.discipline === sc.dataset.sport && x.status !== 'completed'; });
       if (!up.length) return spIntro();
       sc.innerHTML = up.map(card).join('');
-    }).catch(spIntro);
+    }).catch(function () { if (scPre) sc.innerHTML = scPre; else spIntro(); });
   }
   var list = $('#camp-list');
   if (list) {
@@ -109,7 +110,8 @@
       }
       list.innerHTML = up.map(card).join('') + (past.length ? '<p class="label muted past-label">Past camps</p>' + past.map(card).join('') : '');
     }
-    list.innerHTML = '<p class="body soft loading">Loading camps…</p>';
+    var preHtml = list.innerHTML;   // camps written into the page by the build: kept if the live list cannot be loaded
+    if (!list.querySelector('a, article')) list.innerHTML = '<p class="body soft loading">Loading camps…</p>';
     function fillInterest() {
       var sel = document.getElementById('ci-camp'); if (!sel) return;
       var want = new URLSearchParams(location.search).get('camp'), wantI = new URLSearchParams(location.search).get('interest');
@@ -143,7 +145,7 @@
       render(k);
     }
     H.api.listCamps().then(function (c) { all = (c || []).map(loc); counts(); fillInterest(); showTabs(); pick(start && document.querySelector('.disc-tabs [data-f="' + start + '"]') ? start : 'all'); })
-      .catch(function () { list.innerHTML = '<p class="body soft">Camps could not be loaded. Please refresh, or message us on WhatsApp.</p>'; });
+      .catch(function () { list.innerHTML = /camp-pre/.test(preHtml) ? preHtml : '<p class="body soft">Camps could not be loaded. Please refresh, or message us on WhatsApp.</p>'; });
     tabs.forEach(function (t) {
       t.addEventListener('click', function () {
         pick(t.dataset.f);
@@ -263,7 +265,7 @@
   var slug = window.CHD_CAMP_SLUG || new URLSearchParams(location.search).get('c');
   if (!slug) { notFound(); return; }
   H.api.getCamp(slug).then(function (c) { if (!c) return notFound(); renderCamp(loc(c)); })
-    .catch(function () { root.innerHTML = '<div class="wrap section"><p class="body">This camp could not be loaded. Please refresh.</p></div>'; });
+    .catch(function () { if (!root.querySelector('h1')) root.innerHTML = '<div class="wrap section"><p class="body">This camp could not be loaded. Please refresh.</p></div>'; });
 
   function notFound() {
     root.innerHTML = '<section class="page-hero dark"><div class="wrap">' +

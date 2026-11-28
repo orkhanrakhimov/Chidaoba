@@ -443,10 +443,10 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .cx-hero .wrap { padding-top: 96px; padding-bottom: clamp(40px, 7vh, 80px); position: relative; z-index: 2; }
 .cx-hero h1 { font-size: clamp(52px, 10.2vw, 168px); margin-top: 28px; }
 .ln { display: block; overflow: hidden; padding-bottom: .04em; }
-.ln > span { display: block; transform: translateY(105%); transition: transform 1.1s cubic-bezier(.2,.75,.15,1); }
+.ln > span { display: block; transform: translateY(105%); transition: transform .8s cubic-bezier(.2,.75,.15,1); }
 .loaded .ln > span { transform: none; }
 .ln:nth-child(2) > span { transition-delay: .12s; } .ln:nth-child(3) > span { transition-delay: .24s; } .ln:nth-child(4) > span { transition-delay: .36s; }
-.fade-load { opacity: 0; transform: translateY(14px); transition: opacity 1s ease .55s, transform 1s ease .55s; }
+.fade-load { opacity: 0; transform: translateY(14px); transition: opacity .7s ease .3s, transform .7s ease .3s; }
 .loaded .fade-load { opacity: 1; transform: none; }
 .cx-hero .lead { max-width: 36em; margin-top: 36px; }
 .cx-hero-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: clamp(48px, 8vh, 96px); padding-top: 20px; border-top: 1px solid var(--carbon-line); }
@@ -464,7 +464,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .scrub-item { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: start; }
 .scrub-item .n { font-size: 12px; font-weight: 600; letter-spacing: .2em; color: var(--red); padding-top: .8em; }
 .scrub { font-weight: 700; font-size: clamp(30px, 4.1vw, 62px); line-height: 1.12; letter-spacing: -.025em; max-width: 20ch; }
-.scrub .w { opacity: .14; transition: opacity .35s ease; }
+.scrub .w { opacity: .3; transition: opacity .35s ease; }
 .scrub .w.on { opacity: 1; }
 .scrub-src { grid-column: 2; margin-top: -8px; font-size: 12px; letter-spacing: .08em; color: var(--sand); }
 @media (max-width: 700px) { .scrub-item { grid-template-columns: 1fr; gap: 12px; } .scrub-src { grid-column: 1; } .scrub .n { padding-top: 0; } }
@@ -2170,11 +2170,11 @@ html[lang="ka"] .link.link-go{font-size:17px!important}
 .hero-draw .hs-s{stroke:#202020;stroke-width:150;stroke-dasharray:1;stroke-dashoffset:1}
 .hero-draw .hs-p{stroke:var(--red);stroke-width:150;stroke-dasharray:.035 1;stroke-dashoffset:.035;opacity:0}
 .hero-draw .hs-full{fill:#202020;opacity:0}
-.hero-draw.go .hs-s.hs-1{animation:hs-draw 1s cubic-bezier(.6,0,.3,1) .25s forwards}
-.hero-draw.go .hs-s.hs-2{animation:hs-draw 1.5s cubic-bezier(.6,0,.3,1) 1.05s forwards}
-.hero-draw.go .hs-p.hs-1{animation:hs-pen 1s cubic-bezier(.6,0,.3,1) .25s forwards}
-.hero-draw.go .hs-p.hs-2{animation:hs-pen 1.5s cubic-bezier(.6,0,.3,1) 1.05s forwards}
-.hero-draw.go .hs-full{animation:hs-in .25s linear 2.55s forwards}
+.hero-draw.go .hs-s.hs-1{animation:hs-draw .55s cubic-bezier(.6,0,.3,1) .1s forwards}
+.hero-draw.go .hs-s.hs-2{animation:hs-draw .8s cubic-bezier(.6,0,.3,1) .55s forwards}
+.hero-draw.go .hs-p.hs-1{animation:hs-pen .55s cubic-bezier(.6,0,.3,1) .1s forwards}
+.hero-draw.go .hs-p.hs-2{animation:hs-pen .8s cubic-bezier(.6,0,.3,1) .55s forwards}
+.hero-draw.go .hs-full{animation:hs-in .2s linear 1.35s forwards}
 @keyframes hs-draw{to{stroke-dashoffset:0}}
 @keyframes hs-pen{0%{stroke-dashoffset:.035;opacity:1}92%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
 @keyframes hs-in{to{opacity:1}}
@@ -2223,11 +2223,11 @@ html.op-in body{overflow:hidden}
 html.op-in .hero-sym.hero-draw{z-index:5;left:50%;top:calc(50svh - var(--head));right:auto;bottom:auto;height:min(58svh,96vw);transform:translate(-50%,-50%);transition:none}
 html.op-in .hero-draw .hs-s{stroke:var(--chalk)}
 html.op-in .hero-draw .hs-full{fill:var(--chalk)}
-html.op-in .hero-draw.go .hs-s.hs-1{animation-duration:.8s;animation-delay:.2s}
-html.op-in .hero-draw.go .hs-p.hs-1{animation-duration:.8s;animation-delay:.2s}
-html.op-in .hero-draw.go .hs-s.hs-2{animation-duration:1.15s;animation-delay:.85s}
-html.op-in .hero-draw.go .hs-p.hs-2{animation-duration:1.15s;animation-delay:.85s}
-html.op-in .hero-draw.go .hs-full{animation-delay:2.02s;animation-duration:.2s}
+html.op-in .hero-draw.go .hs-s.hs-1{animation-duration:.5s;animation-delay:.1s}
+html.op-in .hero-draw.go .hs-p.hs-1{animation-duration:.5s;animation-delay:.1s}
+html.op-in .hero-draw.go .hs-s.hs-2{animation-duration:.7s;animation-delay:.55s}
+html.op-in .hero-draw.go .hs-p.hs-2{animation-duration:.7s;animation-delay:.55s}
+html.op-in .hero-draw.go .hs-full{animation-delay:1.2s;animation-duration:.2s}
 html.op-out .hero-draw{transition:transform 1.1s cubic-bezier(.65,0,.2,1)}
 html.op-out .hero-draw .hs-s{stroke:#202020;transition:stroke 1.1s ease}
 html.op-out .hero-draw .hs-full{fill:#202020;opacity:1;transition:fill 1.1s ease}
