@@ -284,7 +284,7 @@
   bagd.addEventListener('click', function (ev) { if (ev.target === bagd) closeBag(); });
   $('#bag-clear').addEventListener('click', function () { save([]); renderBag(); });
   $$('.site-head .bag').forEach(function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); openBag(); }); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { if (!pv.hidden) close(); else if (!bagd.hidden) closeBag(); } });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { if (!pv.hidden) close(); else if (fitd && !fitd.hidden) closeFit(); else if (!bagd.hidden) closeBag(); } });
 
   // ---------- products from the database (edited in the admin panel) ----------
   var BADGE = { men: T('Men', 'მამაკაცები'), women: T('Women', 'ქალები'), adult: T('Unisex', 'უნისექსი'), kids: T('Kids', 'ბავშვები') };
@@ -378,7 +378,27 @@
       $('#ff-h').placeholder = fw === 'kids' ? '130' : (fw === 'women' ? '165' : '175'); $('#ff-w').placeholder = fw === 'kids' ? '28' : (fw === 'women' ? '60' : '75');
       runFit();
     }); });
-    $('#fitter-out').addEventListener('click', function (ev) { var b = ev.target.closest('.fit-go'); if (b) open(b.dataset.pid, b.dataset.size); });
+    $('#fitter-out').addEventListener('click', function (ev) { var b = ev.target.closest('.fit-go'); if (b) { closeFit(true); open(b.dataset.pid, b.dataset.size); } });
+  }
+  // the size finder opens as a window from the "Find my gi size" and "My size" buttons
+  var fitd = $('#fitd'), fitLast = null;
+  function openFit() {
+    if (!fitd) return; fitLast = document.activeElement;
+    fitd.hidden = false; document.body.classList.add('modal-open');
+    try { history.replaceState(null, '', location.pathname + location.search + '#fit'); } catch (e) { }
+    setTimeout(function () { $('#ff-h').focus(); }, 30);
+    if (window.CHD_TRACK) window.CHD_TRACK('size_finder_open', '');
+  }
+  function closeFit(keepFocus) {
+    if (!fitd || fitd.hidden) return;
+    fitd.hidden = true; document.body.classList.remove('modal-open');
+    try { if (location.hash === '#fit') history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    if (!keepFocus && fitLast) fitLast.focus();
+  }
+  $$('[data-open-fit]').forEach(function (b) { b.addEventListener('click', openFit); });
+  if (fitd) {
+    $('#fitd-x').addEventListener('click', function () { closeFit(); });
+    fitd.addEventListener('click', function (ev) { if (ev.target === fitd) closeFit(); });
   }
   if ($('#bagbar-open')) $('#bagbar-open').addEventListener('click', function () { openBag(); });
   if ($('#bagbar-send')) $('#bagbar-send').addEventListener('click', function () { if (window.CHD_TRACK) window.CHD_TRACK('order', load().length + ' items, bar'); });
@@ -391,5 +411,5 @@
   if (au && AUD.hasOwnProperty(au)) state.aud = au;
   apply(); count();
   var h = location.hash.slice(1);
-  loadLive().then(function () { if (h === 'bag') openBag(); else if (P[h]) open(h); });
+  loadLive().then(function () { if (h === 'bag') openBag(); else if (h === 'fit') openFit(); else if (P[h]) open(h); });
 })();

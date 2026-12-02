@@ -187,7 +187,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "109"
+ASSET_V = "110"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -1047,7 +1047,7 @@ def shop():
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Shop</span></span></h1>
     <p class="lead soft fade-load">Gis, fight wear, gear and clothing for BJJ, wrestling and judo. Choose your size, add to your bag and send the order on WhatsApp. No online payment.</p>
-    <p class="shop-q-l fade-load">Who are you shopping for? <a class="link shop-fit-link" href="#fit">Find my gi size</a></p>
+    <p class="shop-q-l fade-load">Who are you shopping for? <button type="button" class="shop-fit-link" data-open-fit>Find my gi size</button></p>
     <div class="who fade-load">{who}</div>
   </div>
 </section>
@@ -1055,27 +1055,11 @@ def shop():
   <div class="shop-tabs" role="group" aria-label="Sport">{tabs}</div>
   <div class="sbar-tools">
     <label class="who-sel"><span class="sr-only">Who for</span><select id="shop-who"><option value="all">Everyone</option><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option></select></label>
+    <button type="button" class="sbar-fit" data-open-fit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/></svg><span>My size</span></button>
     <button type="button" class="sbar-ic" id="search-open" aria-label="Search">{SEARCH}</button>
   </div>
   <div class="sbar-search" id="sbar-search" hidden>{SEARCH}<input type="search" id="shop-q" placeholder="Search the shop" aria-label="Search the shop"><button type="button" class="sbar-x" id="search-close" aria-label="Close search">×</button></div>
 </div></div>
-<section class="section light fitter-sec" id="fit" aria-labelledby="fit-title"><div class="wrap">
-  <div class="fitter">
-    <div class="fitter-head"><h2 class="display h-md" id="fit-title">Find my gi size</h2>
-      <p class="body">Enter your height and weight. We show your size for a BJJ gi, a judogi, a belt and tops, and you can open the product with that size already chosen.</p></div>
-    <form class="fitter-form" id="fitter" novalidate>
-      <div class="fitter-who" role="group" aria-label="Who is it for">
-        <button type="button" data-fw="men" aria-pressed="true">Men</button><button type="button" data-fw="women" aria-pressed="false">Women</button><button type="button" data-fw="kids" aria-pressed="false">Kids</button>
-      </div>
-      <div class="fitter-in">
-        <label><span>Height</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-h" min="90" max="220" placeholder="175" aria-describedby="ff-hint"><i>cm</i></span></label>
-        <label><span>Weight</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-w" min="12" max="160" placeholder="75" aria-describedby="ff-hint"><i>kg</i></span></label>
-      </div>
-      <p class="note" id="ff-hint">Height 90 to 220 cm, weight 12 to 160 kg. Sizes are approximate; between two sizes, take the larger one.</p>
-    </form>
-    <div class="fitter-out" id="fitter-out" aria-live="polite"><p class="fitter-empty">Your sizes will appear here.</p></div>
-  </div>
-</div></section>
 <section class="section light shop-main all-view" id="shop-main"><div class="wrap">
   <div class="shop-status"><p class="shop-count" id="shop-count" aria-live="polite"></p><button type="button" class="shop-reset" id="shop-reset" hidden>Clear filters</button>
     <p class="shop-how-s">Choose items and sizes, send your bag on WhatsApp, and we confirm price, stock and delivery.</p></div>
@@ -1098,6 +1082,24 @@ def shop():
     <div class="pv-group pv-qty"><p class="pv-l">Quantity</p><div class="stepper"><button type="button" data-q="-1" aria-label="Less">−</button><output id="pv-q">1</output><button type="button" data-q="1" aria-label="More">+</button></div></div>
     <div class="pv-act"><button type="button" class="btn btn-primary" id="pv-add">Add to bag</button><a class="btn btn-ghost" id="pv-wa" href="#" rel="noopener">Order this on WhatsApp</a></div>
     <p class="note" id="pv-msg" aria-live="polite"></p>
+  </div>
+</div></div>
+<div class="fitd" id="fitd" hidden role="dialog" aria-modal="true" aria-labelledby="fit-title"><div class="fitd-box">
+  <button type="button" class="pv-x fitd-x" id="fitd-x" aria-label="Close">×</button>
+  <div class="fitter">
+    <div class="fitter-head"><h2 class="display h-md" id="fit-title">Find my gi size</h2>
+      <p class="body">Enter your height and weight. We show your size for a BJJ gi, a judogi, a belt and tops, and you can open the product with that size already chosen.</p></div>
+    <form class="fitter-form" id="fitter" novalidate>
+      <div class="fitter-who" role="group" aria-label="Who is it for">
+        <button type="button" data-fw="men" aria-pressed="true">Men</button><button type="button" data-fw="women" aria-pressed="false">Women</button><button type="button" data-fw="kids" aria-pressed="false">Kids</button>
+      </div>
+      <div class="fitter-in">
+        <label><span>Height</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-h" min="90" max="220" placeholder="175" aria-describedby="ff-hint"><i>cm</i></span></label>
+        <label><span>Weight</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-w" min="12" max="160" placeholder="75" aria-describedby="ff-hint"><i>kg</i></span></label>
+      </div>
+      <p class="note" id="ff-hint">Height 90 to 220 cm, weight 12 to 160 kg. Sizes are approximate; between two sizes, take the larger one.</p>
+    </form>
+    <div class="fitter-out" id="fitter-out" aria-live="polite"><p class="fitter-empty">Your sizes will appear here.</p></div>
   </div>
 </div></div>
 <aside class="bagd" id="bagd" hidden aria-label="Bag"><div class="bagd-box">

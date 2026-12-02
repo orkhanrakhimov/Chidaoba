@@ -27,7 +27,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://tptxyvslbdkyypkmemig.supabase.co" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=109">
+<link rel="stylesheet" href="/assets/css/site.css?v=110">
 <link rel="alternate" hreflang="en" href="https://chidaoba.com/shop/">
 <link rel="alternate" hreflang="ka" href="https://chidaoba.com/ka/shop/">
 <link rel="alternate" hreflang="x-default" href="https://chidaoba.com/shop/">
@@ -55,7 +55,7 @@
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Shop</span></span></h1>
     <p class="lead soft fade-load">Gis, fight wear, gear and clothing for BJJ, wrestling and judo. Choose your size, add to your bag and send the order on WhatsApp. No online payment.</p>
-    <p class="shop-q-l fade-load">Who are you shopping for? <a class="link shop-fit-link" href="#fit">Find my gi size</a></p>
+    <p class="shop-q-l fade-load">Who are you shopping for? <button type="button" class="shop-fit-link" data-open-fit>Find my gi size</button></p>
     <div class="who fade-load"><button type="button" class="who-btn" data-who="men"><b>Men</b><span>Gis, rashguards, shorts and more</span></button><button type="button" class="who-btn" data-who="women"><b>Women</b><span>Cut and sized for women</span></button><button type="button" class="who-btn" data-who="kids"><b>Kids</b><span>Ages 4 to 13, kids' sizes</span></button></div>
   </div>
 </section>
@@ -63,27 +63,11 @@
   <div class="shop-tabs" role="group" aria-label="Sport"><button type="button" data-sport="all" aria-pressed="true">All</button><button type="button" data-sport="bjj" aria-pressed="false">BJJ &amp; Grappling</button><button type="button" data-sport="wrestling" aria-pressed="false">Wrestling</button><button type="button" data-sport="judo" aria-pressed="false">Judo</button><button type="button" data-sport="train" aria-pressed="false">Training wear</button><button type="button" data-sport="gear" aria-pressed="false">Gear</button><button type="button" data-sport="lifestyle" aria-pressed="false">Clothing</button></div>
   <div class="sbar-tools">
     <label class="who-sel"><span class="sr-only">Who for</span><select id="shop-who"><option value="all">Everyone</option><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option></select></label>
+    <button type="button" class="sbar-fit" data-open-fit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/></svg><span>My size</span></button>
     <button type="button" class="sbar-ic" id="search-open" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
   </div>
   <div class="sbar-search" id="sbar-search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="shop-q" placeholder="Search the shop" aria-label="Search the shop"><button type="button" class="sbar-x" id="search-close" aria-label="Close search">×</button></div>
 </div></div>
-<section class="section light fitter-sec" id="fit" aria-labelledby="fit-title"><div class="wrap">
-  <div class="fitter">
-    <div class="fitter-head"><h2 class="display h-md" id="fit-title">Find my gi size</h2>
-      <p class="body">Enter your height and weight. We show your size for a BJJ gi, a judogi, a belt and tops, and you can open the product with that size already chosen.</p></div>
-    <form class="fitter-form" id="fitter" novalidate>
-      <div class="fitter-who" role="group" aria-label="Who is it for">
-        <button type="button" data-fw="men" aria-pressed="true">Men</button><button type="button" data-fw="women" aria-pressed="false">Women</button><button type="button" data-fw="kids" aria-pressed="false">Kids</button>
-      </div>
-      <div class="fitter-in">
-        <label><span>Height</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-h" min="90" max="220" placeholder="175" aria-describedby="ff-hint"><i>cm</i></span></label>
-        <label><span>Weight</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-w" min="12" max="160" placeholder="75" aria-describedby="ff-hint"><i>kg</i></span></label>
-      </div>
-      <p class="note" id="ff-hint">Height 90 to 220 cm, weight 12 to 160 kg. Sizes are approximate; between two sizes, take the larger one.</p>
-    </form>
-    <div class="fitter-out" id="fitter-out" aria-live="polite"><p class="fitter-empty">Your sizes will appear here.</p></div>
-  </div>
-</div></section>
 <section class="section light shop-main all-view" id="shop-main"><div class="wrap">
   <div class="shop-status"><p class="shop-count" id="shop-count" aria-live="polite"></p><button type="button" class="shop-reset" id="shop-reset" hidden>Clear filters</button>
     <p class="shop-how-s">Choose items and sizes, send your bag on WhatsApp, and we confirm price, stock and delivery.</p></div>
@@ -408,6 +392,24 @@
     <p class="note" id="pv-msg" aria-live="polite"></p>
   </div>
 </div></div>
+<div class="fitd" id="fitd" hidden role="dialog" aria-modal="true" aria-labelledby="fit-title"><div class="fitd-box">
+  <button type="button" class="pv-x fitd-x" id="fitd-x" aria-label="Close">×</button>
+  <div class="fitter">
+    <div class="fitter-head"><h2 class="display h-md" id="fit-title">Find my gi size</h2>
+      <p class="body">Enter your height and weight. We show your size for a BJJ gi, a judogi, a belt and tops, and you can open the product with that size already chosen.</p></div>
+    <form class="fitter-form" id="fitter" novalidate>
+      <div class="fitter-who" role="group" aria-label="Who is it for">
+        <button type="button" data-fw="men" aria-pressed="true">Men</button><button type="button" data-fw="women" aria-pressed="false">Women</button><button type="button" data-fw="kids" aria-pressed="false">Kids</button>
+      </div>
+      <div class="fitter-in">
+        <label><span>Height</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-h" min="90" max="220" placeholder="175" aria-describedby="ff-hint"><i>cm</i></span></label>
+        <label><span>Weight</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-w" min="12" max="160" placeholder="75" aria-describedby="ff-hint"><i>kg</i></span></label>
+      </div>
+      <p class="note" id="ff-hint">Height 90 to 220 cm, weight 12 to 160 kg. Sizes are approximate; between two sizes, take the larger one.</p>
+    </form>
+    <div class="fitter-out" id="fitter-out" aria-live="polite"><p class="fitter-empty">Your sizes will appear here.</p></div>
+  </div>
+</div></div>
 <aside class="bagd" id="bagd" hidden aria-label="Bag"><div class="bagd-box">
   <div class="bagd-top"><h2 class="display h-md">Your bag</h2><button type="button" class="pv-x" id="bag-x" aria-label="Close">×</button></div>
   <div class="bagd-list" id="bag-list"></div>
@@ -457,6 +459,6 @@
   </div>
 </footer>
 <a class="wa-float" href="https://wa.me/995595606670?text=Hi%20CHIDAOBA%2C%20" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg><span>WhatsApp</span></a>
-<script src="/assets/js/config.js?v=109" defer></script><script src="/assets/js/catalog.js?v=109" defer></script><script src="/assets/js/shop.js?v=109" defer></script><script src="/assets/js/site.js?v=109" defer></script>
+<script src="/assets/js/config.js?v=110" defer></script><script src="/assets/js/catalog.js?v=110" defer></script><script src="/assets/js/shop.js?v=110" defer></script><script src="/assets/js/site.js?v=110" defer></script>
 </body>
 </html>
