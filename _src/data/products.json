@@ -1,0 +1,1000 @@
+[
+ {
+  "audience": "men",
+  "category": "gis",
+  "colours": [
+   "White",
+   "Blue",
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Pearl weave jacket, ripstop pants, reinforced collar. Men's cut.",
+  "drawing": "gi",
+  "id": "bjj-gi",
+  "name": "BJJ gi",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "A0",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5"
+  ],
+  "sport": "bjj",
+  "status": "active"
+ },
+ {
+  "audience": "women",
+  "category": "gis",
+  "colours": [
+   "White",
+   "Blue",
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Cut for women: shorter jacket, tapered sleeves and pants.",
+  "drawing": "gi",
+  "id": "women-s-bjj-gi",
+  "name": "Women's BJJ gi",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "F1",
+   "F2",
+   "F3",
+   "F4"
+  ],
+  "sport": "bjj",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "gis",
+  "colours": [
+   "White",
+   "Blue"
+  ],
+  "currency": "GEL",
+  "description": "Light, tough gi for kids, easy to wash.",
+  "drawing": "gi",
+  "id": "kids-bjj-gi",
+  "name": "Kids BJJ gi",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "M000",
+   "M00",
+   "M0",
+   "M1",
+   "M2",
+   "M3",
+   "M4"
+  ],
+  "sport": "bjj",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "belts",
+  "colours": [
+   "White",
+   "Blue",
+   "Purple",
+   "Brown",
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Cotton rank belt for adults.",
+  "drawing": "belt",
+  "id": "bjj-belt",
+  "name": "BJJ belt",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "A1",
+   "A2",
+   "A3",
+   "A4"
+  ],
+  "sport": "bjj",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "belts",
+  "colours": [
+   "White",
+   "Grey",
+   "Yellow",
+   "Orange",
+   "Green"
+  ],
+  "currency": "GEL",
+  "description": "Cotton rank belt in kids' colours.",
+  "drawing": "belt",
+  "id": "kids-bjj-belt",
+  "name": "Kids BJJ belt",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "M0",
+   "M1",
+   "M2",
+   "M3",
+   "M4"
+  ],
+  "sport": "bjj",
+  "status": "active"
+ },
+ {
+  "audience": "men",
+  "category": "rash",
+  "colours": [
+   "Black",
+   "White",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Tight fit, flatlock seams, print that does not crack.",
+  "drawing": "rash",
+  "id": "rashguard-long-sleeve",
+  "name": "Rashguard, long sleeve",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "men",
+  "category": "rash",
+  "colours": [
+   "Black",
+   "White",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Same fabric and fit, for warm gyms and summer camps.",
+  "drawing": "rash_ss",
+  "id": "rashguard-short-sleeve",
+  "name": "Rashguard, short sleeve",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "women",
+  "category": "rash",
+  "colours": [
+   "Black",
+   "White",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Long sleeve, cut for women, slightly longer body.",
+  "drawing": "rash",
+  "id": "women-s-rashguard",
+  "name": "Women's rashguard",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "rash",
+  "colours": [
+   "Black",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Long sleeve rashguard sized for kids.",
+  "drawing": "rash",
+  "id": "kids-rashguard",
+  "name": "Kids rashguard",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "4-5 y",
+   "6-7 y",
+   "8-9 y",
+   "10-11 y",
+   "12-13 y"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "men",
+  "category": "shorts",
+  "colours": [
+   "Black",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Stretch fabric, no pockets, secure waistband with drawcord.",
+  "drawing": "shorts",
+  "id": "fight-shorts",
+  "name": "Fight shorts",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "28",
+   "30",
+   "32",
+   "34",
+   "36",
+   "38"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "men",
+  "category": "compress",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Full length compression leggings for no-gi, wrestling and MMA.",
+  "drawing": "spats",
+  "id": "spats",
+  "name": "Spats",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "compress",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Base layer shorts worn under fight shorts, singlets or a gi.",
+  "drawing": "cshorts",
+  "id": "compression-shorts",
+  "name": "Compression shorts",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "women",
+  "category": "shorts",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Shorter leg, stretch fabric, wide waistband.",
+  "drawing": "shorts",
+  "id": "women-s-fight-shorts",
+  "name": "Women's fight shorts",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "women",
+  "category": "compress",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "High waist compression leggings for training.",
+  "drawing": "spats",
+  "id": "women-s-leggings",
+  "name": "Women's leggings",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "shorts",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Stretch shorts with an elastic waist.",
+  "drawing": "shorts",
+  "id": "kids-fight-shorts",
+  "name": "Kids fight shorts",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "4-5 y",
+   "6-7 y",
+   "8-9 y",
+   "10-11 y",
+   "12-13 y"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "singlets",
+  "colours": [
+   "Red",
+   "Blue",
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Competition cut for freestyle and Greco-Roman.",
+  "drawing": "singlet",
+  "id": "wrestling-singlet",
+  "name": "Wrestling singlet",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "wrestling",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "singlets",
+  "colours": [
+   "Red",
+   "Blue"
+  ],
+  "currency": "GEL",
+  "description": "Competition singlet sized for kids.",
+  "drawing": "singlet",
+  "id": "kids-wrestling-singlet",
+  "name": "Kids wrestling singlet",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "4-5 y",
+   "6-7 y",
+   "8-9 y",
+   "10-11 y",
+   "12-13 y"
+  ],
+  "sport": "wrestling",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "shoes",
+  "colours": [
+   "Black",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Lightweight, split sole, ankle support.",
+  "drawing": "shoe",
+  "id": "wrestling-shoes",
+  "name": "Wrestling shoes",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "EU 38",
+   "EU 39",
+   "EU 40",
+   "EU 41",
+   "EU 42",
+   "EU 43",
+   "EU 44",
+   "EU 45",
+   "EU 46",
+   "EU 47"
+  ],
+  "sport": "wrestling",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "shoes",
+  "colours": [
+   "Black",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Light shoes with good grip for young wrestlers.",
+  "drawing": "shoe",
+  "id": "kids-wrestling-shoes",
+  "name": "Kids wrestling shoes",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "EU 30",
+   "EU 31",
+   "EU 32",
+   "EU 33",
+   "EU 34",
+   "EU 35",
+   "EU 36",
+   "EU 37"
+  ],
+  "sport": "wrestling",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "protect",
+  "colours": [
+   "Black",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Ear guards for wrestling and grappling. Adjustable straps.",
+  "drawing": "headgear",
+  "id": "headgear",
+  "name": "Headgear",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "Youth",
+   "Adult"
+  ],
+  "sport": "wrestling",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "protect",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Low profile pads for shots and scrambles. Sold as a pair.",
+  "drawing": "knee",
+  "id": "knee-pads",
+  "name": "Knee pads",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L"
+  ],
+  "sport": "wrestling",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "judogi",
+  "colours": [
+   "White",
+   "Blue"
+  ],
+  "currency": "GEL",
+  "description": "Double weave judogi for training and grading.",
+  "drawing": "gi",
+  "id": "judogi",
+  "name": "Judogi",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "160 cm",
+   "170 cm",
+   "180 cm",
+   "190 cm",
+   "200 cm"
+  ],
+  "sport": "judo",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "judogi",
+  "colours": [
+   "White"
+  ],
+  "currency": "GEL",
+  "description": "Single weave judogi for kids, light and durable.",
+  "drawing": "gi",
+  "id": "kids-judogi",
+  "name": "Kids judogi",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "110 cm",
+   "120 cm",
+   "130 cm",
+   "140 cm",
+   "150 cm"
+  ],
+  "sport": "judo",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "jbelts",
+  "colours": [
+   "White",
+   "Yellow",
+   "Orange",
+   "Green",
+   "Blue",
+   "Brown",
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Cotton rank belt for adults.",
+  "drawing": "belt",
+  "id": "judo-belt",
+  "name": "Judo belt",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "240 cm",
+   "260 cm",
+   "280 cm",
+   "300 cm"
+  ],
+  "sport": "judo",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "jbelts",
+  "colours": [
+   "White",
+   "Yellow",
+   "Orange",
+   "Green",
+   "Blue"
+  ],
+  "currency": "GEL",
+  "description": "Cotton rank belt for kids.",
+  "drawing": "belt",
+  "id": "kids-judo-belt",
+  "name": "Kids judo belt",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "180 cm",
+   "200 cm",
+   "220 cm"
+  ],
+  "sport": "judo",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "bags",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Large duffel with a separate wet compartment for your gi and shoes.",
+  "drawing": "bag",
+  "id": "gear-bag",
+  "name": "Gear bag",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "One size"
+  ],
+  "sport": "gear",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "bags",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Daily training backpack with laptop sleeve and shoe pocket.",
+  "drawing": "backpack",
+  "id": "backpack",
+  "name": "Backpack",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "One size"
+  ],
+  "sport": "gear",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "protection",
+  "colours": [
+   "Black",
+   "Clear"
+  ],
+  "currency": "GEL",
+  "description": "Boil and bite fit, with a ventilated case.",
+  "drawing": "mouth",
+  "id": "mouthguard",
+  "name": "Mouthguard",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "Junior",
+   "Adult"
+  ],
+  "sport": "gear",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "training",
+  "colours": [
+   "White"
+  ],
+  "currency": "GEL",
+  "description": "Cotton tape for fingers and joints. Pack of 4 rolls.",
+  "drawing": "tape",
+  "id": "finger-tape",
+  "name": "Finger tape",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "0.8 cm",
+   "1.3 cm",
+   "2.5 cm"
+  ],
+  "sport": "gear",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "training",
+  "colours": [
+   "Black",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Quick dry microfibre towel.",
+  "drawing": "towel",
+  "id": "gym-towel",
+  "name": "Gym towel",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "One size"
+  ],
+  "sport": "gear",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "training",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "For walking off the mat. Keep the mat clean.",
+  "drawing": "slides",
+  "id": "slides",
+  "name": "Slides",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "EU 38-39",
+   "EU 40-41",
+   "EU 42-43",
+   "EU 44-45",
+   "EU 46-47"
+  ],
+  "sport": "gear",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "training",
+  "colours": [
+   "Black",
+   "White"
+  ],
+  "currency": "GEL",
+  "description": "Stainless steel, 750 ml, keeps water cold.",
+  "drawing": "bottle",
+  "id": "water-bottle",
+  "name": "Water bottle",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "One size"
+  ],
+  "sport": "gear",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "tops",
+  "colours": [
+   "Black",
+   "White",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Heavy cotton, relaxed fit.",
+  "drawing": "hoodie",
+  "id": "hoodie",
+  "name": "Hoodie",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "tops",
+  "colours": [
+   "Black",
+   "White",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Heavyweight cotton T-shirt.",
+  "drawing": "tshirt",
+  "id": "t-shirt",
+  "name": "T-shirt",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "tops",
+  "colours": [
+   "Black",
+   "Grey"
+  ],
+  "currency": "GEL",
+  "description": "Crewneck sweatshirt.",
+  "drawing": "sweat",
+  "id": "sweatshirt",
+  "name": "Sweatshirt",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "women",
+  "category": "tops",
+  "colours": [
+   "Black",
+   "White"
+  ],
+  "currency": "GEL",
+  "description": "Fitted cotton T-shirt, cut for women.",
+  "drawing": "tshirt",
+  "id": "women-s-t-shirt",
+  "name": "Women's T-shirt",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "tops",
+  "colours": [
+   "Black",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Soft heavy cotton hoodie for kids.",
+  "drawing": "hoodie",
+  "id": "kids-hoodie",
+  "name": "Kids hoodie",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "4-5 y",
+   "6-7 y",
+   "8-9 y",
+   "10-11 y",
+   "12-13 y"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "kids",
+  "category": "tops",
+  "colours": [
+   "Black",
+   "White"
+  ],
+  "currency": "GEL",
+  "description": "Cotton T-shirt with the CHIDAOBA logo.",
+  "drawing": "tshirt",
+  "id": "kids-t-shirt",
+  "name": "Kids T-shirt",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "4-5 y",
+   "6-7 y",
+   "8-9 y",
+   "10-11 y",
+   "12-13 y"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "category": "bottoms",
+  "colours": [
+   "Black",
+   "Grey"
+  ],
+  "currency": "GEL",
+  "description": "Tapered joggers with zip pockets.",
+  "drawing": "pants",
+  "id": "track-pants",
+  "name": "Track pants",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "acc",
+  "colours": [
+   "Black",
+   "White"
+  ],
+  "currency": "GEL",
+  "description": "Cotton cap with embroidered logo.",
+  "drawing": "cap",
+  "id": "cap",
+  "name": "Cap",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "One size"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "acc",
+  "colours": [
+   "Black",
+   "Red"
+  ],
+  "currency": "GEL",
+  "description": "Knitted beanie with embroidered logo.",
+  "drawing": "beanie",
+  "id": "beanie",
+  "name": "Beanie",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "One size"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "all",
+  "category": "acc",
+  "colours": [
+   "Natural",
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Heavy canvas tote bag.",
+  "drawing": "tote",
+  "id": "tote-bag",
+  "name": "Tote bag",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "One size"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ }
+]
