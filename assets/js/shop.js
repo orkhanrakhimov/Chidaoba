@@ -28,6 +28,13 @@
   function count() {
     var n = load().reduce(function (s, i) { return s + i.q; }, 0);
     $$('[data-bag-n]').forEach(function (x) { x.textContent = n; x.hidden = !n; });
+    var bb = $('#bagbar');
+    if (bb) {
+      bb.hidden = !n; document.body.classList.toggle('has-bagbar', !!n);
+      var items = load().filter(function (i) { return P[i.id]; });
+      if (items.length) $('#bagbar-send').href = WA + '?text=' + encodeURIComponent(orderText(items).text);
+      var lab = $('.bagbar-open span:last-child', bb); if (lab) lab.textContent = n === 1 ? T('item in your bag', 'ნივთი კალათაში') : T('items in your bag', 'ნივთი კალათაში');
+    }
   }
 
   // ---------- filters: sport, who for, search ----------
@@ -148,7 +155,7 @@
 
   // ---------- product popup ----------
   var pv = $('#pv'), cur = null, sel = {}, last = null;
-  function open(id) {
+  function open(id, presize) {
     var p = P[id]; if (!p) return; cur = id; last = document.activeElement;
     if (window.CHD_TRACK) window.CHD_TRACK('product', id);
     sel = { size: p.sizes.length === 1 ? p.sizes[0] : null, colour: p.colours[0], q: 1 };
@@ -164,6 +171,7 @@
     $('#pv-fit').hidden = !canFit; $('#fit-w-l').hidden = !(g && col(g, W) > 0);
     $('#fit-h').value = ''; $('#fit-w').value = ''; $('#fit-out').textContent = '';
     $('#pv-q').textContent = '1'; $('#pv-msg').textContent = '';
+    if (presize && p.sizes.indexOf(presize) >= 0) { sel.size = presize; $('#fit-out').textContent = T('Size ' + presize + ' chosen from your height and weight.', 'ზომა ' + presize + ' შეირჩა თქვენი სიმაღლისა და წონის მიხედვით.'); }
     draw();
     pv.hidden = false; document.body.classList.add('modal-open');
     try { history.replaceState(null, '', location.pathname + location.search + '#' + id); } catch (e) { }
@@ -326,6 +334,54 @@
       .then(function (rows) { if (Array.isArray(rows) && rows.length) useRows(rows); })
       .catch(function (err) { if (window.console) console.warn('shop: using built-in catalogue', err && err.message); });
   }
+
+  // ---------- size finder section: one height and weight, sizes for every gi and top ----------
+  var FIT = {
+    men:   [['gi', 'bjj-gi', T('BJJ gi', 'BJJ კიმონო')], ['judogi', 'judogi', T('Judogi', 'ძიუდოს კიმონო')], ['beltFromGi', 'bjj-belt', T('BJJ belt', 'BJJ ქამარი')], ['top', 'rashguard-long-sleeve', T('Rashguard and tops', 'რაშგარდი და მაისურები')]],
+    women: [['gi_w', 'women-s-bjj-gi', T("Women's BJJ gi", 'ქალის BJJ კიმონო')], ['judogi', 'judogi', T('Judogi', 'ძიუდოს კიმონო')], ['beltFromGi', 'bjj-belt', T('BJJ belt', 'BJJ ქამარი')], ['top_w', 'women-s-rashguard', T('Rashguard and tops', 'რაშგარდი და მაისურები')]],
+    kids:  [['gi_k', 'kids-bjj-gi', T('Kids BJJ gi', 'საბავშვო BJJ კიმონო')], ['judogi', 'kids-judogi', T('Kids judogi', 'საბავშვო ძიუდოს კიმონო')], ['beltK', 'kids-bjj-belt', T('Kids BJJ belt', 'საბავშვო BJJ ქამარი')], ['kids', 'kids-rashguard', T('Rashguard and tops', 'რაშგარდი და მაისურები')]]
+  };
+  var fw = 'men';
+  function giToBelt(z) { return { A0: 'A1', A1: 'A1', A2: 'A2', A3: 'A3', A4: 'A4', A5: 'A4' }[z] || null; }
+  function giToKidBelt(z) { return { M000: 'M0', M00: 'M0', M0: 'M0', M1: 'M1', M2: 'M2', M3: 'M3', M4: 'M4' }[z] || null; }
+  function clampSize(g, ci, v) { var first = rng(g[1][ci]), lastR = rng(g[g.length - 1][ci]); return v < first[0] ? g[1][0] : (v > lastR[1] ? g[g.length - 1][0] : null); }
+  function runFit() {
+    var out = $('#fitter-out'); if (!out) return;
+    var h = +$('#ff-h').value, w = +$('#ff-w').value;
+    if (!h || h < 90 || h > 220) { out.innerHTML = '<p class="fitter-empty">' + (h ? T('Enter a height between 90 and 220 cm.', 'შეიყვანეთ სიმაღლე 90-დან 220 სმ-მდე.') : T('Your sizes will appear here.', 'თქვენი ზომები აქ გამოჩნდება.')) + '</p>'; return; }
+    if (w && (w < 12 || w > 160)) w = 0;
+    var giSize = null, rows = [];
+    FIT[fw].forEach(function (f) {
+      var key = f[0], pid = f[1], label = f[2], z = null;
+      if (key === 'beltFromGi') z = giToBelt(giSize);
+      else if (key === 'beltK') z = giToKidBelt(giSize);
+      else {
+        var g = GUIDES[key]; if (!g) return;
+        z = findSize(g, h, w) || clampSize(g, col(g, H), h);
+        if (key === 'judogi') { var hc = Math.round(h / 10) * 10; z = Math.max(110, Math.min(200, hc)) + ' cm'; }
+        if (key.indexOf('gi') === 0) giSize = z;
+      }
+      var p = P[pid];
+      if (!z || !p) return;
+      if (p.sizes.indexOf(z) < 0) z = p.sizes.reduce(function (best, s) { return Math.abs(parseInt(s) - parseInt(z)) < Math.abs(parseInt(best) - parseInt(z)) ? s : best; }, p.sizes[0]);
+      rows.push('<div class="fit-row"><span class="fit-what">' + esc(label) + '</span><b class="fit-size">' + esc(z) + '</b>' +
+        '<button type="button" class="fit-go" data-pid="' + esc(pid) + '" data-size="' + esc(z) + '">' + T('Choose colour', 'ფერის არჩევა') + '</button></div>');
+    });
+    out.innerHTML = rows.length ? rows.join('') + '<p class="note">' + (w ? '' : T('Add your weight for a more accurate gi size. ', 'დაამატეთ წონა კიმონოს უფრო ზუსტი ზომისთვის. ')) + T('Not sure? Send your height and weight with your order and we will check.', 'არ ხართ დარწმუნებული? შეკვეთასთან ერთად მოგვწერეთ სიმაღლე და წონა და გადავამოწმებთ.') + '</p>' : '';
+    if (window.CHD_TRACK && !runFit._t) { runFit._t = 1; window.CHD_TRACK('size_finder', fw); }
+  }
+  if ($('#fitter')) {
+    $('#fitter').addEventListener('submit', function (ev) { ev.preventDefault(); runFit(); });
+    $('#ff-h').addEventListener('input', runFit); $('#ff-w').addEventListener('input', runFit);
+    $$('.fitter-who button').forEach(function (b) { b.addEventListener('click', function () {
+      fw = b.dataset.fw; $$('.fitter-who button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $('#ff-h').placeholder = fw === 'kids' ? '130' : (fw === 'women' ? '165' : '175'); $('#ff-w').placeholder = fw === 'kids' ? '28' : (fw === 'women' ? '60' : '75');
+      runFit();
+    }); });
+    $('#fitter-out').addEventListener('click', function (ev) { var b = ev.target.closest('.fit-go'); if (b) open(b.dataset.pid, b.dataset.size); });
+  }
+  if ($('#bagbar-open')) $('#bagbar-open').addEventListener('click', function () { openBag(); });
+  if ($('#bagbar-send')) $('#bagbar-send').addEventListener('click', function () { if (window.CHD_TRACK) window.CHD_TRACK('order', load().length + ' items, bar'); });
 
   // ---------- start ----------
   var params = new URLSearchParams(location.search);

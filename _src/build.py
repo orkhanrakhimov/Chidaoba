@@ -187,7 +187,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "106"
+ASSET_V = "109"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -1047,7 +1047,7 @@ def shop():
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Shop</span></span></h1>
     <p class="lead soft fade-load">Gis, fight wear, gear and clothing for BJJ, wrestling and judo. Choose your size, add to your bag and send the order on WhatsApp. No online payment.</p>
-    <p class="shop-q-l fade-load">Who are you shopping for?</p>
+    <p class="shop-q-l fade-load">Who are you shopping for? <a class="link shop-fit-link" href="#fit">Find my gi size</a></p>
     <div class="who fade-load">{who}</div>
   </div>
 </section>
@@ -1059,6 +1059,23 @@ def shop():
   </div>
   <div class="sbar-search" id="sbar-search" hidden>{SEARCH}<input type="search" id="shop-q" placeholder="Search the shop" aria-label="Search the shop"><button type="button" class="sbar-x" id="search-close" aria-label="Close search">×</button></div>
 </div></div>
+<section class="section light fitter-sec" id="fit" aria-labelledby="fit-title"><div class="wrap">
+  <div class="fitter">
+    <div class="fitter-head"><h2 class="display h-md" id="fit-title">Find my gi size</h2>
+      <p class="body">Enter your height and weight. We show your size for a BJJ gi, a judogi, a belt and tops, and you can open the product with that size already chosen.</p></div>
+    <form class="fitter-form" id="fitter" novalidate>
+      <div class="fitter-who" role="group" aria-label="Who is it for">
+        <button type="button" data-fw="men" aria-pressed="true">Men</button><button type="button" data-fw="women" aria-pressed="false">Women</button><button type="button" data-fw="kids" aria-pressed="false">Kids</button>
+      </div>
+      <div class="fitter-in">
+        <label><span>Height</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-h" min="90" max="220" placeholder="175" aria-describedby="ff-hint"><i>cm</i></span></label>
+        <label><span>Weight</span><span class="fitter-u"><input type="number" inputmode="numeric" id="ff-w" min="12" max="160" placeholder="75" aria-describedby="ff-hint"><i>kg</i></span></label>
+      </div>
+      <p class="note" id="ff-hint">Height 90 to 220 cm, weight 12 to 160 kg. Sizes are approximate; between two sizes, take the larger one.</p>
+    </form>
+    <div class="fitter-out" id="fitter-out" aria-live="polite"><p class="fitter-empty">Your sizes will appear here.</p></div>
+  </div>
+</div></section>
 <section class="section light shop-main all-view" id="shop-main"><div class="wrap">
   <div class="shop-status"><p class="shop-count" id="shop-count" aria-live="polite"></p><button type="button" class="shop-reset" id="shop-reset" hidden>Clear filters</button>
     <p class="shop-how-s">Choose items and sizes, send your bag on WhatsApp, and we confirm price, stock and delivery.</p></div>
@@ -1090,9 +1107,50 @@ def shop():
     <a class="btn btn-primary" id="bag-send" href="#" rel="noopener">Send order on WhatsApp {arrow()}</a>
     <button type="button" class="bagd-clear" id="bag-clear">Clear bag</button></div>
 </div></aside>
+<div class="bagbar" id="bagbar" hidden><div class="bagbar-in">
+  <button type="button" class="bagbar-open" id="bagbar-open"><span class="bagbar-n" data-bag-n>0</span><span>Your bag</span></button>
+  <a class="btn btn-primary" id="bagbar-send" href="#" rel="noopener">Send order on WhatsApp</a>
+</div></div>
 <template id="shop-art">{"".join(f'<svg data-k="{k}" viewBox="0 0 120 120">{v}</svg>' for k, v in __import__("shop_art").ART.items())}</template>
 <script id="shop-data" type="application/json">{json.dumps(data, ensure_ascii=False)}</script>
+{shop_ld(data)}
 """
+
+def shop_ld(data):
+    """Google product data for /shop/: one Product per item, with an Offer when a price is set in the admin panel."""
+    live_path = os.path.join(os.path.dirname(__file__), "data", "products.json")
+    rows = []
+    if os.path.exists(live_path):
+        try:
+            for r in json.load(open(live_path, encoding="utf-8")):
+                rows.append({"id": r["id"], "name": r["name"], "desc": r.get("description") or "", "colours": r.get("colours") or [],
+                             "aud": r.get("audience") or "adult", "price": r.get("price"), "currency": r.get("currency") or "GEL",
+                             "photo": r.get("photo_url"), "sold": r.get("status") == "sold_out",
+                             "cat": (data.get(r["id"]) or {}).get("catName", "")})
+        except Exception:
+            rows = []
+    if not rows:
+        rows = [{"id": k, "name": v["name"], "desc": v["desc"], "colours": v["colours"], "aud": v["aud"], "price": None,
+                 "currency": "GEL", "photo": None, "sold": False, "cat": v["catName"]} for k, v in data.items()]
+    items = []
+    for i, r in enumerate(rows, 1):
+        img = r["photo"] or (f"{SITE}/assets/img/products/{r['id']}.png" if os.path.exists(os.path.join(ROOT, "assets", "img", "products", r["id"] + ".png")) else None)
+        prod = {"@type": "Product", "name": r["name"], "description": r["desc"], "sku": r["id"], "url": f"{SITE}/shop/#{r['id']}",
+                "brand": {"@type": "Brand", "name": "CHIDAOBA"}}
+        if img: prod["image"] = [img]
+        if r["cat"]: prod["category"] = r["cat"]
+        if r["colours"]: prod["color"] = ", ".join(r["colours"])
+        if r["aud"] in ("men", "women"): prod["audience"] = {"@type": "PeopleAudience", "suggestedGender": "male" if r["aud"] == "men" else "female"}
+        elif r["aud"] == "kids": prod["audience"] = {"@type": "PeopleAudience", "suggestedMinAge": 4, "suggestedMaxAge": 13}
+        if r["price"] not in (None, ""):
+            prod["offers"] = {"@type": "Offer", "price": str(r["price"]), "priceCurrency": r["currency"], "url": f"{SITE}/shop/#{r['id']}",
+                              "itemCondition": "https://schema.org/NewCondition",
+                              "availability": "https://schema.org/OutOfStock" if r["sold"] else "https://schema.org/InStock",
+                              "seller": {"@type": "Organization", "name": "CHIDAOBA"}}
+        items.append({"@type": "ListItem", "position": i, "item": prod})
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "CHIDAOBA shop", "numberOfItems": len(items), "itemListElement": items}
+    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
+
 
 def prepare_page():
     import waivers as W

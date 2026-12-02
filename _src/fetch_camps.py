@@ -1,5 +1,6 @@
 """Copy the public camp data from Supabase into _src/data/camps.json, so the build can write
 camp details straight into the pages (search engines read them without running any script).
+Also copies the public product list (names, sizes, prices) into _src/data/products.json for the shop's Google product data.
 Uses only the public anon key that is already on the website. Run by .github/workflows/camp-pages.yml."""
 import json, os, re, urllib.request
 
@@ -22,3 +23,19 @@ if new != old:
     print("camps.json updated:", len(camps), "camps")
 else:
     print("camps.json unchanged")
+
+# products: what the shop shows (hidden ones excluded), for Google product data on /shop/
+try:
+    req = urllib.request.Request(url + "/rest/v1/products?select=id,name,description,sizes,colours,price,currency,photo_url,status,sport,category,audience,drawing&status=neq.hidden&order=sort.asc",
+                                 headers={"apikey": key, "Authorization": "Bearer " + key})
+    prods = json.load(urllib.request.urlopen(req, timeout=30))
+    ppath = os.path.join(ROOT, "_src", "data", "products.json")
+    pnew = json.dumps(prods, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    pold = open(ppath, encoding="utf-8").read() if os.path.exists(ppath) else ""
+    if pnew != pold:
+        open(ppath, "w", encoding="utf-8").write(pnew)
+        print("products.json updated:", len(prods), "products")
+    else:
+        print("products.json unchanged")
+except Exception as e:
+    print("products not copied:", e)

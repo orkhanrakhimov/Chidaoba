@@ -21,19 +21,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Copy camp details from the database
+      - name: Copy camp and product details from the database
         run: python3 _src/fetch_camps.py
       - name: Rebuild and publish if anything changed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet -- _src/data/camps.json && git ls-files --error-unmatch _src/data/camps.json >/dev/null 2>&1; then
-            echo "No camp changes."; exit 0; fi
+          if git diff --quiet -- _src/data/camps.json _src/data/products.json && git ls-files --error-unmatch _src/data/camps.json _src/data/products.json >/dev/null 2>&1; then
+            echo "No camp or product changes."; exit 0; fi
           python3 _src/build.py
           git config user.name "chidaoba-bot"
           git config user.email "chidaoba-bot@users.noreply.github.com"
           git add -A
-          git commit -m "Update camp pages from the database"
+          git commit -m "Update camp and shop pages from the database"
           git push
           # ask GitHub Pages to publish the new version (pushes made by this job do not start it on their own)
           gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true

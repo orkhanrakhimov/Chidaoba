@@ -56,7 +56,7 @@ ART = {
             '<rect class="f" x="20" y="76" width="80" height="22" rx="5"/><path class="d" d="M36 78 L36 96 M48 78 L48 96 M60 78 L60 96 M72 78 L72 96 M84 78 L84 96"/>'),
  "tote": ('<path class="d thick" d="M42 48 Q42 18 60 18 Q78 18 78 48"/><path class="f" d="M24 46 L96 46 L90 108 L30 108 Z"/>'),
 }
-COLOURS = {"White": "#F7F6F2", "Blue": "#24458F", "Black": "#1E1E1E", "Red": "#B5212F", "Purple": "#5B2D86", "Brown": "#6B4226",
+COLOURS = {"White": "#F7F6F2", "Blue": "#24458F", "Black": "#1E1E1E", "Red": "#E0201B", "Purple": "#5B2D86", "Brown": "#6B4226",
            "Grey": "#8C8C8A", "Yellow": "#E8B923", "Orange": "#E07B1F", "Green": "#2E7D46", "Clear": "#DCE6EA", "Natural": "#E6DCC6"}
 DARK = {"Blue", "Black", "Red", "Purple", "Brown", "Green", "Grey"}
 
