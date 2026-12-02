@@ -1219,7 +1219,7 @@ html, body { overflow-x: clip; }
 .lang-menu a:hover{background:var(--carbon-2)}
 .lang-menu a.on{background:var(--carbon-2);box-shadow:inset 2px 0 0 var(--red)}
 html[lang="ka"] *{hyphens:manual}
-html[lang="ka"] .display{letter-spacing:0;overflow-wrap:break-word;font-family:'Noto Sans Georgian',var(--font);font-weight:700;text-transform:none}
+html[lang="ka"] .display{letter-spacing:.01em;overflow-wrap:break-word;font-family:var(--font-ka);text-transform:none}
 html[lang="ka"] .h-xl{font-size:clamp(34px,6.2vw,100px)}
 html[lang="ka"] .hero h1.h-xl{font-size:clamp(36px,6.8vw,112px)}
 html[lang="ka"] .h-lg{font-size:clamp(28px,4vw,64px)}
@@ -1653,27 +1653,10 @@ html[lang="ka"] .hero h1.h-xl{font-size:clamp(34px,5.4vw,84px);max-width:none}@m
 .camp-main,.camp-side{min-width:0}.cmp-wrap{max-width:100%;overflow-x:auto}
 @media (max-width:1000px){.camp-grid{grid-template-columns:minmax(0,1fr)!important}}.camp-main{grid-template-columns:minmax(0,1fr)}
 /* Georgian display font: headings, menu, buttons, labels */
-@font-face{font-family:'Gremi Web';src:url(/assets/fonts/gremi-web.woff) format('woff');font-display:swap;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F,U+0020-0021,U+0025,U+0028-0029,U+002C-002E,U+0030-003B,U+003F,U+00A0}
-html[lang="ka"]{--font-ka:'Gremi Web','Archivo','Noto Sans Georgian',system-ui,sans-serif}
-html[lang="ka"] :is(.display,h1,h2,h3,h4,.label,.btn,.nav a,.mobile-menu a,.chapters a,.lang-dd summary,.lang-dd a,.pcat-h,.prow-head h3,.dept-head h2,.who-btn b,.sport-tile b,.sport-pick button b,.news-label,.foot-col h3,.foot-col a,.foot-top,.ptile h3,.ptile-cat,.ptile-aud,.shop-tabs button,.who-sel select,.dept-all,.ch-lists h4,.ch-lists li b,.cf-grid b,.cf-top b,.pillars b,.details b,.gx-know b,.food h3,.steps h3,.chips li,.news-int span,.hpick b,.cc-cta,.cc-status,.pill,.camp-card h3,.pv-l,.pv-guide,.bagd h2,.faq summary,.disc-tabs button,.sched-tabs button,.hero-story,.link){font-family:var(--font-ka);font-weight:400;font-synthesis:none;letter-spacing:.02em}
-html[lang="ka"] :is(.label,.chapters a,.pcat-h,.ptile-cat,.ptile-aud,.foot-col h3,.ch-lists h4,.news-label){letter-spacing:.08em}
-html[lang="ka"] .nav a{font-size:15px;letter-spacing:.03em}
-html[lang="ka"] .label{font-size:13px}
-html[lang="ka"] .btn{font-size:15px}
-html[lang="ka"] .chapters a{font-size:14px}
-html[lang="ka"] :is(.foot-col h3,.pcat-h,.ptile-cat,.ch-lists h4,.news-label){font-size:13px}
-html[lang="ka"] :is(.shop-tabs button,.who-sel select,.lang-dd summary,.dept-all,.chips li,.news-int span,.cc-status,.pill){font-size:14px}
-html[lang="ka"] .ch-lists li b{font-size:17px}
-html[lang="ka"] .ptile-art span.ptile-aud{font-size:13px;letter-spacing:.04em}
-/* Georgian version: Gremi for all Georgian text (English words and numbers keep Archivo) */
-html[lang="ka"]{--font:'Gremi Web','Archivo','Noto Sans Georgian',system-ui,-apple-system,sans-serif}
+@font-face{font-family:'CHIDAOBA Georgian';src:url(/assets/fonts/chidaoba-ka.woff) format('woff');font-weight:100 900;font-display:swap;size-adjust:96%;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F}
+html[lang="ka"]{--font-ka:'CHIDAOBA Georgian','Archivo','Noto Sans Georgian',system-ui,sans-serif}
+html[lang="ka"]{--font:'CHIDAOBA Georgian','Archivo','Noto Sans Georgian',system-ui,-apple-system,sans-serif}
 html[lang="ka"] body,html[lang="ka"] body *:not(svg):not(svg *){font-family:var(--font-ka)!important;font-synthesis:none}
-html[lang="ka"] :is(p,li,dd,.lead,.body,.note,.news-sub,.ptile-body p,.cc-sum,.food p,.cf-grid p,.pillars p,.details p){letter-spacing:.02em;line-height:1.6}
-html[lang="ka"] .body{font-size:17px}
-html[lang="ka"] :is(.note,.news-sub,.news-consent,.consent,.form-msg){font-size:14px}
-html[lang="ka"] :is(.ptile-body p,.cf-grid p,.pillars p,.details p,.gx-know p,.food p,.cc-sum,.stat span,.ch-stats span,.ch-lists li span,.prow-n,.ptile-meta,.hpick span){font-size:15px}
-html[lang="ka"] .lead{font-size:clamp(19px,1.7vw,23px)}
-html[lang="ka"] :is(.stat b,.ch-stats b){font-weight:400;letter-spacing:0}
 html{overflow-x:clip}
 
 /* =====================================================================
@@ -1805,9 +1788,6 @@ body{font-size:var(--t-body);line-height:1.55;color:var(--ink)}
 .gx-know .kn-h+p{margin-top:10px}
 .contact-list .label,#contact-form .field label,#contact-form .consent span{font-size:16px!important}
 /* Georgian: larger, airier words inside buttons, tabs and chips (button sizes unchanged) */
-html[lang="ka"] :is(.btn,.hero-story,.link,.dept-all,.shop-tabs button,.who-sel select,.lang-dd summary,.chips li,.pill,.news-int span,.cc-cta,.cc-status,.sport-pick button b,.who-btn b,.disc-tabs button,.sched-tabs button,.foot-top,.pv-opts button,.prow-btn){font-size:19px!important;letter-spacing:.05em!important;line-height:1.1}
-html[lang="ka"] :is(.chips li,.pill,.news-int span,.cc-status,.shop-tabs button,.lang-dd summary,.pv-opts button){font-size:17px!important}
-html[lang="ka"] .btn{padding-top:0;padding-bottom:0}
 /* coaches: cards that open a profile */
 .coaches-sec .co-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .co-tabs button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#181818;color:#FFFFFF;cursor:pointer;transition:background .2s}
@@ -1841,18 +1821,7 @@ html[lang="ka"] .btn{padding-top:0;padding-bottom:0}
 .co-dlg h4{margin:20px 0 8px;font-size:14px;font-weight:600;color:#545454}
 .co-bio{margin:18px 0 0;font-size:16px;line-height:1.6}
 .co-camps{list-style:none;margin:0;padding:0;display:grid;gap:6px}.co-camps a{color:#0A0A0A;font-weight:600}
-html[lang="ka"] .co-tabs button{font-size:17px!important;letter-spacing:.05em}
 @media (max-width:600px){.co-grid{grid-template-columns:1fr}.co-dlg-in{padding:22px}}
-/* Gremi is a narrow capital face: Georgian small text gets a minimum size and a little air */
-html[lang="ka"] body{font-size:17px}
-html[lang="ka"] main :is(p,li,dd,dt,label,figcaption,small,span,a,em,td,th):not(.display):not(h1 *):not(h2 *):not(h3 *){letter-spacing:.04em}
-html[lang="ka"] .nav a{font-size:17px!important;letter-spacing:.06em!important}
-html[lang="ka"] :is(.label,dt,.news-label,.news-consent,.news-consent span,.foot-col h3,.foot-grid h3,h4,.cc-status,.ptile-cat,.chips li){font-size:15px!important;letter-spacing:.05em!important}
-html[lang="ka"] .ptile-aud{font-size:14px!important}
-/* Gremi: every small Georgian text at 16px or more (badges 14px) */
-html[lang="ka"] :is(.book-wa,.lang-menu a,.map-load,.cc-meta dd,.cc-meta dt,.ch-lists h4,.news-label,.news-sub,.news-consent,.news-consent span,.news-consent a,.cc-sum,.label,.ptile-body p,.vc-body p,.vc-place,.shop-count,.shop-how-s,.cc-spots span,.stat span,.stats span,.ch-stats span,.vc-facts span,.v-facts span,.who-btn span,.hpick span,.ptile-meta span,.foot-col h3,.foot-col a,.incl h3,.menu-grid b,.menu-grid p,.map-top span,.perks span,.disc-tabs button span,.chapters a,.co-empty p,.back,ul li span){font-size:16px!important}
-html[lang="ka"] :is(.disc-tabs button em,.ptile-sold,.ptile-aud){font-size:14px!important}
-html[lang="ka"] :is(.label,.ch-lists h4,.foot-col h3,.incl h3,.cc-meta dt){letter-spacing:.06em!important}
 /* camp waivers: cards, the documents on screen, and A4 print */
 .wv-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .wv-card{background:#EFEFEF;border-radius:var(--r-card,18px);padding:28px;display:flex;flex-direction:column;gap:14px}
@@ -1878,8 +1847,6 @@ html[lang="ka"] :is(.label,.ch-lists h4,.foot-col h3,.incl h3,.cc-meta dt){lette
 .wv-tick b{width:18px;height:18px;border:1.5px solid #0A0A0A;border-radius:3px;display:inline-block}
 .wv-foot{margin-top:28px;padding-top:12px;border-top:1px solid #BABABA;font-size:13px;color:#4A4A4A}
 .wv-foot p{margin:0 0 4px}
-html[lang="ka"] .wv-doc{letter-spacing:.03em}
-html[lang="ka"] :is(.wv-f span,.wv-foot,.wv-brand){font-size:15px!important}
 @media (max-width:700px){.wv-cards,.wv-camp,.wv-fs{grid-template-columns:minmax(0,1fr)}}
 @media print{
   @page{size:A4;margin:14mm}
@@ -1942,7 +1909,6 @@ html[lang="ka"] :is(.wv-f span,.wv-foot,.wv-brand){font-size:15px!important}
 .prep-card:hover{transform:translateY(-2px)}
 .prep-card h2{margin:0 0 8px}.prep-card p{margin:0;max-width:620px;color:#C6C6C6}
 .prep-card-s{background:#EFEFEF;color:#0A0A0A;padding:20px 22px;margin:8px 0 0}.prep-card-s p{color:#0A0A0A}
-html[lang="ka"] :is(.prep-progress span,.prep-wv span,.prep-note,.prep-shop){font-size:16px!important}
 @media (max-width:700px){
   .prep-body{padding:0 18px 20px}
   .prep-step summary{grid-template-columns:38px 1fr 26px;gap:12px;padding:16px 18px}
@@ -1971,7 +1937,6 @@ html[lang="ka"] :is(.prep-progress span,.prep-wv span,.prep-note,.prep-shop){fon
 #club .team-cta{margin:0}
 .camps-nav{z-index:20}
 @media (max-width:800px){.cz-before{grid-template-columns:minmax(0,1fr)}.cz-head{margin-bottom:24px}}
-html[lang="ka"] :is(.cz-before span){font-size:16px!important}
 .btn-wa{display:inline-flex;align-items:center;gap:10px}.btn-wa svg{width:20px;height:20px;fill:currentColor;flex:none}
 /* A day at camp: a vertical timeline, mat sessions marked in red */
 .day-line{list-style:none;margin:8px 0 0;padding:0;border:0!important;position:relative}
@@ -1986,7 +1951,6 @@ html[lang="ka"] :is(.cz-before span){font-size:16px!important}
 .day-line p{margin:4px 0 0;font-size:16px;line-height:1.55;color:#4A4A4A;max-width:560px}
 .day-line li.mat>div{background:#F6E7E8;border-radius:14px;padding:12px 16px;margin-top:-8px;margin-left:12px}
 .day-line li:last-child{padding-bottom:0!important}
-html[lang="ka"] .day-line p{font-size:16px!important;letter-spacing:.04em}
 @media (max-width:600px){.day-line::before{left:63px}.day-line li{grid-template-columns:52px 24px minmax(0,1fr)!important}.day-line time{font-size:15px!important}}
 
 /* ===== admin polish (Nov 2026) ===== */
@@ -2090,7 +2054,6 @@ html[lang="ka"] .day-line p{font-size:16px!important;letter-spacing:.04em}
 .ch-tabs.tabs-on .ch-eu>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ch-tabs.tabs-on .ch-eu>.body{margin:0}
 @media (max-width:560px){.ch-tablist button{padding:0 16px;flex:1 1 auto}}
-html[lang="ka"] .ch-tablist button{font-size:17px!important}
 
 /* ===== one type scale (12 Nov 2026) =====
    desktop: 13 tag · 15 caption · 17 text · 22 lead · 28 title · 43 heading · 66 section heading · hero
@@ -2151,7 +2114,6 @@ details>summary b{font-size:var(--fs-lead)!important}
   .hx-b img{aspect-ratio:4/5}
   .roots-pic img{aspect-ratio:3/2}
 }
-html[lang="ka"] .hx-grid figcaption,html[lang="ka"] .roots-pic figcaption{font-size:16px}
 .hx .sec-head h2.h-lg{grid-column:1/-1}
 @media (max-width:560px){.hx .sec-head h2.h-lg{font-size:22px!important}}
 
@@ -2161,7 +2123,6 @@ html[lang="ka"] .hx-grid figcaption,html[lang="ka"] .roots-pic figcaption{font-s
 .link.link-go:hover{text-decoration-color:var(--red)}
 .link.link-go:hover::after{transform:translateX(4px);background-color:var(--red)}
 .section.dark .link.link-go::after,.dark .link.link-go::after{background-color:var(--chalk);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%231E1E1E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7h10M8 3l4 4-4 4'/%3E%3C/svg%3E")}
-html[lang="ka"] .link.link-go{font-size:17px!important}
 
 /* ===== home page, 12 Nov 2026 ===== */
 /* hero: the symbol writes itself */
@@ -2422,3 +2383,10 @@ body.modal-open .bagbar{display:none}
 .sbar-fit svg{width:18px;height:18px}
 @media (max-width:860px){.fitd{align-items:flex-end;padding:0}.fitd-box{border-radius:var(--r-card) var(--r-card) 0 0;max-height:92vh}.fitd .fitter{border-radius:var(--r-card) var(--r-card) 0 0}}
 @media (max-width:480px){.sbar-fit span{display:none}.sbar-fit{width:38px;padding:0;justify-content:center}.shop-fit-link{margin:10px 0 0;display:flex;width:max-content}}
+
+/* Georgian: CHIDAOBA Georgian (Noto Sans Georgian drawn as capitals). Same sizes and weights as English; a little tracking for capitals in running text */
+html[lang="ka"] :is(p,li,dd,.lead,.body,.note){letter-spacing:.02em}.nw{white-space:nowrap}
+html[lang="ka"] .foot-col a,html[lang="ka"] .foot-grid a{font-size:15px;overflow-wrap:normal}
+
+.wv-docs>*{min-width:0}
+@media (max-width:600px){.who{grid-template-columns:repeat(3,minmax(0,1fr))}.who-btn b{font-size:clamp(14px,4.4vw,18px)!important}}

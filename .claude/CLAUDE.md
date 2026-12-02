@@ -11,7 +11,7 @@ The owner's decisions below override the skill's house rules where they conflict
 - Brand name is **CHIDAOBA** only (never "CHIDAOBA CULTURE"). Colours (changed 25 Nov 2026 by the owner): black #0A0A0A, white #FFFFFF, red #E0201B for buttons and details. Black is the main colour; red stays an accent, not a page colour.
 - Rounded corners were requested ("soft, like Apple products"). Keep them unless the owner agrees to change.
 - Section numbering such as "01 · ჩემპიონები" is part of the owner's own copy; keep it unless the owner agrees to drop it.
-- Georgian pages use the Gremi Web font (`assets/fonts/gremi-web.woff`) for all Georgian letters, digits and basic punctuation.
+- Georgian pages use CHIDAOBA Georgian (`assets/fonts/chidaoba-ka.woff`, made by `_src/make_ka_font.py` from Noto Sans Georgian): every Georgian letter shows as a capital, same sizes and weights as English (owner's choice, 2 Dec 2026; Gremi was dropped). Hyphenated Georgian words never break (`keep_hyphen_words` in `_src/i18n.py`).
 - Copy: plain and professional, no slogans, no long dashes (—), no source lists, don't repeat the same fact.
 - Shop: Men / Women / Kids kept separate, WhatsApp ordering only. Camps: no deposits.
 - Do not use the Mulakhi venue photos on Why Georgia. Community and Journal stay hidden.

@@ -8,7 +8,7 @@ css = open(os.path.join(ROOT, "assets/css/site.css"), encoding="utf-8").read()
 wv = css[css.index("/* camp waivers"):]
 wv = re.sub(r"@media \(max-width:700px\)\{[^}]*\}\}?", "", wv)
 fonts = (f"@font-face{{font-family:'Archivo';src:url(file://{ROOT}/assets/fonts/archivo-latin.woff2);font-weight:300 800}}"
-         f"@font-face{{font-family:'Gremi Web';src:url(file://{ROOT}/assets/fonts/gremi-web.woff);unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F,U+0020-0021,U+0025,U+0028-0029,U+002C-002E,U+0030-003B,U+003F,U+00A0}}")
+         f"@font-face{{font-family:'Gremi Web';src:url(file://{ROOT}/assets/fonts/chidaoba-ka.woff);unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F,U+0020-0021,U+0025,U+0028-0029,U+002C-002E,U+0030-003B,U+003F,U+00A0}}")
 os.makedirs(os.path.join(ROOT, "assets/docs"), exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()

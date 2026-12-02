@@ -107,6 +107,10 @@ class Tr:
                 out.append(self.text(tok))
         doc = "".join(out)
         doc = doc.replace('<html lang="en">', f'<html lang="{LOCALE[self.lang]}">', 1)
+        if self.lang == "ka":
+            doc = keep_hyphen_words(doc)
+            doc = doc.replace('<link rel="preload" href="/assets/fonts/archivo-latin.woff2"',
+                              '<link rel="preload" href="/assets/fonts/chidaoba-ka.woff" as="font" type="font/woff" crossorigin>\n<link rel="preload" href="/assets/fonts/archivo-latin.woff2"', 1)
         base = "https://chidaoba.com"
         doc = doc.replace(f'href="{base}{path}"', f'href="{base}/{self.lang}{path}"')
         doc = doc.replace(f'content="{base}{path}"', f'content="{base}/{self.lang}{path}"')
@@ -136,3 +140,24 @@ def runtime_js(lang):
     d = load(lang)
     src = open(os.path.join(HERE, "i18n-runtime.js"), encoding="utf-8").read()
     return f"window.CHD_LANG={json.dumps(lang)};window.CHD_I18N={json.dumps(d, ensure_ascii=False)};\n" + src
+
+
+# Georgian words joined with a hyphen (WhatsApp-ით, ჯიუ-ჯიცუს, ერთ-ერთი) should not break at the hyphen:
+# wrap them in <span class="nw"> (white-space:nowrap) in visible text, never inside title, option, textarea, script or style.
+_HYW = re.compile(r'(?<![\w\-])([^\s<>&]*[\u10D0-\u10FF\w%][^\s<>&]*?-[^\s<>&]*[\u10D0-\u10FF\w][^\s<>&]*)')
+_SKIP = ("title", "option", "textarea", "script", "style", "select")
+def keep_hyphen_words(doc):
+    parts = re.split(r'(<[^>]+>)', doc); out = []; skip = 0; body = False
+    for t in parts:
+        if t.startswith("<"):
+            m = re.match(r'<(/?)([a-zA-Z0-9]+)', t)
+            if m:
+                name = m.group(2).lower()
+                if name == "body": body = not m.group(1)
+                if name in _SKIP: skip += -1 if m.group(1) else 1
+            out.append(t)
+        elif body and skip <= 0 and "-" in t and re.search(r'[\u10D0-\u10FF]', t):
+            out.append(_HYW.sub(lambda m: m.group(1) if not re.search(r'[\u10D0-\u10FF]', m.group(1)) or len(m.group(1)) > 24 else '<span class="nw">' + m.group(1) + '</span>', t))
+        else:
+            out.append(t)
+    return "".join(out)

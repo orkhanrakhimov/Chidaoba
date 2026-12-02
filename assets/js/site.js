@@ -338,7 +338,8 @@ document.addEventListener('click', function (ev) {
 // phones: never let a word split across lines. If a word in a heading, button or label is wider
 // than its line, the text is made slightly smaller until every word fits on one line.
 (function () {
-  var SEL = 'h1,h2,h3,h4,.display,.btn,.label,.lead,.cc-status,.ig-row b,a[href^="mailto:"] b,a[href^="tel:"] b,.stat b,.ch-stats b,summary,th,dt';
+  var SEL = 'h1,h2,h3,h4,.display,.btn,.label,.lead,.cc-status,.ig-row b,a[href^="mailto:"] b,a[href^="tel:"] b,.stat b,.ch-stats b,summary,th,dt,.foot-col a,.who-btn b,.door-txt b,.fit-what,.fit-size,.ptile h3,.pcat-h,.nav a';
+  var KAP = document.documentElement.lang === 'ka';
   function split(el) {
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, re = /[^\s\-\/–·]+/g, m, r = document.createRange();
     while ((n = w.nextNode())) {
@@ -346,7 +347,8 @@ document.addEventListener('click', function (ev) {
       while ((m = re.exec(n.nodeValue))) {
         if (m[0].length < 2) continue;
         r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
-        var rs = r.getClientRects(), top = null;
+        var rs = r.getClientRects(), top = null, box = el.getBoundingClientRect();
+        if (rs.length && (rs[rs.length - 1].right > box.right + 1 || rs[rs.length - 1].right > window.innerWidth)) return true;
         for (var i = 0; i < rs.length; i++) { if (rs[i].width < 0.5) continue; var t = Math.round(rs[i].top); if (top === null) top = t; else if (Math.abs(t - top) > 2) return true; }
       }
     }
@@ -365,7 +367,7 @@ document.addEventListener('click', function (ev) {
   }
   var busy = false, timer;
   function run() {
-    if (window.innerWidth > 820) return;
+    if (window.innerWidth > 820 && !KAP) return;
     busy = true;
     try { document.querySelectorAll(SEL).forEach(fit); } catch (e) { }
     setTimeout(function () { busy = false; }, 0);
