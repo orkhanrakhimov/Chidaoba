@@ -258,7 +258,7 @@
         inp('dates_note', 'Dates text until exact dates are set (e.g. Spring 2027)', c.dates_note || '') +
         inp('city', 'City', c.city) + inp('country', 'Country', c.country) + inp('venue', 'Venue', c.venue) + inp('level', 'Level', c.level) +
         '<label class="chk"><input type="checkbox" name="featured"' + (c.featured ? ' checked' : '') + '> Feature this camp</label></div>' +
-        '<div class="g2 ka-g">' + kaInp('title', 'Title', K.title) + kaInp('level', 'Level', K.level) + kaInp('dates_note', 'Dates text', K.dates_note) + '</div>' +
+        '<div class="g2 ka-g">' + kaInp('title', 'Title', K.title) + kaInp('level', 'Level', K.level) + kaInp('dates_note', 'Dates text', K.dates_note) + kaInp('city', 'City', K.city) + kaInp('country', 'Country', K.country) + kaInp('venue', 'Venue', K.venue) + '</div>' +
         area('summary', 'Card summary (1–2 sentences)', c.summary) + kaInp('summary', 'Card summary', K.summary, true) +
         area('description', 'Full description (blank line = new paragraph)', c.description) + kaInp('description', 'Full description', K.description, true)) +
 
@@ -268,7 +268,7 @@
         '<label class="chk"><input type="checkbox" name="show_urgency"' + (c.show_urgency === false ? '' : ' checked') + '> Show “Early-bird ends in X days” and “Only X spots left”</label>') +
 
       sec('Photos & location', photosHtml(c) +
-        '<div class="g2">' + sel('venue_key', 'Venue', c.venue_key || '', venueOpts()) + inp('address', 'Address (for the map)', c.address) +
+        '<div class="g2">' + sel('venue_key', 'Venue', c.venue_key || '', venueOpts()) + inp('address', 'Address (for the map)', c.address) + kaInp('address', 'Address', K.address) +
         inp('map_url', 'Google Maps link (optional)', c.map_url, 'url', ' placeholder="https://maps.app.goo.gl/…"') + '</div>' +
         area('venue_info', 'Venue notes (extra details for this camp)', c.venue_info, 'Rooms, transfers…') + kaInp('venue_info', 'Venue notes', K.venue_info, true) +
         '<p class="note">Choosing a venue adds its photos, facilities, meals and map to the camp page. Your own photos above appear first.</p>') +
@@ -426,7 +426,7 @@
     o.intensity = num(E.intensity.value); o.age_min = num(E.age_min.value); o.age_max = num(E.age_max.value);
     o.fit_for = lines(E.fit_for.value); o.show_urgency = E.show_urgency.checked;
     o.ka = Object.assign({}, c.ka || {}, { title: E.ka_title.value.trim(), level: E.ka_level.value.trim(), dates_note: E.ka_dates_note.value.trim(), summary: E.ka_summary.value.trim(), description: E.ka_description.value.trim(),
-      venue_info: E.ka_venue_info.value.trim(), fit_for: lines(E.ka_fit_for.value), included: lines(E.ka_included.value), excluded: lines(E.ka_excluded.value) });
+      venue_info: E.ka_venue_info.value.trim(), city: E.ka_city.value.trim(), country: E.ka_country.value.trim(), venue: E.ka_venue.value.trim(), address: E.ka_address.value.trim(), fit_for: lines(E.ka_fit_for.value), included: lines(E.ka_included.value), excluded: lines(E.ka_excluded.value) });
     Object.keys(o.ka).forEach(function (k) { if (o.ka[k] === '') delete o.ka[k]; });
     ['city', 'country', 'venue', 'level', 'summary', 'description', 'address', 'map_url', 'venue_info'].forEach(function (k) { if (o[k] === '') o[k] = null; });
 
