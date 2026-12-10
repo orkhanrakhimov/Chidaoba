@@ -232,7 +232,7 @@
     packages: [['name', 'Package name', 'text', '', KA], ['price', 'Price', 'number', 's'], ['early_price', 'Early-bird price', 'number', 's'],
       ['description', 'Short description', 'text', 'w', KA], ['features', 'What’s included (one per line, for the comparison table)', 'lines', 'w', KA]],
     addons: [['name', 'Add-on', 'text', '', KA], ['price', 'Price', 'number', 's']],
-    coaches: [['photo', 'Photo', 'photo'], ['name', 'Name'], ['role', 'Role / rank (e.g. BJJ black belt)', 'text', '', KA], ['titles', 'Titles and achievements (one per line)', 'lines', 'w', KA], ['bio', 'Short bio', 'area', '', KA]],
+    coaches: [['photo', 'Photo', 'photo'], ['name', 'Name', 'text', '', KA], ['role', 'Role / rank (e.g. BJJ black belt)', 'text', '', KA], ['titles', 'Titles and achievements (one per line)', 'lines', 'w', KA], ['bio', 'Short bio', 'area', '', KA]],
     faq: [['q', 'Question', 'text', 'w', KA], ['a', 'Answer', 'area', '', KA]],
     schedule: [['day', 'Day / label', 'text', 's', KA], ['items', 'One line per item: “09:30 Morning technique | short description (optional)”', 'area'], ['items_ka', 'Same lines in Georgian, same order (title | description)', 'area', 'ka-f']],
     bring: [['item', 'Item', 'text', '', KA], ['shop', 'Link to shop product', 'select', '', { opts: shopOpts() }]],
