@@ -124,7 +124,7 @@
         '<td><span class="pill-s s-' + c.status + '">' + STATUS[c.status] + '</span></td>' +
         '<td data-l="Signed up"><b>' + s.people + (c.capacity ? ' / ' + c.capacity : '') + '</b>' + (c.capacity ? '<i class="bar"><b style="width:' + pct + '%"></b></i>' : '') + (s.wl ? '<span class="sub">+' + s.wl + ' waitlist</span>' : '') + '</td>' +
         '<td data-l="Value">' + money(s.booked, c.currency) + '</td><td data-l="Paid">' + money(s.received, c.currency) + (s.unpaid ? '<span class="sub warn">' + s.unpaid + ' new request' + (s.unpaid > 1 ? 's' : '') + '</span>' : '') + '</td>' +
-        '<td class="act"><a href="#regs/' + c.id + '">Requests</a><a href="#edit/' + c.id + '">Edit</a>' + (c.status !== 'draft' ? '<a href="/camps/camp/?c=' + encodeURIComponent(c.slug) + '" target="_blank">View ↗</a>' : '') + '</td></tr>';
+        '<td class="act"><a href="#regs/' + c.id + '">Requests</a><a href="#edit/' + c.id + '">Edit</a>' + (c.status !== 'draft' ? '<a href="' + ({ 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/' }[c.slug] || '/camps/camp/?c=' + encodeURIComponent(c.slug)) + '" target="_blank">View ↗</a>' : '') + '</td></tr>';
     }).join('');
     app.innerHTML = shell(
       '<div class="adm-top"><h1 class="display h-md">Camps<span class="dot">.</span></h1><a class="btn btn-primary" href="#new">New camp +</a></div>' +
@@ -689,7 +689,7 @@
       else if (/sign in|expired/i.test(err.message)) { H.api.signOut(); login(); } else toast(err.message, true);
     });
   }
-  var PAGE = { '/': 'Home', '/shop/': 'Shop', '/camps/': 'Camps', '/camps/camp/': 'A camp page', '/camps/spring-2027/': 'Spring camp 2027', '/ig/': 'Instagram links page', '/unsubscribe/': 'Unsubscribe', '/camps/venue/': 'Venue', '/camps/prepare/': 'Before you go', '/camps/waivers/': 'Waivers', '/georgia/': 'Why Georgia', '/culture/': 'Our story', '/contact/': 'Contact', '/privacy/': 'Privacy' };
+  var PAGE = { '/': 'Home', '/shop/': 'Shop', '/camps/': 'Camps', '/camps/camp/': 'A camp page', '/camps/spring-2027/': 'Spring camp 2027', '/camps/bakuriani-winter-2027/': 'Bakuriani winter camp', '/ig/': 'Instagram links page', '/unsubscribe/': 'Unsubscribe', '/camps/venue/': 'Venue', '/camps/prepare/': 'Before you go', '/camps/waivers/': 'Waivers', '/georgia/': 'Why Georgia', '/culture/': 'Our story', '/contact/': 'Contact', '/privacy/': 'Privacy' };
   function pageName(p) { var ka = /^\/ka(\/|$)/.test(p || ''), k = (p || '/').replace(/^\/ka/, '') || '/'; return (PAGE[k] || k) + (ka ? ' (Georgian)' : ''); }
   function refName(r) { if (!r) return 'Direct, or link without source'; var m = { 'instagram.com': 'Instagram', instagram: 'Instagram', ig: 'Instagram', 'facebook.com': 'Facebook', facebook: 'Facebook', fb: 'Facebook', google: 'Google', tiktok: 'TikTok', 'google.com': 'Google', 't.co': 'X / Twitter', 'youtube.com': 'YouTube', 'tiktok.com': 'TikTok', 'wa.me': 'WhatsApp', 'web.whatsapp.com': 'WhatsApp' }; return m[r] || (/google\./.test(r) ? 'Google' : r); }
   function bars(rows, total, label) {

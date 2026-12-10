@@ -14,8 +14,13 @@
   // On the Georgian site, use the Georgian text the admin entered (falls back to English).
   var KA = document.documentElement.lang === 'ka';
   // camps with a short address of their own (and their own link preview)
-  var NICE = { 'bjj-grappling-spring-2027': '/camps/spring-2027/' };
+  var NICE = { 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/' };
   function campUrl(s) { return NICE[s] || '/camps/camp/?c=' + encodeURIComponent(s); }
+  // an old link such as /camps/camp/?c=bakuriani-winter-2027 goes to the camp's own page
+  (function () {
+    var m = location.pathname.match(/^(\/ka)?\/camps\/camp\/$/), q = new URLSearchParams(location.search).get('c');
+    if (m && q && NICE[q]) location.replace((m[1] || '') + NICE[q] + location.hash);
+  })();
   function locItem(o) {
     if (Array.isArray(o)) return o.map(locItem);
     if (!o || typeof o !== 'object') return o;
@@ -195,7 +200,7 @@
       coTabs.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.f === f ? 'true' : 'false'); });
       if (!items.length) {
         coList.innerHTML = '<div class="co-empty"><span class="co-ph co-ini" aria-hidden="true">?</span><div><b>' + (coAll.length ? 'No coaches for this sport yet' : 'Coaches will be announced soon') + '</b>' +
-          '<p>We are confirming the coaches for the spring 2027 camps. Their profiles will appear here.</p></div></div>';
+          '<p>We are confirming the coaches for the upcoming camps. Their profiles will appear here.</p></div></div>';
         return;
       }
       coList.innerHTML = items.map(coachCard).join('');

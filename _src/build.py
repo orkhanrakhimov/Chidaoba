@@ -57,7 +57,7 @@ def supa_hint(path):
     # pages that read camps or products: open the connection to the database early, and start the venue cover at once
     if path not in ("/", "/camps/", "/camps/camp/", "/camps/spring-2027/", "/camps/bakuriani-winter-2027/", "/camps/venue/", "/shop/"): return ""
     out = '<link rel="preconnect" href="https://tptxyvslbdkyypkmemig.supabase.co" crossorigin>\n'
-    if path in ("/camps/camp/", "/camps/spring-2027/", "/camps/venue/"):
+    if path in ("/camps/spring-2027/", "/camps/venue/"):
         out += '<link rel="preload" as="image" href="/assets/venues/mulakhi/summer-pitch.webp" fetchpriority="high">\n'
     if path == "/camps/bakuriani-winter-2027/":
         out += '<link rel="preload" as="image" href="/assets/img/camps/bakuriani/eurika-hotel-snow.jpg" fetchpriority="high">\n'
@@ -189,7 +189,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "116"
+ASSET_V = "117"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -496,16 +496,16 @@ SPORT_PAGES = {
     when="Dates are not set yet. Leave your details and we write to you first when registration opens."),
   "bjj": dict(path="/camps/bjj-grappling-georgia/", disc="bjj",
     title="BJJ and Grappling Camps in Georgia | Jiu-Jitsu Camp | CHIDAOBA",
-    desc="Brazilian jiu-jitsu and no-gi grappling camps in Georgia. Spring 2027 camp in the mountains of Svaneti, with training, accommodation and meals in one sports complex.",
+    desc="Brazilian jiu-jitsu and no-gi grappling camps in Georgia: a winter camp in Bakuriani from 19 to 24 January 2027, and a spring 2027 camp in the mountains of Svaneti.",
     h1="BJJ and grappling camps in Georgia",
-    lead="Brazilian jiu-jitsu and no-gi grappling camps in Georgia. The next camp is in spring 2027 in the mountains of Svaneti, with training, accommodation and meals in one sports complex.",
+    lead="Brazilian jiu-jitsu and no-gi grappling camps in Georgia. The next camp is in Bakuriani from 19 to 24 January 2027, followed by a spring camp in the mountains of Svaneti.",
     why_h="Why train jiu-jitsu in Georgia",
     why=[("A growing BJJ community", "Brazilian jiu-jitsu and no-gi grappling are growing quickly in Georgia. New academies are opening in Tbilisi, and international tournaments are now held in the city."),
          ("Wrestlers and judoka", "Many Georgian grapplers come from wrestling or judo, so training is technical and physically demanding, with strong takedowns."),
          ("A camp in the mountains", "The spring camp venue in Svaneti has an 800 m² hall with tatami, a gym, sauna and pool, with rooms and 3-4 meals a day on site.")],
     champ_h="", champs=[],
     empty_h="No BJJ camp dates yet", interest="Future BJJ and grappling camps",
-    when="The next camp is in spring 2027. The exact dates are published on the camp page as soon as they are set."),
+    when="The next camp is in Bakuriani from 19 to 24 January 2027. The spring camp in Svaneti follows; its dates are published on the camp page as soon as they are set."),
 }
 SPORT_NAV = [("bjj", "BJJ and grappling"), ("wrestling", "Wrestling"), ("judo", "Judo")]
 
@@ -517,7 +517,7 @@ def sport_page(key):
         li = "".join(f'<li><b>{n}</b><span>{w}</span><em>{y}</em></li>' for n, w, y in s["champs"])
         champs = f'<div class="sp-champs"><h3 class="display h-md">{s["champ_h"]}</h3><ul>{li}</ul><a class="link link-go" href="/georgia/#champions">All Georgian champions</a></div>'
     faqs = [("When are the camps?", s["when"]),
-            ("Where do the camps take place?", "Each camp page shows where the camp takes place. The spring 2027 camp is at a sports complex in Svaneti, in the mountains of north-west Georgia."),
+            ("Where do the camps take place?", "Each camp page shows where the camp takes place. The January camp is at Hotel Eurika in Bakuriani, and the spring camp is at a sports complex in Svaneti, in the mountains of north-west Georgia."),
             CAMP_FAQS[3], CAMP_FAQS[4],
             ("Is Georgia safe to visit?", "Yes. The US State Department rates Georgia Level 1, the lowest of its four risk levels. Visas, insurance and flights are covered on the Why Georgia page."),
             CAMP_FAQS[0], CAMP_FAQS[1]]
