@@ -31,6 +31,13 @@
   function dateRange(a, b) {
     var A = d(a), B = d(b);
     if (!A) return 'Dates to be announced';
+    if (LOC === 'ka-GE') {   // Georgian month names written out: not every browser has them built in
+      var M = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
+      var f = function (x, y) { return x.getDate() + ' ' + M[x.getMonth()] + (y ? ' ' + x.getFullYear() : ''); };
+      if (!B || a === b) return f(A, 1);
+      if (A.getFullYear() === B.getFullYear() && A.getMonth() === B.getMonth()) return A.getDate() + '–' + f(B, 1);
+      return f(A, A.getFullYear() !== B.getFullYear()) + ' – ' + f(B, 1);
+    }
     var o = { day: 'numeric', month: 'short', year: 'numeric' };
     if (!B || a === b) return A.toLocaleDateString(LOC, o);
     if (A.getFullYear() === B.getFullYear() && A.getMonth() === B.getMonth())

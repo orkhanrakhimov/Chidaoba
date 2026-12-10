@@ -40,7 +40,7 @@ BAG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 SITE = "https://chidaoba.com"
 
 def og_img(path):
-    k = {"/": "home", "/camps/": "camps", "/camps/camp/": "camps", "/camps/spring-2027/": "spring", "/camps/bjj-grappling-georgia/": "spring", "/camps/wrestling-georgia/": "camps", "/camps/judo-georgia/": "camps", "/camps/venue/": "camps", "/shop/": "shop",
+    k = {"/": "home", "/camps/": "camps", "/camps/camp/": "camps", "/camps/spring-2027/": "spring", "/camps/bakuriani-winter-2027/": "camps", "/camps/bjj-grappling-georgia/": "spring", "/camps/wrestling-georgia/": "camps", "/camps/judo-georgia/": "camps", "/camps/venue/": "camps", "/shop/": "shop",
          "/culture/": "culture", "/georgia/": "georgia"}.get(path)
     return f"og-{k}.png" if k else "og.png"
 
@@ -55,10 +55,12 @@ def org_ld():
 
 def supa_hint(path):
     # pages that read camps or products: open the connection to the database early, and start the venue cover at once
-    if path not in ("/", "/camps/", "/camps/camp/", "/camps/spring-2027/", "/camps/venue/", "/shop/"): return ""
+    if path not in ("/", "/camps/", "/camps/camp/", "/camps/spring-2027/", "/camps/bakuriani-winter-2027/", "/camps/venue/", "/shop/"): return ""
     out = '<link rel="preconnect" href="https://tptxyvslbdkyypkmemig.supabase.co" crossorigin>\n'
     if path in ("/camps/camp/", "/camps/spring-2027/", "/camps/venue/"):
         out += '<link rel="preload" as="image" href="/assets/venues/mulakhi/summer-pitch.webp" fetchpriority="high">\n'
+    if path == "/camps/bakuriani-winter-2027/":
+        out += '<link rel="preload" as="image" href="/assets/img/camps/bakuriani/eurika-hotel-snow.jpg" fetchpriority="high">\n'
     return out
 
 def head(title, desc, path):
@@ -187,11 +189,11 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "113"
+ASSET_V = "114"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
-EXTRA_JS = {"/": ["config", "venues", "data", "camps"], "/camps/": ["config", "venues", "data", "camps"], "/camps/camp/": ["config", "venues", "catalog", "data", "camps"], "/camps/spring-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/venue/": ["config", "venues", "data", "camps"], "/camps/bjj-grappling-georgia/": ["config", "venues", "data", "camps"], "/camps/wrestling-georgia/": ["config", "venues", "data", "camps"], "/camps/judo-georgia/": ["config", "venues", "data", "camps"], "/admin/": ["config", "venues", "catalog", "data", "admin"], "/shop/": ["config", "catalog", "shop"]}
+EXTRA_JS = {"/": ["config", "venues", "data", "camps"], "/camps/": ["config", "venues", "data", "camps"], "/camps/camp/": ["config", "venues", "catalog", "data", "camps"], "/camps/spring-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/bakuriani-winter-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/venue/": ["config", "venues", "data", "camps"], "/camps/bjj-grappling-georgia/": ["config", "venues", "data", "camps"], "/camps/wrestling-georgia/": ["config", "venues", "data", "camps"], "/camps/judo-georgia/": ["config", "venues", "data", "camps"], "/admin/": ["config", "venues", "catalog", "data", "admin"], "/shop/": ["config", "catalog", "shop"]}
 
 def page(path, title, desc, main):
     names = EXTRA_JS.get(path, [])
@@ -668,7 +670,7 @@ def _camps():
         return json.load(open(p, encoding="utf-8"))
     except Exception:
         return []
-CAMP_URLS = {"bjj-grappling-spring-2027": "/camps/spring-2027/"}
+CAMP_URLS = {"bjj-grappling-spring-2027": "/camps/spring-2027/", "bakuriani-winter-2027": "/camps/bakuriani-winter-2027/"}
 MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
           "ka": ["იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი", "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი"]}
 SL = {"en": {"all": "All camps", "dates": "Dates", "where": "Where", "level": "Level", "soon": "Dates coming soon", "inc": "Included", "exc": "Not included",
@@ -1277,7 +1279,8 @@ def notfound():
 <div style="margin-top:36px"><a class="btn btn-primary" href="/">Back to home {arrow()}</a></div></div></section>"""
 
 def ig_links():
-    rows = [("/camps/spring-2027/", "BJJ and grappling camp", "Spring 2027, Svaneti", " ig-main"),
+    rows = [("/camps/bakuriani-winter-2027/", "BJJ winter camp", "19 to 24 January, Bakuriani", " ig-main"),
+            ("/camps/spring-2027/", "BJJ and grappling camp", "Spring 2027, Svaneti", ""),
             ("/camps/#interest", "I am interested in a camp", "Leave your name and WhatsApp number", ""),
             ("/shop/", "Shop", "Gis, training wear and gear", ""),
             ("/culture/", "Our story", "What chidaoba is and where the name comes from", ""),
@@ -1354,7 +1357,8 @@ LLMS = """# CHIDAOBA
 
 ## Camps
 - [Training camps in Georgia](https://chidaoba.com/camps/): BJJ and grappling, freestyle and Greco-Roman wrestling, and judo camps with local coaches, accommodation and meals. Requests are free, with no deposit.
-- [BJJ and Grappling Camp, Spring 2027](https://chidaoba.com/camps/camp/?c=bjj-grappling-spring-2027): in Svaneti, Georgia, at a mountain sports complex with an 800 m2 training hall, limited to 40 people. Dates and prices to be announced.
+- [Black Eagle BJJ Winter Camp, Bakuriani 2027](https://chidaoba.com/camps/bakuriani-winter-2027/): 19 to 24 January 2027 at Hotel Eurika, Bakuriani, Georgia. Brazilian jiu-jitsu for kids from 7, teenagers and adults, run by Black Eagle BJJ from Rustavi. Three sessions and three meals a day, 900 GEL including the bus from Rustavi.
+- [BJJ and Grappling Camp, Spring 2027](https://chidaoba.com/camps/spring-2027/): in Svaneti, Georgia, at a mountain sports complex with an 800 m2 training hall, limited to 40 people. Dates and prices to be announced.
 - [Venue: Ilia Gabliani Sports Complex](https://chidaoba.com/camps/venue/?v=mulakhi): Mulakhi, Upper Svaneti. Training hall with tatami, 11 rooms for 40 people, three to four meals a day.
 
 ## Shop
@@ -1379,12 +1383,15 @@ PAGES = [
     ("/culture/", "culture/index.html", "Our story | Chidaoba and the CHIDAOBA brand",
      "The story of Chidaoba, Georgia’s traditional wrestling (UNESCO Intangible Cultural Heritage, 2018), and why we chose the name: a Georgian-rooted brand for wrestling, grappling, BJJ and judo.", culture),
     ("/camps/", "camps/index.html", "BJJ, Wrestling and Judo Camps in Georgia | CHIDAOBA",
-     "Training camps in Georgia for BJJ and grappling, freestyle and Greco-Roman wrestling, and judo, with local coaches, accommodation and meals. Next camp: BJJ and grappling, spring 2027, Svaneti.", camps),
+     "Training camps in Georgia for BJJ and grappling, freestyle and Greco-Roman wrestling, and judo, with local coaches, accommodation and meals. Next camp: BJJ winter camp in Bakuriani, 19 to 24 January 2027.", camps),
     ("/camps/camp/", "camps/camp/index.html", "Camp | CHIDAOBA",
      "Camp details, packages, schedule and registration | CHIDAOBA.", camp_detail),
     ("/camps/spring-2027/", "camps/spring-2027/index.html", "BJJ and Grappling Camp in Svaneti, Spring 2027 | CHIDAOBA",
      "BJJ and no-gi grappling in the mountains of Svaneti, Georgia, in spring 2027. Training, accommodation and meals in one sports complex.",
      lambda: '<script>window.CHD_CAMP_SLUG="bjj-grappling-spring-2027"</script>' + camp_detail()),
+    ("/camps/bakuriani-winter-2027/", "camps/bakuriani-winter-2027/index.html", "BJJ Winter Camp in Bakuriani, 19 to 24 January 2027 | CHIDAOBA",
+     "Six-day Brazilian jiu-jitsu winter camp in Bakuriani, Georgia, run by Black Eagle BJJ. For kids from 7, teenagers and adults. Three sessions and three meals a day, 900 GEL.",
+     lambda: '<script>window.CHD_CAMP_SLUG="bakuriani-winter-2027"</script>' + camp_detail()),
     ("/camps/bjj-grappling-georgia/", "camps/bjj-grappling-georgia/index.html", SPORT_PAGES["bjj"]["title"], SPORT_PAGES["bjj"]["desc"], lambda: sport_page("bjj")),
     ("/camps/wrestling-georgia/", "camps/wrestling-georgia/index.html", SPORT_PAGES["wrestling"]["title"], SPORT_PAGES["wrestling"]["desc"], lambda: sport_page("wrestling")),
     ("/camps/judo-georgia/", "camps/judo-georgia/index.html", SPORT_PAGES["judo"]["title"], SPORT_PAGES["judo"]["desc"], lambda: sport_page("judo")),
