@@ -1,6 +1,295 @@
 [
  {
   "addons": [],
+  "address": "Agmashenebeli Street 87, Bakuriani",
+  "age_max": null,
+  "age_min": 7,
+  "bank_details": null,
+  "bring": [
+   {
+    "item": "BJJ gi",
+    "item_ka": "BJJ კიმონო",
+    "shop": "bjj-gi"
+   },
+   {
+    "item": "Rashguard",
+    "item_ka": "რაშგარდი",
+    "shop": "rashguard-short-sleeve"
+   },
+   {
+    "item": "Fight shorts or spats",
+    "item_ka": "შორტები ან სპატსი",
+    "shop": "fight-shorts"
+   },
+   {
+    "item": "Slides for off the mat",
+    "item_ka": "ჩუსტები ტატამის გარეთ",
+    "shop": "slides"
+   },
+   {
+    "item": "Water bottle",
+    "item_ka": "წყლის ბოთლი",
+    "shop": "water-bottle"
+   },
+   {
+    "item": "Mouthguard",
+    "item_ka": "კბილების დამცავი",
+    "shop": "mouthguard"
+   },
+   {
+    "item": "Warm winter clothes, a hat, gloves and snow boots",
+    "item_ka": "თბილი ზამთრის ტანსაცმელი, ქუდი, ხელთათმანები და თოვლის ფეხსაცმელი"
+   },
+   {
+    "item": "The signed waiver (under 18: signed by a parent)",
+    "item_ka": "ხელმოწერილი ფორმა (18 წლამდე: მშობლის ხელმოწერით)"
+   },
+   {
+    "item": "Any personal medication",
+    "item_ka": "პირადი მედიკამენტები"
+   }
+  ],
+  "capacity": null,
+  "city": "Bakuriani",
+  "coaches": [],
+  "country": "Georgia",
+  "cover_url": "https://chidaoba.com/assets/img/camps/bakuriani/eurika-hotel-snow.jpg",
+  "currency": "GEL",
+  "dates_note": null,
+  "deposit_pct": 0,
+  "description": "Black Eagle BJJ from Rustavi runs this winter camp in Bakuriani from 19 to 24 January 2027: six days and five nights at Hotel Eurika. The hotel is booked, so the camp goes ahead on these dates.\n\nThe camp is open to everyone, whatever your club or experience. Adults train at full intensity with technique, drilling and sparring. Kids train in their own group, build discipline and fitness, and spend their free time on snow activities and team games with friends.\n\nThe week ends with a camp championship with prizes on the last day.",
+  "discipline": "bjj",
+  "early_bird_deadline": null,
+  "end_date": "2027-01-24",
+  "excluded": [
+   "Ski passes and equipment hire",
+   "Personal expenses"
+  ],
+  "faq": [
+   {
+    "a": "Yes, from 7 years old. Kids are with the coaches day and night. Phones stay with the coaches overnight so everyone sleeps well, and photos and videos go to the parents’ chat every day. A parent or guardian signs the under 18 waiver.",
+    "a_ka": "დიახ, 7 წლიდან. ბავშვები მთელი დღე-ღამე მწვრთნელების მეთვალყურეობის ქვეშ არიან. ჯანსაღი ძილისთვის ტელეფონები ღამით მწვრთნელებთან ინახება, ფოტოები და ვიდეოები კი ყოველდღე მშობლების ჩათში იგზავნება. 18 წლამდე მონაწილისთვის ფორმას ხელს აწერს მშობელი ან მეურვე.",
+    "q": "Can kids come without their parents?",
+    "q_ka": "შეუძლიათ ბავშვებს მშობლების გარეშე წამოსვლა?"
+   },
+   {
+    "a": "No. The camp is open to everyone, whatever your club or experience.",
+    "a_ka": "არა. ბანაკი ღიაა ყველასთვის, კლუბისა და გამოცდილების მიუხედავად.",
+    "q": "Do I need to train at Black Eagle BJJ?",
+    "q_ka": "აუცილებელია Black Eagle BJJ-ში ვვარჯიშობდე?"
+   },
+   {
+    "a": "Yes. The first person from a family pays 900 ₾, the second 850 ₾, and the third and every one after 800 ₾.",
+    "a_ka": "დიახ. ოჯახიდან პირველი მონაწილე იხდის 900 ₾-ს, მეორე 850 ₾-ს, მესამე და ყოველი შემდეგი 800 ₾-ს.",
+    "q": "Is there a family discount?",
+    "q_ka": "არის ოჯახის ფასდაკლება?"
+   },
+   {
+    "a": "Send a request on this page. We contact you to confirm, and a 50 ₾ payment holds your spot. Spots are limited.",
+    "a_ka": "გამოგზავნეთ მოთხოვნა ამ გვერდზე. დასადასტურებლად დაგიკავშირდებით, ადგილს კი 50 ₾-ის წინასწარი გადახდა აჯავშნის. ადგილები შეზღუდულია.",
+    "q": "How do I book a spot?",
+    "q_ka": "როგორ დავჯავშნო ადგილი?"
+   },
+   {
+    "a": "A bus takes the group from Rustavi to Bakuriani and back. It is included in the price.",
+    "a_ka": "ჯგუფს ავტობუსი წაიყვანს რუსთავიდან ბაკურიანში და უკან დააბრუნებს. ეს ფასში შედის.",
+    "q": "How do we get to Bakuriani?",
+    "q_ka": "როგორ ჩავალთ ბაკურიანში?"
+   }
+  ],
+  "featured": true,
+  "fit_for": [
+   "Kids from 7, in their own group",
+   "Teenagers",
+   "Adults of every level, from any club"
+  ],
+  "gallery": [
+   {
+    "alt": "Hotel Eurika in the snow, Bakuriani",
+    "alt_ka": "სასტუმრო ევრიკა თოვლში, ბაკურიანი",
+    "url": "https://chidaoba.com/assets/img/camps/bakuriani/eurika-hotel-snow.jpg"
+   },
+   {
+    "alt": "Lounge with table tennis and a mountain view",
+    "alt_ka": "მისაღები მაგიდის ჩოგბურთით და მთის ხედით",
+    "url": "https://chidaoba.com/assets/img/camps/bakuriani/lounge-mountain-view.jpg"
+   },
+   {
+    "alt": "Upstairs lounge with big windows",
+    "alt_ka": "ზედა სართულის მისაღები დიდი ფანჯრებით",
+    "url": "https://chidaoba.com/assets/img/camps/bakuriani/lounge-hall.jpg"
+   },
+   {
+    "alt": "Hotel restaurant",
+    "alt_ka": "სასტუმროს რესტორანი",
+    "url": "https://chidaoba.com/assets/img/camps/bakuriani/dining-hall.jpg"
+   },
+   {
+    "alt": "Room for four with its own bathroom",
+    "alt_ka": "ოთხადგილიანი ნომერი საკუთარი სააბაზანოთი",
+    "url": "https://chidaoba.com/assets/img/camps/bakuriani/room-private-bathroom.jpg"
+   },
+   {
+    "alt": "Room with three beds",
+    "alt_ka": "სამსაწოლიანი ნომერი",
+    "url": "https://chidaoba.com/assets/img/camps/bakuriani/room-three-beds.jpg"
+   },
+   {
+    "alt": "Room with two beds and a bunk bed",
+    "alt_ka": "ნომერი ორი საწოლით და ორსართულიანი საწოლით",
+    "url": "https://chidaoba.com/assets/img/camps/bakuriani/room-bunk-beds.jpg"
+   },
+   {
+    "alt": "Hotel lobby",
+    "alt_ka": "სასტუმროს ფოიე",
+    "url": "https://chidaoba.com/assets/img/camps/bakuriani/lobby.jpg"
+   },
+   {
+    "alt": "Hall and stairs",
+    "alt_ka": "დერეფანი და კიბე",
+    "url": "https://chidaoba.com/assets/img/camps/bakuriani/upstairs-hall.jpg"
+   }
+  ],
+  "group_discount_pct": 0,
+  "group_min": null,
+  "id": "f596e9ad-6f0f-454e-be04-577d54faad0d",
+  "included": [
+   "5 nights at Hotel Eurika",
+   "Three full meals a day",
+   "Three training sessions a day, plus open mats",
+   "Tatami hall inside the hotel",
+   "Camp championship with prizes on the last day",
+   "A certificate for every participant",
+   "Snow activities and team games",
+   "Bus from Rustavi to Bakuriani and back"
+  ],
+  "intensity": null,
+  "ka": {
+   "address": "აღმაშენებლის ქუჩა 87, ბაკურიანი",
+   "city": "ბაკურიანი",
+   "country": "საქართველო",
+   "description": "რუსთაველი Black Eagle BJJ ბაკურიანში ზამთრის ბანაკს 2027 წლის 19-დან 24 იანვრამდე ატარებს: ექვსი დღე და ხუთი ღამე სასტუმრო ევრიკაში. სასტუმრო უკვე დაჯავშნილია, ამიტომ ბანაკი ამ თარიღებში ჩატარდება.\n\nბანაკი ღიაა ყველასთვის, კლუბისა და გამოცდილების მიუხედავად. ზრდასრულები მაქსიმალური დატვირთვით ივარჯიშებენ: ტექნიკა, დრილი და სპარინგი. ბავშვები ცალკე ჯგუფში ვარჯიშობენ, ივითარებენ დისციპლინასა და ფიზიკურ მონაცემებს, თავისუფალ დროს კი თოვლის აქტივობებსა და გუნდურ თამაშებში ატარებენ.\n\nკვირა ბოლო დღეს ბანაკის ჩემპიონატით სრულდება, პრიზებით.",
+   "excluded": [
+    "სათხილამურო საშვი და აღჭურვილობის ქირა",
+    "პირადი ხარჯები"
+   ],
+   "fit_for": [
+    "ბავშვები 7 წლიდან, ცალკე ჯგუფში",
+    "მოზარდები",
+    "ზრდასრულები ნებისმიერი დონისა და კლუბიდან"
+   ],
+   "included": [
+    "5 ღამე სასტუმრო ევრიკაში",
+    "სამჯერადი სრულფასოვანი კვება",
+    "დღეში სამი ვარჯიში და open mat-ები",
+    "ტატამის დარბაზი სასტუმროშივე",
+    "ბანაკის ჩემპიონატი პრიზებით ბოლო დღეს",
+    "სერტიფიკატი ყველა მონაწილეს",
+    "თოვლის აქტივობები და გუნდური თამაშები",
+    "ავტობუსი რუსთავიდან ბაკურიანში და უკან"
+   ],
+   "level": "ყველა დონე",
+   "summary": "ბრაზილიური ჯიუ-ჯიცუს ექვსი დღე თოვლში, რუსთაველი Black Eagle BJJ-ისგან. დღეში სამი ვარჯიში და სამჯერადი კვება, ტატამის დარბაზი სასტუმროშივეა. ბავშვებისთვის 7 წლიდან, მოზარდებისა და ზრდასრულებისთვის.",
+   "title": "Black Eagle BJJ-ის ზამთრის ბანაკი, ბაკურიანი 2027",
+   "venue": "სასტუმრო ევრიკა",
+   "venue_info": "სასტუმრო ევრიკა ბაკურიანში, აღმაშენებლის ქუჩაზე მდებარეობს. ტატამის დარბაზი, რესტორანი და ნომრები ერთ შენობაშია, ასე რომ ვარჯიშებს შორის თოვლში სიარული არ გიწევთ.\n\nნომრები სამ ან ოთხ ადამიანზეა. ზედა სართულზე ნათელი მისაღებია მაგიდის ჩოგბურთით და მთის ხედით."
+  },
+  "level": "All levels",
+  "map_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Eurika+Bakuriani",
+  "packages": [
+   {
+    "description": "Everything listed on this page, for one person.",
+    "description_ka": "ყველაფერი, რაც ამ გვერდზეა ჩამოთვლილი, ერთი ადამიანისთვის.",
+    "early_price": null,
+    "features": [
+     "5 nights at Hotel Eurika",
+     "3 meals a day",
+     "3 training sessions a day",
+     "Bus from Rustavi and back"
+    ],
+    "features_ka": [
+     "5 ღამე სასტუმრო ევრიკაში",
+     "სამჯერადი კვება",
+     "დღეში 3 ვარჯიში",
+     "ავტობუსი რუსთავიდან და უკან"
+    ],
+    "id": "camp",
+    "name": "Full camp",
+    "name_ka": "სრული ბანაკი",
+    "price": 900
+   }
+  ],
+  "payment_days": 7,
+  "registration_deadline": null,
+  "reviews": [],
+  "schedule": [
+   {
+    "day": "Every day",
+    "day_ka": "ყოველდღე",
+    "items": [
+     {
+      "note": "Technique, drilling and sparring, with separate groups for kids and adults.",
+      "note_ka": "ტექნიკა, დრილი და სპარინგი, ბავშვებისა და ზრდასრულების ცალკე ჯგუფებით.",
+      "time": "",
+      "title": "Three training sessions",
+      "title_ka": "სამი ვარჯიში"
+     },
+     {
+      "note": "Free sparring on the tatami.",
+      "note_ka": "თავისუფალი სპარინგი ტატამზე.",
+      "time": "",
+      "title": "Open mat",
+      "title_ka": "Open mat"
+     },
+     {
+      "note": "In the hotel restaurant.",
+      "note_ka": "სასტუმროს რესტორანში.",
+      "time": "",
+      "title": "Three full meals",
+      "title_ka": "სამჯერადი კვება"
+     },
+     {
+      "note": "Free time outside in the snow and games together.",
+      "note_ka": "თავისუფალი დრო თოვლში და ერთად თამაში.",
+      "time": "",
+      "title": "Snow and team games",
+      "title_ka": "თოვლი და გუნდური თამაშები"
+     }
+    ]
+   },
+   {
+    "day": "24 January",
+    "day_ka": "24 იანვარი",
+    "items": [
+     {
+      "note": "Matches for every group, with prizes.",
+      "note_ka": "შეჯიბრი ყველა ჯგუფისთვის, პრიზებით.",
+      "time": "",
+      "title": "Camp championship",
+      "title_ka": "ბანაკის ჩემპიონატი"
+     },
+     {
+      "note": "Every participant gets a certificate before the bus back to Rustavi.",
+      "note_ka": "ყველა მონაწილე იღებს სერტიფიკატს, შემდეგ ავტობუსით ვბრუნდებით რუსთავში.",
+      "time": "",
+      "title": "Certificates and the bus home",
+      "title_ka": "სერტიფიკატები და გზა სახლისკენ"
+     }
+    ]
+   }
+  ],
+  "show_urgency": true,
+  "slug": "bakuriani-winter-2027",
+  "start_date": "2027-01-19",
+  "status": "published",
+  "summary": "Six days of Brazilian jiu-jitsu in the snow, run by Black Eagle BJJ from Rustavi. Three sessions and three meals a day, with the tatami hall inside the hotel. For kids from 7, teenagers and adults.",
+  "title": "Black Eagle BJJ Winter Camp, Bakuriani 2027",
+  "venue": "Hotel Eurika",
+  "venue_info": "Hotel Eurika is on Agmashenebeli Street in Bakuriani. The tatami hall, the restaurant and the rooms are all in the same building, so nobody walks through the snow between sessions.\n\nRooms sleep three or four people. Upstairs there is a bright lounge with table tennis and a view of the mountains.",
+  "venue_key": null
+ },
+ {
+  "addons": [],
   "address": null,
   "age_max": null,
   "age_min": 14,
