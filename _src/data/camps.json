@@ -51,7 +51,33 @@
   ],
   "capacity": null,
   "city": "Bakuriani",
-  "coaches": [],
+  "coaches": [
+   {
+    "bio": "Amiran founded Black Eagle BJJ in Rustavi and leads the training at this camp.",
+    "bio_ka": "ამირანმა რუსთავში Black Eagle BJJ დააარსა და ამ ბანაკში ვარჯიშებს ხელმძღვანელობს.",
+    "name": "Amiran Svimonishvili",
+    "name_ka": "ამირან სვიმონიშვილი",
+    "photo": "https://chidaoba.com/assets/img/camps/coaches/amiran-svimonishvili.jpg",
+    "role": "Head coach, BJJ brown belt",
+    "role_ka": "მთავარი მწვრთნელი, BJJ ყავისფერი ქამარი",
+    "titles": [
+     "UWW World Championships silver medal",
+     "AJP World Championships bronze medal",
+     "AJP European Championships bronze medal",
+     "Member of the Georgian national team",
+     "Founder and head coach of Black Eagle BJJ",
+     "Co-founder of ADCC Georgia"
+    ],
+    "titles_ka": [
+     "UWW-ის მსოფლიო ჩემპიონატის ვერცხლის მედალი",
+     "AJP-ის მსოფლიო ჩემპიონატის ბრინჯაოს მედალი",
+     "AJP-ის ევროპის ჩემპიონატის ბრინჯაოს მედალი",
+     "საქართველოს ნაკრების წევრი",
+     "Black Eagle BJJ-ის დამფუძნებელი და მთავარი მწვრთნელი",
+     "ADCC Georgia-ს თანადამფუძნებელი"
+    ]
+   }
+  ],
   "country": "Georgia",
   "cover_url": "https://chidaoba.com/assets/img/camps/bakuriani/eurika-hotel-snow.jpg",
   "currency": "GEL",
@@ -213,7 +239,7 @@
      "დღეში 3 ვარჯიში",
      "ავტობუსი რუსთავიდან და უკან"
     ],
-    "id": "camp",
+    "id": "full-camp",
     "name": "Full camp",
     "name_ka": "სრული ბანაკი",
     "price": 900
