@@ -2410,3 +2410,9 @@ html[lang="ka"] .foot-col a,html[lang="ka"] .foot-grid a{font-size:15px;overflow
 .ig-wa{margin-top:40px;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;border-radius:999px;background:#fff;color:#0A0A0A;font-weight:700;font-size:17px;text-decoration:none}
 .ig-wa svg{width:22px;height:22px}
 .ig-note{text-align:center;font-size:13px;color:#8A8A8A;margin-top:10px}
+
+/* camp hero: one row of equal buttons (request a spot + share) */
+.camp-hero .hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.camp-hero .hero-row .btn,.camp-hero .hero-row .share-btn{height:52px;min-height:52px;margin:0;padding:0 24px;font-size:16px;line-height:1}
+.hero-status-text{font-size:15px;font-weight:600;color:#CCCCCC}
+#book{scroll-margin-top:100px}

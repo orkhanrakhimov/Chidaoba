@@ -294,7 +294,7 @@
       fact('Dates', (c.start_date ? H.dateRange(c.start_date, c.end_date) : (c.dates_note || H.dateRange()))) + (n ? fact('Duration', n + ' days') : '') +
       fact('Where', [c.venue, c.city, c.country].filter(Boolean).join(', ') || 'TBA') + (c.level ? fact('Level', c.level) : '') +
       (s ? fact('Spots', s.left ? s.left + ' of ' + c.capacity + ' left' : 'Full (waitlist open)') : '') +
-      '</div><div class="hero-row"><span class="cc-status hero-status st-' + st.key + '">' + e(st.label) + '</span>' + shareHtml() + '</div>' + (canBook ? urgency(c, s) : '') + '</div></section>';
+      '</div><div class="hero-row">' + (canBook && (c.packages || []).length ? '<a class="btn btn-primary hero-book" href="#book">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + ' <span class="arr">→</span></a>' : '<span class="hero-status-text">' + e(st.label) + '</span>') + shareHtml() + '</div>' + (canBook ? urgency(c, s) : '') + '</div></section>';
 
     html += '<section class="section light camp-body"><div class="wrap camp-grid"><div class="camp-main">';
     if (c.summary) html += '<p class="lead">' + e(c.summary) + '</p>';
