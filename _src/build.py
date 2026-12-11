@@ -189,7 +189,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "117"
+ASSET_V = "118"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -1279,18 +1279,24 @@ def notfound():
 <div style="margin-top:36px"><a class="btn btn-primary" href="/">Back to home {arrow()}</a></div></div></section>"""
 
 def ig_links():
-    rows = [("/camps/bakuriani-winter-2027/", "BJJ winter camp", "19 to 24 January, Bakuriani", " ig-main"),
-            ("/camps/spring-2027/", "BJJ and grappling camp", "Spring 2027, Svaneti", ""),
-            ("/camps/#interest", "I am interested in a camp", "Leave your name and WhatsApp number", ""),
-            ("/shop/", "Shop", "Gis, training wear and gear", ""),
-            ("/culture/", "Our story", "What chidaoba is and where the name comes from", ""),
-            (f"https://wa.me/{WA_NUM}?text=Hi%20CHIDAOBA%2C%20", "Write to us on WhatsApp", "We usually reply the same day", "")]
-    li = "".join(f'<a class="ig-row{cls}" href="{h}"{" rel=noopener" if h.startswith("http") else ""}><span><b>{t}</b><em>{s}</em></span><i aria-hidden="true">→</i></a>' for h, t, s, cls in rows)
+    WAL = f"https://wa.me/{WA_NUM}?text=Hi%20CHIDAOBA%2C%20"
+    def camp(h, img, t, d, tag, main=False):
+        return (f'<a class="ig-camp{" ig-main" if main else ""}" href="{h}"><img src="{img}" alt="" width="72" height="72" loading="eager">'
+                f'<span><em class="ig-tag">{tag}</em><b>{t}</b><small>{d}</small></span><i aria-hidden="true">→</i></a>')
+    def row(h, t, s):
+        return f'<a class="ig-row" href="{h}"><span><b>{t}</b><em>{s}</em></span><i aria-hidden="true">→</i></a>'
     return f"""
+<style>.wa-float{{display:none!important}}</style>
 <section class="page-hero dark ig-page"><div class="wrap">
 <h1 class="display h-md">CHIDAOBA</h1>
 <p class="body soft">Training camps in Georgia for BJJ, grappling, wrestling and judo.</p>
-<nav class="ig-list" aria-label="Links">{li}</nav>
+<div class="ig-sec"><h2 class="ig-h">Camps</h2>
+{camp("/camps/bakuriani-winter-2027/", "/assets/img/camps/bakuriani/thumb.jpg", "BJJ winter camp", "19 to 24 January 2027, Bakuriani", "Booking open", True)}
+{camp("/camps/spring-2027/", "/assets/venues/mulakhi/exterior-sm.webp", "BJJ and grappling camp", "Spring 2027, Svaneti", "Dates coming soon")}
+<a class="ig-more" href="/camps/#interest">Not ready to book? Leave your WhatsApp number and we will message you</a></div>
+<div class="ig-sec"><h2 class="ig-h">More from CHIDAOBA</h2>{row("/shop/", "Shop", "Gis, training wear and gear")}{row("/culture/", "Our story", "What chidaoba is and where the name comes from")}</div>
+<a class="ig-wa" href="{WAL}" rel="noopener">{WA_ICON}<span>Message us on WhatsApp</span></a>
+<p class="ig-note">We usually reply the same day</p>
 </div></section>"""
 
 def unsubscribe():
