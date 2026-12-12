@@ -132,6 +132,14 @@
       sel.insertBefore(g, sel.firstChild);
       if (wantI) [].forEach.call(sel.options, function (o) { o.selected = o.value === wantI; });
     }
+    // a link to /camps/#interest: the camp list loads after the browser jumps, which pushes the form down,
+    // so jump again once the list is on the page
+    function toInterest() {
+      if (location.hash !== '#interest') return;
+      var t = document.getElementById('interest'); if (!t) return;
+      t.scrollIntoView({ block: 'start' });
+      setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 400);
+    }
     // sport tabs only help when there are camps in more than one sport
     function showTabs() {
       var sports = {}; all.forEach(function (c) { if (c.status !== 'completed') sports[c.discipline] = 1; });
@@ -149,8 +157,8 @@
       tabs.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.f === k ? 'true' : 'false'); });
       render(k);
     }
-    H.api.listCamps().then(function (c) { all = (c || []).map(loc); counts(); fillInterest(); showTabs(); pick(start && document.querySelector('.disc-tabs [data-f="' + start + '"]') ? start : 'all'); })
-      .catch(function () { list.innerHTML = /camp-pre/.test(preHtml) ? preHtml : '<p class="body soft">Camps could not be loaded. Please refresh, or message us on WhatsApp.</p>'; });
+    H.api.listCamps().then(function (c) { all = (c || []).map(loc); counts(); fillInterest(); showTabs(); pick(start && document.querySelector('.disc-tabs [data-f="' + start + '"]') ? start : 'all'); toInterest(); })
+      .catch(function () { list.innerHTML = /camp-pre/.test(preHtml) ? preHtml : '<p class="body soft">Camps could not be loaded. Please refresh, or message us on WhatsApp.</p>'; toInterest(); });
     tabs.forEach(function (t) {
       t.addEventListener('click', function () {
         pick(t.dataset.f);
