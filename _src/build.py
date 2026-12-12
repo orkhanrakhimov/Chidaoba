@@ -189,7 +189,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "122"
+ASSET_V = "123"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -1317,27 +1317,35 @@ def unsubscribe():
 </div></section>"""
 
 def contact():
-    topics = ["General question", "Camps &amp; events", "Coach / athlete / club", "Partnership or collaboration", "Press", "Shop &amp; apparel"]
+    topics = ["General question", "Camps &amp; events", "Shop &amp; apparel", "Coach / athlete / club", "Partnership or collaboration", "Press"]
     opts = "".join(f"<option value=\"{t}\">{t}</option>" for t in topics)
+    MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+    Q_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
     return f"""
 <section class="page-hero dark">
   {sym_svg("ghost")}
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Contact</span></span></h1>
-    <p class="lead soft fade-load">Questions about camps, clubs, partnerships or the brand? Write to us, or message us on WhatsApp.</p>
+    <p class="lead soft fade-load">Questions about a camp, the shop or working with us? Choose how you want to reach us.</p>
   </div>
 </section>
-<section class="section dark" style="padding-top:0">
+<section class="section dark ct-ways" style="padding-top:0">
+  <div class="wrap">
+    <div class="ct-grid">
+      <a class="ct-way" href="#ask">{Q_ICON}<b>Send a question</b><span>Fill in the form below. We reply by email or WhatsApp.</span><em class="btn btn-primary">Write a question</em></a>
+      <a class="ct-way" href="mailto:{EMAIL}">{MAIL_ICON}<b>Email us</b><span>{EMAIL}</span><em class="btn btn-ghost">Open email</em></a>
+      <a class="ct-way" href="{WA}" rel="noopener">{WA_ICON}<b>WhatsApp us</b><span>{WA_SHOW}. We usually reply the same day.</span><em class="btn btn-ghost">Open WhatsApp</em></a>
+    </div>
+  </div>
+</section>
+<section class="section dark" id="ask" aria-labelledby="ask-h" style="padding-top:0">
   <div class="wrap reg">
     <div class="reg-intro">
-      <div class="contact-list stagger">
-        <a href="mailto:{EMAIL}"><span class="label muted">Email</span><b>{EMAIL}</b></a>
-        <a href="{WA}" rel="noopener"><span class="label muted">WhatsApp</span><b>{WA_SHOW}</b></a>
-        <a href="{IG}" rel="noopener"><span class="label muted">Instagram</span><b>{IG_HANDLE}</b></a>
-        <a href="{FB}" rel="noopener"><span class="label muted">Facebook</span><b>fb.com/chidaoba</b></a>
-      </div>
+      <h2 id="ask-h" class="display h-md">Send a question</h2>
+      <p class="body soft" style="margin-top:14px">Tell us what you want to know. We read every message and reply as soon as we can.</p>
+      <p class="body soft" style="margin-top:22px">Also on <a href="{IG}" rel="noopener">Instagram</a> and <a href="{FB}" rel="noopener">Facebook</a>.</p>
     </div>
-    <form id="contact-form" class="js-form stagger" data-db="message" data-key="{WEB3FORMS_KEY}" data-done="contact-done" novalidate>
+    <form id="contact-form" class="js-form" data-db="message" data-key="{WEB3FORMS_KEY}" data-done="contact-done" novalidate>
       <input type="hidden" name="subject" value="New message, chidaoba.com">
       <input type="hidden" name="from_name" value="chidaoba.com">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1345,16 +1353,26 @@ def contact():
       <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="c-topic">Topic</label><select id="c-topic" name="topic">{opts}</select></div>
       <div class="field"><label for="c-phone">Phone / WhatsApp <em>optional</em></label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
-      <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+      <div class="field full"><label for="c-msg">Your question</label><textarea id="c-msg" name="message" required></textarea></div>
       <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree that CHIDAOBA may use these details to reply to me, as described in the <a href="/privacy/">privacy notice</a>.</span></label>
-      <div class="form-foot"><button class="btn btn-primary" type="submit">Send message {arrow()}</button><p class="form-msg" aria-live="polite"></p></div>
+      <div class="form-foot"><button class="btn btn-primary" type="submit">Send question {arrow()}</button><p class="form-msg" aria-live="polite"></p></div>
     </form>
     <div class="done" id="contact-done" role="status">
-      <h3 class="display h-md">Thank you<span class="dot">.</span></h3>
-      <p class="body soft">We’ll reply as soon as we can, usually within a few days. For anything urgent, message us on <a href="{WA}" rel="noopener">WhatsApp</a>.</p>
+      <h3 class="display h-md">Thank you</h3>
+      <p class="body soft">We’ll reply as soon as we can. For anything urgent, message us on <a href="{WA}" rel="noopener">WhatsApp</a>.</p>
     </div>
   </div>
-</section>"""
+</section>
+<script>
+(function () {{
+  // arriving from a camp page: topic and the first words of the question are filled in
+  var q = new URLSearchParams(location.search), about = q.get('about');
+  if (!about) return;
+  var t = document.getElementById('c-topic'), m = document.getElementById('c-msg');
+  if (t) [].forEach.call(t.options, function (o) {{ if (/^Camps|^ბანაკ/.test(o.textContent)) o.selected = true; }});
+  if (m && !m.value) m.value = (document.documentElement.lang === 'ka' ? 'კითხვა ბანაკზე "' : 'A question about "') + about + '": ';
+}})();
+</script>"""
 
 LLMS = """# CHIDAOBA
 

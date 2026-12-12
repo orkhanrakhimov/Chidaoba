@@ -402,7 +402,7 @@
     }
     if (c.start_date && c.status !== 'completed') html += calHtml(c);
     if (canBook && (c.packages || []).length) html += '<a class="book-wa book-int" href="/camps/?camp=' + encodeURIComponent(c.slug) + '#interest">Not ready to request? Tell us you are interested</a>';
-    html += '<a class="book-wa" href="' + WA + '?text=' + encodeURIComponent('Hi CHIDAOBA, a question about ' + c.title + ': ') + '" rel="noopener">Questions? WhatsApp us</a></div></aside>';
+    html += '<a class="book-wa" href="/contact/?about=' + encodeURIComponent(c.title) + '#ask">Questions? Contact us</a></div></aside>';
     html += '</div></section>';
     if (canBook && (c.packages || []).length) html += '<div class="book-bar dark" id="book-bar"><div><span>From</span><b>' + H.money(H.fromPrice(c), c.currency) + '</b></div><a class="btn btn-primary" href="#book">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + '</a></div>';
     html += modal(c, st);
