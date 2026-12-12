@@ -1572,3 +1572,11 @@ update public.camps
    set coaches = coaches || $j$[{"photo": "https://chidaoba.com/assets/img/camps/coaches/amiran-svimonishvili.jpg", "name": "Amiran Svimonishvili", "name_ka": "ამირან სვიმონიშვილი", "role": "Head coach, BJJ brown belt", "role_ka": "მთავარი მწვრთნელი, BJJ ყავისფერი ქამარი", "titles": ["UWW World Championships silver medal", "AJP World Championships bronze medal", "AJP European Championships bronze medal", "Member of the Georgian national team", "Founder and head coach of Black Eagle BJJ", "Co-founder of ADCC Georgia"], "titles_ka": ["UWW-ის მსოფლიო ჩემპიონატის ვერცხლის მედალი", "AJP-ის მსოფლიო ჩემპიონატის ბრინჯაოს მედალი", "AJP-ის ევროპის ჩემპიონატის ბრინჯაოს მედალი", "საქართველოს ნაკრების წევრი", "Black Eagle BJJ-ის დამფუძნებელი და მთავარი მწვრთნელი", "ADCC Georgia-ს თანადამფუძნებელი"], "bio": "Amiran founded Black Eagle BJJ in Rustavi and leads the training at this camp.", "bio_ka": "ამირანმა რუსთავში Black Eagle BJJ დააარსა და ამ ბანაკში ვარჯიშებს ხელმძღვანელობს."}]$j$::jsonb
  where slug = 'bakuriani-winter-2027'
    and not coaches @> '[{"name":"Amiran Svimonishvili"}]';
+-- CHIDAOBA update 026: Georgian venue, city and country for the Svaneti spring camp, so the Georgian camp list shows them in Georgian.
+-- Safe to run more than once: only fills the fields that are still empty.
+update public.camps
+   set ka = coalesce(ka, '{}'::jsonb)
+          || case when coalesce(ka->>'venue', '') = '' then '{"venue":"ილია გაბლიანის სპორტული კომპლექსი"}'::jsonb else '{}'::jsonb end
+          || case when coalesce(ka->>'city', '') = '' then '{"city":"მულახი, სვანეთი"}'::jsonb else '{}'::jsonb end
+          || case when coalesce(ka->>'country', '') = '' then '{"country":"საქართველო"}'::jsonb else '{}'::jsonb end
+ where slug = 'bjj-grappling-spring-2027';

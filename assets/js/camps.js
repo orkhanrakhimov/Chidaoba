@@ -58,18 +58,21 @@
   function card(c) {
     var st = state(c), s = spots(c), from = H.fromPrice(c), early = H.isEarly(c);
     var n = H.days(c.start_date, c.end_date);
-    var cv = H.cover(c), v = H.venue(c);
+    var cv = H.cover(c);
+    var when = c.start_date ? H.dateRange(c.start_date, c.end_date) : (c.dates_note || H.dateRange());
+    var open = st.key === 'open' || st.key === 'few';
+    var where = [c.venue, c.city].filter(Boolean).join(', ') || c.country || 'TBA';
     return '<a class="camp-card st-' + st.key + (c.featured ? ' featured' : '') + (cv ? ' has-img' : '') + '" href="' + campUrl(c.slug) + '">' +
-      (cv ? '<div class="cc-img"><img src="' + e(cv.thumb) + '"' + (cv.url && cv.url !== cv.thumb ? ' srcset="' + e(cv.thumb) + ' 640w, ' + e(cv.url) + ' 1600w" sizes="(min-width:900px) 55vw, 100vw"' : '') + ' alt="' + e(cv.alt || '') + '" loading="lazy"></div>' : '') + '<div class="cc-body">' +
-      '<div class="cc-top"><span class="label">' + e(H.DISC[c.discipline] || '') + '</span><span class="cc-status">' + e(st.label) + '</span></div>' +
+      (cv ? '<div class="cc-img"><img src="' + e(cv.thumb) + '"' + (cv.url && cv.url !== cv.thumb ? ' srcset="' + e(cv.thumb) + ' 640w, ' + e(cv.url) + ' 1600w" sizes="(min-width:900px) 55vw, 100vw"' : '') + ' alt="' + e(cv.alt || '') + '" loading="lazy">' +
+        '<span class="cc-date">' + e(when) + '</span></div>' : '') + '<div class="cc-body">' +
+      '<div class="cc-top"><span class="label">' + e(H.DISC[c.discipline] || '') + '</span><span class="cc-state">' + e(st.label) + '</span></div>' +
       '<h3>' + e(c.title) + '</h3>' +
-      '<dl class="cc-meta"><div><dt>Dates</dt><dd>' + e((c.start_date ? H.dateRange(c.start_date, c.end_date) : (c.dates_note || H.dateRange()))) + (n ? ' · ' + n + ' days' : '') + '</dd></div>' +
-      '<div><dt>Where</dt><dd>' + e([c.city, c.country].filter(Boolean).join(', ') || 'TBA') + '</dd></div>' +
-      (c.level ? '<div><dt>Level</dt><dd>' + e(c.level) + '</dd></div>' : '') + '</dl>' +
-      (c.summary ? '<p class="cc-sum">' + e(c.summary) + '</p>' : '') +
-      '<div class="cc-foot"><div class="cc-price">' + (from != null ? '<span>From</span><b>' + H.money(from, c.currency) + '</b>' + (early ? '<em>Early-bird</em>' : '') : '<b>Price TBA</b>') + '</div>' +
-      (s && c.status !== 'completed' ? '<div class="cc-spots"><span>' + (s.left ? s.left + ' of ' + c.capacity + ' spots left' : 'Waitlist open') + '</span><i><b style="width:' + s.pct + '%"></b></i></div>' : '') +
-      '<span class="cc-cta">' + (st.key === 'open' || st.key === 'few' ? 'See camp &amp; request' : 'View camp') + ' <span class="arr">→</span></span></div></div></a>';
+      '<dl class="cc-meta"><div><dt>Dates</dt><dd>' + e(when) + (n ? ', ' + n + (KA ? ' დღე' : ' days') : '') + '</dd></div>' +
+      '<div><dt>Where</dt><dd>' + e(where) + '</dd></div>' +
+      (c.age_min ? '<div><dt>Who</dt><dd>' + e((c.level || 'All levels') + ', ' + c.age_min + '+') + '</dd></div>' : (c.level ? '<div><dt>Level</dt><dd>' + e(c.level) + '</dd></div>' : '')) + '</dl>' +
+      '<div class="cc-foot"><div class="cc-price">' + (from != null ? '<span>From</span><b>' + H.money(from, c.currency) + '</b>' + (early ? '<em>Early-bird</em>' : '') : '<b>Price coming soon</b>') + '</div>' +
+      (s && open ? '<div class="cc-spots"><span>' + s.left + ' of ' + c.capacity + ' spots left</span><i><b style="width:' + s.pct + '%"></b></i></div>' : '') +
+      '<span class="btn ' + (open ? 'btn-primary' : 'btn-ghost') + ' cc-btn">' + (open ? 'See camp and book' : 'See camp') + '</span></div></div></a>';
   }
   // home page: next camps, if any are published
   var hc = $('#home-camps');
@@ -143,13 +146,20 @@
     // sport tabs only help when there are camps in more than one sport
     function showTabs() {
       var sports = {}; all.forEach(function (c) { if (c.status !== 'completed') sports[c.discipline] = 1; });
-      var many = Object.keys(sports).length > 1;
-      document.querySelectorAll('.sport-pick, .sport-hint').forEach(function (x) { x.hidden = !many; });
+      document.querySelectorAll('.sport-pick, .sport-hint').forEach(function (x) { x.hidden = false; });
+      var sum = document.getElementById('camps-sum');
+      if (sum) {
+        var up = all.filter(function (c) { return c.status !== 'completed'; });
+        var by = {}; up.forEach(function (c) { by[c.discipline] = (by[c.discipline] || 0) + 1; });
+        var KAD = { bjj: 'BJJ-ისა და გრეპლინგის', wrestling: 'ჭიდაობის', judo: 'ძიუდოს' };
+        var parts = Object.keys(by).map(function (k) { return KA ? by[k] + ' ' + (KAD[k] || '') + ' ბანაკი' : by[k] + ' ' + (H.DISC[k] || k) + ' ' + (by[k] === 1 ? 'camp' : 'camps'); });
+        sum.textContent = up.length ? (KA ? 'იგეგმება ' + parts.join(', ') + '. გახსენით ბანაკი პროგრამის, მწვრთნელებისა და ფასის სანახავად.' : parts.join(', ') + ' planned. Open a camp for the programme, coaches and price.') : '';
+      }
     }
     function counts() {
       document.querySelectorAll('[data-n]').forEach(function (el) {
-        var k = el.dataset.n, n = all.filter(function (c) { return c.status !== 'completed' && (c.packages || []).length && (k === 'all' || c.discipline === k); }).length;
-        el.textContent = n ? n + ' camp' + (n === 1 ? '' : 's') + ' open' : 'Coming soon';
+        var k = el.dataset.n, n = all.filter(function (c) { return c.status !== 'completed' && (k === 'all' || c.discipline === k); }).length;
+        el.textContent = n ? (KA ? n + ' ბანაკი' : n + ' camp' + (n === 1 ? '' : 's')) : (KA ? 'მალე' : 'Coming soon');
       });
     }
     var start = new URLSearchParams(location.search).get('sport');
@@ -239,7 +249,7 @@
     // one venue: a single line under the camp; two or more: the full Venues section
     var vKeys = Object.keys(V_ALL), vSec = document.getElementById('venues'), vStrip = document.getElementById('venue-strip');
     if (vSec) vSec.hidden = vKeys.length < 2;
-    if (vStrip && vKeys.length === 1) {
+    if (false && vStrip && vKeys.length === 1) {
       var v0 = V_ALL[vKeys[0]];
       vStrip.innerHTML = '<div class="vs-t"><span class="label">The venue</span><b>' + e(v0.name) + '</b><span class="vs-p">' + e(v0.place) + '</span></div>' +
         '<div class="vc-facts">' + v0.facts.map(function (f) { return '<span><b>' + e(f[0]) + '</b> ' + e(f[1]) + '</span>'; }).join('') + '</div>' +

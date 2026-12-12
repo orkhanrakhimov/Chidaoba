@@ -189,7 +189,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "121"
+ASSET_V = "122"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -590,11 +590,10 @@ def camps():
 
 <section class="section dark camps-list-sec cz" id="camps" aria-labelledby="cz-camps">
   <div class="wrap">
-    <div class="cz-head"><h2 id="cz-camps" class="display h-lg">Upcoming camps</h2><p class="body soft sport-hint" hidden>Choose your sport to see its camps.</p></div>
+    <div class="cz-head"><h2 id="cz-camps" class="display h-lg">Upcoming camps</h2><p class="body soft" id="camps-sum"></p></div>
     <div class="disc-tabs sport-pick" role="group" aria-label="Choose your sport" hidden>{tb}</div>
     <div id="camp-list" class="camp-list" aria-live="polite"><!--CAMPLIST:all--></div>
     <div id="venue-strip" class="cz-vstrip" hidden></div>
-    <nav class="sp-bysport" aria-label="Camps by sport"><span class="label soft">Camps by sport</span><a href="/camps/bjj-grappling-georgia/">BJJ and grappling</a><a href="/camps/wrestling-georgia/">Wrestling</a><a href="/camps/judo-georgia/">Judo</a></nav>
   </div>
 </section>
 
@@ -619,7 +618,7 @@ def camps():
   <div class="wrap">
     <div class="cz-head"><h2 id="cz-how" class="display h-lg">How to sign up</h2><p class="body muted">Three steps, and nothing to pay when you send a request.</p></div>
     <div class="steps stagger">
-      <div><span class="n">01</span><h3>Choose</h3><p>Pick your sport, then the camp and package that suit you: training only, with accommodation, or all-inclusive.</p></div>
+      <div><span class="n">01</span><h3>Choose</h3><p>Pick your sport and open the camp that suits you. Each camp page shows the dates, programme, coaches and price.</p></div>
       <div><span class="n">02</span><h3>Request</h3><p>Fill in a short form and send it. It takes a minute and there is no payment.</p></div>
       <div><span class="n">03</span><h3>Train</h3><p>We confirm your spot on WhatsApp or email within 24 hours and send everything you need before you arrive.</p></div>
     </div>
