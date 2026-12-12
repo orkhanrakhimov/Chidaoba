@@ -189,7 +189,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "123"
+ASSET_V = "124"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -460,7 +460,7 @@ CAMP_FAQS = [
         ("Do I need experience?", "Every camp shows its level. Many are open to all levels; tell us your experience when you book."),
         ("Do I need to speak Georgian?", "No. Sessions and communication for international guests are in English."),
         ("How do I get to Georgia?", "Georgia has international airports in Tbilisi, Kutaisi and Batumi. Each camp page says where it is and whether transfers are available as an add-on. Please check the visa rules for your passport."),
-        ("What if I cancel?", "If you cancel 60 days or more before the camp starts, we refund 80% of what you paid. From 59 to 30 days before, we refund 50%. Less than 30 days before, there is no refund. You can give your place to someone else at any time at no cost. If we cancel a camp, you get a full refund."),
+        ("What if I need to cancel?", "Each camp has its own terms. We go through them with you when we confirm your spot."),
         ("Do I need to sign a waiver?", "Yes. Every participant signs a waiver before the first session: the adult waiver from 18, or the under 18 waiver signed by a parent or guardian. You can download and print both on the waivers page."),
         ("Do I need insurance?", "We strongly recommend travel insurance that covers sports injuries. Medical costs are not included in the camp price. Georgia's entry rules also call for health and accident cover of at least 30,000 GEL for foreign visitors, so check them before you fly."),
         ("Can I bring my team?", "Yes. Camps with a group discount show it on the camp page, and we can build a private camp for your club. Get in touch."),
@@ -654,7 +654,7 @@ def camps():
   <div class="wrap">
     <div class="cz-head"><h2 id="cz-before" class="display h-lg">Good to know</h2></div>
     <div class="cz-before cz-more">
-      <a href="/camps/prepare/"><b>Before you go</b><span>From request to arrival: steps, payment, travel and questions.</span></a>
+      <a href="/camps/prepare/"><b>Before you go</b><span>The waiver to sign, what to expect and what to bring.</span></a>
       <a href="/camps/waivers/"><b>Waivers</b><span>Adult and under 18, ready to download and print.</span></a>
       <a href="https://wa.me/{WA_NUM}?text=Hi%20CHIDAOBA%21%20I%20would%20like%20a%20private%20camp%20for%20my%20club.%20Club%3A%20%2C%20sport%3A%20%2C%20people%3A%20%2C%20dates%3A%20" rel="noopener"><b>Camps for your club</b><span>We can build a private camp around your team’s level, dates and budget.</span></a>
     </div>
@@ -1168,29 +1168,20 @@ def prepare_page():
         <div class="row-btns"><a class="btn btn-primary" href="/assets/docs/chidaoba-waiver-{k}.pdf" download>Download PDF</a>
         <a class="btn btn-ghost" href="/camps/waivers/?print={k}">Print</a><a class="link" href="/camps/waivers/#wv-{k}">Read it online</a></div></div>"""
         for k, w in W.WAIVERS.items())
-    steps = [
-        ("request", "Request a spot",
-         """<p>Choose a camp and a package, then press Request a spot and fill in the short form. Sending a request is free and does not commit you to anything.</p>
-         <p>We reply within 24 hours by WhatsApp or email.</p><a class="btn btn-primary" href="/camps/">See camps</a>"""),
-        ("pay", "Confirm and pay",
-         """<p>We confirm your place and send you the payment details personally. There is no deposit.</p>
-         <p>If you cancel 60 days or more before the camp, you get 80% back. From 59 to 30 days before, 50%. Less than 30 days before, there is no refund. You can give your place to someone else at any time at no cost.</p>"""),
-        ("waiver", "Sign your waiver",
-         f"""<p>Every participant signs a waiver before the first session. Print it, sign it and bring it with you, or send us a photo of the signed copy before you arrive.</p>
-         <div class="prep-wvs">{wv}</div>
-         <p class="prep-note">Under 18: a parent or guardian signs the under 18 waiver. It includes permission for the child to travel and stay with CHIDAOBA. If the child travels to Georgia without one or both parents, border officers may ask for a notarised letter of consent.</p>"""),
-        ("travel", "Plan your trip",
+    stages = [
+        ("You send a request", "Free, and it does not commit you to anything. It takes a minute.",
+         """<p>Open a camp, press Request a spot and fill in the short form. Sending it is free and does not commit you to anything.</p><a class="btn btn-primary" href="/camps/">See camps</a>"""),
+        ("We get in touch", "On WhatsApp or email, usually within a day.",
+         """<p>We contact you to confirm your spot and go through the details with you personally, including payment. Each camp has its own terms, and we explain them before you commit.</p>"""),
+        ("Getting there", "Flights, transfers and what to check.",
          """<p>Georgia has international airports in Tbilisi, Kutaisi and Batumi. Check the visa rules for your passport before you book.</p>
-         <p>Camps in Svaneti: Mestia can be reached by a short flight from Tbilisi or by road from Kutaisi or Zugdidi. Each camp page shows where it takes place, and we send travel details and transfer options to everyone registered.</p>
-         <p>We strongly recommend travel insurance that covers sports injuries. For Georgia's entry rules on insurance, see <a class="link" href="/georgia/#know">travel and safety</a>.</p>"""),
-        ("pack", "Pack your bag",
-         f"""<p>Tick things off as you pack. Your list is saved on this device.</p><ul class="prep-pack">{pk}</ul>"""),
-        ("arrive", "Arrival day",
-         """<p>When you arrive, hand in your signed waiver and show your passport or ID card.</p>
-         <p>Tell the coaches about any injury or health condition before the first session.</p>"""),
+         <p>Each camp page shows where it takes place. Some camps include transport, such as a bus from the club; for the others we send travel details and transfer options to everyone registered.</p>
+         <p>Travel insurance that covers sports injuries is a good idea. For Georgia's entry rules on insurance, see <a class="link" href="/georgia/#know">travel and safety</a>.</p>"""),
+        ("Arrival day", "What happens when you get there.",
+         """<p>Hand in your signed waiver and show your passport or ID card. Tell the coaches about any injury or health condition before the first session, then settle in.</p>"""),
     ]
-    st = "".join(f"""<li class="prep-step" data-step="{k}"><details{' open' if i == 0 else ''}><summary><span class="prep-n">{i + 1}</span><b>{t}</b><span class="prep-ok" aria-hidden="true"></span></summary>
-      <div class="prep-body">{body}<label class="prep-done"><input type="checkbox" data-done="{k}"><span>Done</span></label></div></details></li>""" for i, (k, t, body) in enumerate(steps))
+    tabs = "".join(f'<button type="button" class="jr-stop" role="tab" id="jr-t{i}" aria-controls="jr-p{i}" aria-selected="{"true" if i == 0 else "false"}"><span class="jr-n">{i + 1}</span><b>{t}</b><small>{sub}</small></button>' for i, (t, sub, _) in enumerate(stages))
+    panels = "".join(f'<div class="jr-panel" role="tabpanel" id="jr-p{i}" aria-labelledby="jr-t{i}"{"" if i == 0 else " hidden"}><h3 class="display h-sm">{t}</h3>{body}</div>' for i, (t, sub, body) in enumerate(stages))
     fq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in CAMP_FAQS)
     faq_ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in CAMP_FAQS]}, ensure_ascii=False) + '</script>'
@@ -1199,26 +1190,41 @@ def prepare_page():
 <section class="page-hero dark"><div class="wrap">
 <a class="back label muted" href="/camps/">← All camps</a>
 <h1 class="display h-lg">Before you go</h1>
-<p class="lead">Everything to do between choosing a camp and your first session, step by step.</p>
-<div class="prep-progress" aria-live="polite"><div class="prep-bar"><i></i></div><span><b data-prep-n>0</b> of {len(steps)} steps done</span></div>
+<p class="lead">The one thing every participant has to do, what happens after you send a request, and what to bring.</p>
 </div></section>
 <section class="section light"><div class="wrap prep-wrap">
-  <ol class="prep-steps">{st}</ol>
+  <div class="must">
+    <span class="must-tag">Required</span>
+    <h2 class="display h-md">Sign the waiver</h2>
+    <p class="body">Every participant signs a waiver before the first session. Print it, sign it and bring it with you, or send us a photo of the signed copy before you arrive.</p>
+    <div class="prep-wvs">{wv}</div>
+    <p class="prep-note">Under 18: a parent or guardian signs the under 18 waiver. It includes permission for the child to travel and stay with CHIDAOBA. If the child travels to Georgia without one or both parents, border officers may ask for a notarised letter of consent.</p>
+  </div>
+</div></section>
+<section class="section light" style="padding-top:0"><div class="wrap prep-wrap">
+  <div class="sec-head" style="margin-bottom:22px"><h2 class="display h-md">What to expect</h2><p class="body soft" style="margin-top:10px">Tap a stage to see what happens.</p></div>
+  <div class="journey"><div class="jr-stops" role="tablist" aria-label="From request to arrival">{tabs}</div>{panels}</div>
+</div></section>
+<section class="section light" style="padding-top:0"><div class="wrap prep-wrap">
+  <div class="sec-head" style="margin-bottom:10px"><h2 class="display h-md">What to bring</h2>
+  <p class="body soft" style="margin-top:10px">A suggested list. Tick things off as you pack; it is saved on this device. Your camp page may add a few things, like winter clothes.</p></div>
+  <p class="pack-count"><b data-pack-n>0</b> of {len(pack)} packed</p>
+  <ul class="prep-pack">{pk}</ul>
 </div></section>
 <section class="section light" style="padding-top:0" id="faq"><div class="wrap prep-wrap">
   <div class="sec-head" style="margin-bottom:24px"><h2 class="display h-md">Questions</h2></div>
   <div class="faq">{fq}</div>{faq_ld}
-  <div class="prep-ask"><div><h3 class="display h-md">Still have a question?</h3><p class="body">Write to us on WhatsApp. We usually reply the same day.</p></div>
-  <a class="btn btn-primary" href="{ask}" rel="noopener">Ask us on WhatsApp</a></div>
+  <div class="prep-ask"><div><h3 class="display h-md">Still have a question?</h3><p class="body">Send it to us, or write on WhatsApp. We usually reply the same day.</p></div>
+  <div class="row-btns"><a class="btn btn-primary" href="/contact/#ask">Contact us</a><a class="btn btn-ghost" href="{ask}" rel="noopener">WhatsApp</a></div></div>
 </div></section>
-<script>(function(){{var K='chd_prep',S={{}};try{{S=JSON.parse(localStorage.getItem(K))||{{}}}}catch(e){{}}
+<script>(function(){{
+var stops=[].slice.call(document.querySelectorAll('.jr-stop'));
+function show(i){{stops.forEach(function(b,k){{var on=k===i;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;document.getElementById('jr-p'+k).hidden=!on}})}}
+stops.forEach(function(b,i){{b.addEventListener('click',function(){{show(i)}});b.addEventListener('keydown',function(e){{var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(d){{e.preventDefault();var n=(i+d+stops.length)%stops.length;show(n);stops[n].focus()}}}})}});show(0);
+var K='chd_prep',S={{}};try{{S=JSON.parse(localStorage.getItem(K))||{{}}}}catch(e){{}}
 function save(){{try{{localStorage.setItem(K,JSON.stringify(S))}}catch(e){{}}}}
-function paint(){{var n=0,t=0;document.querySelectorAll('[data-done]').forEach(function(c){{t++;var on=!!(S.d||{{}})[c.dataset.done];c.checked=on;c.closest('.prep-step').classList.toggle('is-done',on);if(on)n++}});
-document.querySelectorAll('[data-pack]').forEach(function(c){{c.checked=!!(S.p||{{}})[c.dataset.pack]}});
-var b=document.querySelector('[data-prep-n]');if(b)b.textContent=n;var bar=document.querySelector('.prep-bar i');if(bar)bar.style.width=(t?n/t*100:0)+'%'}}
-document.addEventListener('change',function(e){{var c=e.target;if(c.dataset.done){{S.d=S.d||{{}};S.d[c.dataset.done]=c.checked;save();paint();
-if(c.checked){{var li=c.closest('.prep-step'),nx=li.nextElementSibling;li.querySelector('details').open=false;if(nx){{nx.querySelector('details').open=true;nx.scrollIntoView({{behavior:'smooth',block:'nearest'}})}}}}}}
-if(c.dataset.pack){{S.p=S.p||{{}};S.p[c.dataset.pack]=c.checked;save()}}}});paint()}})();</script>
+function paint(){{var n=0;document.querySelectorAll('[data-pack]').forEach(function(c){{c.checked=!!(S.p||{{}})[c.dataset.pack];if(c.checked)n++}});var b=document.querySelector('[data-pack-n]');if(b)b.textContent=n}}
+document.addEventListener('change',function(e){{var c=e.target;if(c.dataset.pack){{S.p=S.p||{{}};S.p[c.dataset.pack]=c.checked;save();paint()}}}});paint()}})();</script>
 """
 
 def waivers_page():
@@ -1423,7 +1429,7 @@ PAGES = [
     ("/admin/", "admin/index.html", "Admin | CHIDAOBA", "Admin.", admin),
     ("/shop/", "shop/index.html", "BJJ Gis, Rashguards and Wrestling Gear | CHIDAOBA Shop", "BJJ gis and belts, judogi, wrestling singlets and shoes, rashguards, fight shorts and training gear for men, women and kids. Order on WhatsApp, delivery in Georgia.", shop),
     ("/camps/prepare/", "camps/prepare/index.html", "Before you go: steps to join a camp | CHIDAOBA",
-     "How to join a CHIDAOBA camp step by step: request a spot, payment and refunds, waivers to print, travel to Georgia and Svaneti, a packing list and answers to common questions.", prepare_page),
+     "Before a CHIDAOBA camp: the waiver every participant signs, what happens after you request a spot, getting to Georgia, a packing list and answers to common questions.", prepare_page),
     ("/camps/waivers/", "camps/waivers/index.html", "Camp waivers for adults and under 18s | CHIDAOBA",
      "Download and print the CHIDAOBA camp waivers: the participant waiver for adults and the parent or guardian consent and waiver for participants under 18.", waivers_page),
     ("/contact/", "contact/index.html", "Contact | CHIDAOBA",
