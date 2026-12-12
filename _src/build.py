@@ -189,7 +189,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "124"
+ASSET_V = "125"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -214,6 +214,30 @@ CATS = ["Training Camps", "Wrestling Seminars", "BJJ / No-Gi Camps",
 JCATS = ["Heritage", "Wrestling", "Grappling", "Training", "Athletes", "Culture", "Interviews"]
 
 # ------------------------------------------------------------------ home
+
+SHOP_RUN = ["Gis", "Rashguards", "Fight shorts", "Spats", "Belts", "Training wear", "Order on WhatsApp"]
+
+def camp_run_items():
+    """Words for the moving line on the home page Camps button, from the camp data: place and dates of each upcoming camp."""
+    out = []
+    try:
+        camps = json.load(open(os.path.join(ROOT, "_src", "data", "camps.json"), encoding="utf-8"))
+    except Exception:
+        camps = []
+    for c in camps:
+        if c.get("status") == "completed": continue
+        place = (c.get("city") or "").split(",")[-1].strip() or "Georgia"
+        if c.get("start_date"):
+            a, b = c["start_date"].split("-"), (c.get("end_date") or c["start_date"]).split("-")
+            when = f"{int(a[2])}–{int(b[2])}.{b[1]}.{b[0]}" if a[:2] == b[:2] else f"{int(a[2])}.{a[1]}–{int(b[2])}.{b[1]}.{b[0]}"
+        else:
+            when = c.get("dates_note") or ""
+        out += [place, when]
+    return (out or ["Georgia"]) + ["BJJ", "Grappling", "Wrestling", "Judo"]
+
+def portal_run(items):
+    return "".join(f'<span>{t}</span><i aria-hidden="true">/</i>' for t in items if t)
+
 def door_art():
     from shop_art import art
     out = ""
@@ -241,16 +265,16 @@ def home():
     <div>
       <h1 id="hero-title" class="display h-xl"><span class="ln"><span>A culture</span></span><span class="ln"><span>that moves<span class="dot">.</span></span></span></h1>
       <p class="lead soft fade-load">Training camps in Georgia and gear for wrestling, BJJ and judo.</p>
-      <div class="doors fade-load">
-        <a class="door door-camps" href="/camps/">
-          <img src="/assets/venues/mulakhi/training-hall.webp" srcset="/assets/venues/mulakhi/training-hall-sm.webp 800w, /assets/venues/mulakhi/training-hall.webp 1600w" sizes="(max-width:800px) 100vw, 46vw" alt="" fetchpriority="high" decoding="async">
-          <span class="door-txt"><b>Camps</b><span>Train in the mountains of Georgia with local coaches.</span></span>
-          <span class="door-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+      <div class="portals fade-load">
+        <a class="portal" href="/camps/">
+          <span class="pt-head"><span class="pt-word">Camps</span><span class="pt-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span>
+          <span class="pt-sub">Training camps in Georgia with local coaches</span>
+          <span class="pt-run" aria-hidden="true"><span class="pt-track">{portal_run(camp_run_items())}{portal_run(camp_run_items())}</span></span>
         </a>
-        <a class="door door-shop" href="/shop/">
-          <span class="door-art" aria-hidden="true">{door_art()}</span>
-          <span class="door-txt"><b>Shop</b><span>Gis, singlets, judogi and training wear. Order on WhatsApp.</span></span>
-          <span class="door-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        <a class="portal" href="/shop/">
+          <span class="pt-head"><span class="pt-word">Shop</span><span class="pt-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span>
+          <span class="pt-sub">Gis, fight wear and gear, ordered on WhatsApp</span>
+          <span class="pt-run" aria-hidden="true"><span class="pt-track">{portal_run(SHOP_RUN)}{portal_run(SHOP_RUN)}</span></span>
         </a>
       </div>
     </div>

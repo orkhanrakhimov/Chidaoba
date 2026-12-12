@@ -2469,3 +2469,25 @@ html[lang="ka"] .foot-col a,html[lang="ka"] .foot-grid a{font-size:15px;overflow
 .prep-ask .row-btns{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:760px){.jr-stops{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.must{padding:22px}.jr-panel{padding:20px}}
 .prep-wrap .sec-head{display:block}.prep-wrap .sec-head .body{max-width:640px}
+
+/* home: Camps and Shop as two sporty portals with a slow moving line (Dec 12) */
+.portals{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.portal{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:clamp(220px,32vh,320px);padding:28px 0 22px;border-radius:var(--r-card,22px);background:#141414;border:1px solid #262626;color:#fff;text-decoration:none}
+.portal::before{content:"";position:absolute;inset:0;z-index:-1;background:#E0201B;transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.portal:hover::before,.portal:focus-visible::before{transform:scaleX(1)}
+.pt-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px}
+.pt-word{font-weight:900;font-variation-settings:'wdth' 125;font-size:clamp(48px,6.4vw,104px);line-height:.85;letter-spacing:-.01em;text-transform:uppercase}
+.pt-sub{padding:0 28px;font-size:16px;color:#BDBDBD;transition:color .3s}
+.portal:hover .pt-sub,.portal:focus-visible .pt-sub{color:#fff}
+.pt-go{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0A0A0A;transition:transform .45s cubic-bezier(.2,.75,.15,1)}
+.pt-go svg{width:20px;height:20px}
+.portal:hover .pt-go,.portal:focus-visible .pt-go{transform:translateX(6px) rotate(-45deg)}
+.pt-run{display:block;overflow:hidden;border-top:1px solid #2A2A2A;padding-top:16px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.portal:hover .pt-run{border-top-color:rgba(255,255,255,.35)}
+.pt-track{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;animation:pt-move 38s linear infinite;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9A9A}
+.pt-track i{font-style:normal;color:#E0201B}
+.portal:hover .pt-track{color:#fff;animation-duration:16s}.portal:hover .pt-track i{color:#fff}
+.portal:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes pt-move{to{transform:translateX(-50%)}}
+@media (max-width:760px){.portals{grid-template-columns:1fr;gap:12px;margin-top:28px}.portal{min-height:190px;padding:22px 0 18px}.pt-head,.pt-sub{padding:0 22px}.pt-go{width:50px;height:50px}}
+@media (prefers-reduced-motion:reduce){.pt-track{animation:none}.portal::before{transition:none}}
