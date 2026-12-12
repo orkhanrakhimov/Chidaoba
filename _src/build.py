@@ -189,7 +189,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "125"
+ASSET_V = "126"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -265,17 +265,9 @@ def home():
     <div>
       <h1 id="hero-title" class="display h-xl"><span class="ln"><span>A culture</span></span><span class="ln"><span>that moves<span class="dot">.</span></span></span></h1>
       <p class="lead soft fade-load">Training camps in Georgia and gear for wrestling, BJJ and judo.</p>
-      <div class="portals fade-load">
-        <a class="portal" href="/camps/">
-          <span class="pt-head"><span class="pt-word">Camps</span><span class="pt-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span>
-          <span class="pt-sub">Training camps in Georgia with local coaches</span>
-          <span class="pt-run" aria-hidden="true"><span class="pt-track">{portal_run(camp_run_items())}{portal_run(camp_run_items())}</span></span>
-        </a>
-        <a class="portal" href="/shop/">
-          <span class="pt-head"><span class="pt-word">Shop</span><span class="pt-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span>
-          <span class="pt-sub">Gis, fight wear and gear, ordered on WhatsApp</span>
-          <span class="pt-run" aria-hidden="true"><span class="pt-track">{portal_run(SHOP_RUN)}{portal_run(SHOP_RUN)}</span></span>
-        </a>
+      <div class="hero-go fade-load">
+        <a class="hg hg-red" href="/camps/"><span>Camps</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        <a class="hg hg-white" href="/shop/"><span>Shop</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
       </div>
     </div>
   </div>
