@@ -35,19 +35,26 @@ def sym_svg(cls, extra=""):
     return f'<svg class="{cls}" viewBox="130 10 670 940" aria-hidden="true" focusable="false"{extra}><path d="{SYM}" fill-rule="evenodd"/></svg>'
 
 RING_N = [0]
+RING_L = 2714.34  # length of one turn of the circle (radius 432)
 def ring(sets, img, alt="", cls="", sm="", photo_cls="", inner=""):
-    """The circle: a round photo with words set around it, the way chidaoba is wrestled inside a ring of people.
-    sets: list of (key, [words]); the first set shows, the others are swapped in by the home page tabs."""
+    """The circle: a round picture with words set around it, the way chidaoba is wrestled inside a ring of people.
+    Each word and dot is placed on its own at a fixed point of the circle (the page script evens out the gaps),
+    so words can never run into each other. The path goes round twice and everything sits in the middle turn."""
     RING_N[0] += 1
     rid = f"rp{RING_N[0]}"
-    texts = ""
-    for i, (k, words) in enumerate(sets):
-        t = "".join(f'<tspan dx="14">{w}</tspan><tspan class="rd" dx="14">●</tspan>' for w in words)
-        texts += f'<text data-ring="{k}"{"" if i == 0 else " class=\"off\""}><textPath href="#{rid}" textLength="2680" lengthAdjust="spacing">{t}</textPath></text>'
+    words = sets[0][1] * 2  # the four sports twice round the circle
+    w = [len(x) * 0.86 * 40 for x in words]  # rough widths; the script measures the real ones
+    gap = (RING_L - sum(w)) / len(words)
+    pos, items = RING_L * 0.5, ""
+    for x, wi in zip(words, w):
+        items += f'<text class="rw"><textPath href="#{rid}" startOffset="{pos + wi / 2:.1f}" text-anchor="middle">{x}</textPath></text>'
+        pos += wi + gap
+        items += f'<text class="rd"><textPath href="#{rid}" startOffset="{pos - gap / 2:.1f}" text-anchor="middle">●</textPath></text>'
     srcset = f' srcset="{sm} 720w, {img} 1600w" sizes="(max-width:800px) 80vw, 40vw"' if sm else ""
     pic = inner or f'<img src="{img}"{srcset} alt="{alt}" decoding="async">'
+    loop = "a432,432 0 1,1 864,0 a432,432 0 1,1 -864,0"
     return (f'<div class="ring {cls}"><div class="ring-ph {photo_cls}">{pic}</div>'
-            f'<svg class="ring-t" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><path id="{rid}" d="M500,500 m-432,0 a432,432 0 1,1 864,0 a432,432 0 1,1 -864,0"/></defs>{texts}</svg></div>')
+            f'<svg class="ring-t" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><path id="{rid}" d="M500,500 m-432,0 {loop} {loop}"/></defs>{items}</svg></div>')
 
 BAG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
        '<path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>')
@@ -204,7 +211,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "133"
+ASSET_V = "134"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""

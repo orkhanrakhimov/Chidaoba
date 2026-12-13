@@ -395,20 +395,27 @@ document.addEventListener('click', function (ev) {
   show('bjj');
 })();
 
-/* the circle: size the words so they close the ring in either language */
+/* the circle: measure each word and space them evenly round the ring, in either language */
 (function () {
-  var C = 2680;
-  function fit() {
-    document.querySelectorAll('.ring-t text').forEach(function (t) {
-      if (t.classList.contains('off') && !t.dataset.fs) { t.classList.remove('off'); t.dataset.hid = '1'; }
-      var tp = t.querySelector('textPath'); if (!tp) return;
-      tp.removeAttribute('textLength'); t.style.fontSize = '';
-      var fs = parseFloat(getComputedStyle(t).fontSize) || 56, len = t.getComputedTextLength ? t.getComputedTextLength() : 0;
-      if (len > 0 && len < C * 0.62) { [].slice.call(tp.childNodes).forEach(function (n) { tp.appendChild(n.cloneNode(true)); }); len = t.getComputedTextLength(); }
-      if (len > 0) { fs = Math.max(34, Math.min(66, fs * C / len * 0.97)); t.style.fontSize = fs + 'px'; t.dataset.fs = fs; }
-      tp.setAttribute('textLength', C);
-      if (t.dataset.hid) { t.classList.add('off'); delete t.dataset.hid; }
+  var L = 2714.34;
+  function place() {
+    document.querySelectorAll('.ring-t').forEach(function (svg) {
+      var ws = [].slice.call(svg.querySelectorAll('text.rw')), ds = [].slice.call(svg.querySelectorAll('text.rd'));
+      if (!ws.length || !ws[0].getComputedTextLength) return;
+      ws.forEach(function (t) { t.style.fontSize = ''; });
+      var len = function () { return ws.map(function (t) { return t.getComputedTextLength(); }); };
+      var w = len(), sum = w.reduce(function (a, b) { return a + b; }, 0);
+      if (!sum) return;
+      var k = L * 0.84 / sum; if (Math.abs(k - 1) > .03) { ws.forEach(function (t) { t.style.fontSize = Math.min(54, parseFloat(getComputedStyle(t).fontSize) * k) + 'px'; }); w = len(); sum = w.reduce(function (a, b) { return a + b; }, 0); }
+      var gap = (L - sum) / ws.length, pos = L * 0.5;
+      ws.forEach(function (t, i) {
+        t.firstElementChild.setAttribute('startOffset', (pos + w[i] / 2).toFixed(1));
+        pos += w[i] + gap;
+        if (ds[i]) ds[i].firstElementChild.setAttribute('startOffset', (pos - gap / 2).toFixed(1));
+      });
     });
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else window.addEventListener('load', fit);
+  place();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  window.addEventListener('load', place);
 })();
