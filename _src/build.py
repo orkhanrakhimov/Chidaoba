@@ -204,7 +204,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "130"
+ASSET_V = "131"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -285,11 +285,6 @@ def home():
       </div>
     </div>
     {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo", "CHIDAOBA"])], "", "", "hr-ring", "", "ring-logo", hero_draw())}
-    <div class="nx" aria-labelledby="nx-title">
-      <h2 id="nx-title" class="nx-h">Next camp</h2>
-      <div class="nx-tabs" role="group" aria-label="Choose your sport"><button type="button" data-nx="bjj" aria-pressed="true">BJJ</button><button type="button" data-nx="wrestling" aria-pressed="false">Wrestling</button><button type="button" data-nx="judo" aria-pressed="false">Judo</button></div>
-      <!--NEXTCAMPS-->
-    </div>
   </div>
 </section>
 
