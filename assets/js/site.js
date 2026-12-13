@@ -397,7 +397,7 @@ document.addEventListener('click', function (ev) {
 
 /* the circle: size the words so they close the ring in either language */
 (function () {
-  var C = 2700;
+  var C = 2680;
   function fit() {
     document.querySelectorAll('.ring-t text').forEach(function (t) {
       if (t.classList.contains('off') && !t.dataset.fs) { t.classList.remove('off'); t.dataset.hid = '1'; }
