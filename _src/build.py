@@ -211,7 +211,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "141"
+ASSET_V = "143"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -1420,6 +1420,30 @@ PARTNER_FIT = [
 ]
 PARTNERS = [("ADCC Georgia", "/assets/img/partners/adcc-georgia.webp", "https://www.adcc.ge/", "adcc.ge",
              "Submission grappling events in Georgia under ADCC rules. Home of the Caucasus Championship.")]
+PAST_SEMINARS = [
+    {"title": "Leg locks", "coach": "Muhammad Kurbanov", "ig": "kurbanovmuhammad92", "dir": "kurbanov-leg-locks",
+     "bio": "Five-time world champion and black belt under Rousimar Palhares (Toquinho).",
+     "photos": [("demo", "Muhammad Kurbanov shows a leg lock to the group"), ("drill-1", "Drilling a leg entanglement"), ("drill-2", "Two athletes working a heel hook position"),
+                ("warmup", "Warm-up on the mats"), ("lineup", "Participants lined up before the session"), ("listen", "Athletes listening to the explanation")]},
+]
+def past_seminars():
+    """Small cards, one per past seminar. A card opens a preview with the coach and the photos."""
+    ext = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5"/></svg>'
+    cards, panels = "", ""
+    for x in PAST_SEMINARS:
+        b, k = f"/assets/img/seminars/{x['dir']}/", "ps-" + x["dir"]
+        cover = x["photos"][0][0]
+        cards += (f'<a class="psc" href="#{k}" data-ps="{k}"><span class="psc-img"><img src="{b}{cover}-sm.webp" alt="" loading="lazy" decoding="async"></span>'
+                  f'<span class="psc-t"><img class="psc-coach" src="{b}coach.webp" alt="" loading="lazy" decoding="async"><span><b>{x["title"]}</b><span>with {x["coach"]}</span></span></span></a>')
+        thumbs = "".join(f'<a class="psp-ph" href="{b}{n}.webp" data-lb aria-label="{al}"><img src="{b}{n}-sm.webp" alt="{al}" loading="lazy" decoding="async"></a>' for n, al in x["photos"])
+        panels += (f'<div class="psp" id="{k}" role="dialog" aria-modal="true" aria-labelledby="{k}-t"><div class="psp-box">'
+                   f'<a class="psp-x" href="#sem-past" aria-label="Close">×</a>'
+                   f'<div class="psp-head"><img class="ps-coach" src="{b}coach.webp" width="480" height="480" alt="{x["coach"]}" loading="lazy" decoding="async"><div>'
+                   f'<h3 id="{k}-t">{x["title"]}</h3><p class="ps-with">with {x["coach"]}</p><p class="ps-bio">{x["bio"]}</p>'
+                   f'<a class="ps-ig" href="https://www.instagram.com/{x["ig"]}/" target="_blank" rel="noopener">@{x["ig"]} {ext}</a></div></div>'
+                   f'<div class="psp-grid">{thumbs}</div></div></div>')
+    return f'<div class="pscs">{cards}</div>{panels}'
+
 def seminars():
     return f"""
 <section class="page-hero dark">
@@ -1439,7 +1463,13 @@ def seminars():
     </div>
   </div>
 </section>
-<section class="section light sem-sec" aria-labelledby="sem-run">
+<section class="section light sem-sec" aria-labelledby="sem-past">
+  <div class="wrap">
+    <h2 id="sem-past" class="display h-lg">Past seminars</h2>
+    {past_seminars()}
+  </div>
+</section>
+<section class="section alt sem-sec" aria-labelledby="sem-run">
   <div class="wrap">
     <h2 id="sem-run" class="display h-lg">Run a seminar with us</h2>
     <p class="lead sem-lead">If you want to run a seminar, we help you with everything, from the venue to the promotion.</p>

@@ -419,3 +419,43 @@ document.addEventListener('click', function (ev) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   window.addEventListener('load', place);
 })();
+
+/* photo viewer for galleries marked data-lb: tap a photo to see it large, arrows or swipe for the next */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('a[data-lb]')); if (!links.length) return;
+  var KA = document.documentElement.lang === 'ka';
+  var box = document.createElement('div'); box.className = 'lb'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  box.innerHTML = '<img alt=""><button type="button" class="lb-x" aria-label="' + (KA ? 'დახურვა' : 'Close') + '">×</button>' +
+    '<button type="button" class="lb-p" aria-label="' + (KA ? 'წინა' : 'Previous') + '">‹</button><button type="button" class="lb-n" aria-label="' + (KA ? 'შემდეგი' : 'Next') + '">›</button>';
+  document.body.appendChild(box);
+  var img = box.querySelector('img'), i = 0, last = null, x0 = null;
+  function show(n) { i = (n + links.length) % links.length; img.src = links[i].href; img.alt = links[i].getAttribute('aria-label') || ''; }
+  function open(n) { last = document.activeElement; show(n); box.hidden = false; document.body.style.overflow = 'hidden'; box.querySelector('.lb-x').focus(); }
+  function close() { box.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+  links.forEach(function (a, n) { a.addEventListener('click', function (ev) { ev.preventDefault(); open(n); }); });
+  box.querySelector('.lb-x').addEventListener('click', close);
+  box.querySelector('.lb-p').addEventListener('click', function () { show(i - 1); });
+  box.querySelector('.lb-n').addEventListener('click', function () { show(i + 1); });
+  box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
+  document.addEventListener('keydown', function (ev) { if (box.hidden) return; if (ev.key === 'Escape') { ev.stopImmediatePropagation(); close(); } if (ev.key === 'ArrowLeft') show(i - 1); if (ev.key === 'ArrowRight') show(i + 1); });
+  box.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (ev) { if (x0 === null) return; var d = ev.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1)); x0 = null; });
+})();
+
+/* past seminars: a card opens its preview without jumping the page; Esc, the cross or the dark area close it */
+(function () {
+  var cards = document.querySelectorAll('[data-ps]'); if (!cards.length) return;
+  var open = null, back = null;
+  function close() { if (!open) return; open.classList.remove('on'); document.body.style.overflow = ''; open = null; if (back) back.focus(); }
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (ev) {
+      var p = document.getElementById(c.dataset.ps); if (!p) return;
+      ev.preventDefault(); back = c; open = p; p.classList.add('on'); document.body.style.overflow = 'hidden';
+      var x = p.querySelector('.psp-x'); if (x) x.focus();
+    });
+  });
+  document.querySelectorAll('.psp').forEach(function (p) {
+    p.addEventListener('click', function (ev) { if (ev.target === p || ev.target.closest('.psp-x')) { ev.preventDefault(); close(); } });
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && open) close(); });
+})();
