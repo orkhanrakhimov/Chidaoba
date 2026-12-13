@@ -379,3 +379,35 @@ document.addEventListener('click', function (ev) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   if ('MutationObserver' in window) new MutationObserver(function () { if (!busy) later(); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* home: choose a sport, see its next camp and its words around the circle */
+(function () {
+  var box = document.querySelector('.nx'); if (!box) return;
+  var tabs = box.querySelectorAll('[data-nx]'), ring = document.querySelector('.hr-ring');
+  box.classList.add('js-nx');
+  function show(k) {
+    tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.nx === k ? 'true' : 'false'); });
+    box.querySelectorAll('[data-nx-p]').forEach(function (p) { p.classList.toggle('on', p.dataset.nxP === k); });
+    if (ring) ring.querySelectorAll('[data-ring]').forEach(function (t) { t.classList.toggle('off', t.dataset.ring !== k); });
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.nx); }); });
+  show('bjj');
+})();
+
+/* the circle: size the words so they close the ring in either language */
+(function () {
+  var C = 2700;
+  function fit() {
+    document.querySelectorAll('.ring-t text').forEach(function (t) {
+      if (t.classList.contains('off') && !t.dataset.fs) { t.classList.remove('off'); t.dataset.hid = '1'; }
+      var tp = t.querySelector('textPath'); if (!tp) return;
+      tp.removeAttribute('textLength'); t.style.fontSize = '';
+      var fs = parseFloat(getComputedStyle(t).fontSize) || 56, len = t.getComputedTextLength ? t.getComputedTextLength() : 0;
+      if (len > 0 && len < C * 0.62) { [].slice.call(tp.childNodes).forEach(function (n) { tp.appendChild(n.cloneNode(true)); }); len = t.getComputedTextLength(); }
+      if (len > 0) { fs = Math.max(34, Math.min(66, fs * C / len * 0.97)); t.style.fontSize = fs + 'px'; t.dataset.fs = fs; }
+      tp.setAttribute('textLength', C);
+      if (t.dataset.hid) { t.classList.add('off'); delete t.dataset.hid; }
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else window.addEventListener('load', fit);
+})();

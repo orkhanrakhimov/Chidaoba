@@ -34,6 +34,20 @@ def hero_draw():
 def sym_svg(cls, extra=""):
     return f'<svg class="{cls}" viewBox="130 10 670 940" aria-hidden="true" focusable="false"{extra}><path d="{SYM}" fill-rule="evenodd"/></svg>'
 
+RING_N = [0]
+def ring(sets, img, alt="", cls="", sm="", photo_cls=""):
+    """The circle: a round photo with words set around it, the way chidaoba is wrestled inside a ring of people.
+    sets: list of (key, [words]); the first set shows, the others are swapped in by the home page tabs."""
+    RING_N[0] += 1
+    rid = f"rp{RING_N[0]}"
+    texts = ""
+    for i, (k, words) in enumerate(sets):
+        t = "".join(f'<tspan dx="14">{w}</tspan><tspan class="rd" dx="14">●</tspan>' for w in words)
+        texts += f'<text data-ring="{k}"{"" if i == 0 else " class=\"off\""}><textPath href="#{rid}" textLength="2700" lengthAdjust="spacing">{t}</textPath></text>'
+    srcset = f' srcset="{sm} 720w, {img} 1600w" sizes="(max-width:800px) 80vw, 40vw"' if sm else ""
+    return (f'<div class="ring {cls}"><div class="ring-ph {photo_cls}"><img src="{img}"{srcset} alt="{alt}" decoding="async"></div>'
+            f'<svg class="ring-t" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><path id="{rid}" d="M500,500 m-432,0 a432,432 0 1,1 864,0 a432,432 0 1,1 -864,0"/></defs>{texts}</svg></div>')
+
 BAG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
        '<path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>')
 
@@ -95,7 +109,7 @@ def head(title, desc, path):
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 {supa_hint(path)}<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 <!--ALT-->
-{'<script>try{if(!sessionStorage.getItem("chd_intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("op-in")}catch(e){}</script>' if path == "/" else ""}
+
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -189,7 +203,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "127"
+ASSET_V = "129"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -259,16 +273,21 @@ def home():
     chips = "".join(f"<li>{c}</li>" for c in CATS)
     jchips = "".join(f"<li>{c}</li>" for c in JCATS)
     return f"""
-<section class="hero dark" aria-labelledby="hero-title">
-  {hero_draw()}
-  <div class="wrap">
-    <div>
-      <h1 id="hero-title" class="display h-xl"><span class="ln"><span>A culture</span></span><span class="ln"><span>that moves<span class="dot">.</span></span></span></h1>
-      <p class="lead soft fade-load">Training camps in Georgia and gear for wrestling, BJJ and judo.</p>
-      <div class="hero-go fade-load">
+<section class="hero dark home-ring" aria-labelledby="hero-title">
+  <div class="wrap hr-grid">
+    <div class="hr-text">
+      <h1 id="hero-title" class="display hr-h">Grappling in Georgia</h1>
+      <p class="lead hr-lead">Training camps for BJJ, wrestling and judo, and gear for the mats. In Georgia, wrestling happens inside a circle of people.</p>
+      <div class="hero-go">
         <a class="hg hg-red" href="/camps/"><span>Camps</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
         <a class="hg hg-white" href="/shop/"><span>Shop</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
       </div>
+    </div>
+    {ring([("bjj", ["Jiu-jitsu", "Grappling", "Bakuriani", "Svaneti", "Georgia"]), ("wrestling", ["Wrestling", "Chidaoba", "Freestyle", "Greco-Roman", "Georgia"]), ("judo", ["Judo", "Tbilisi", "Georgia", "Chidaoba", "Judo", "Georgia"])], "/assets/img/heritage/championship-today.webp", "An open-air chidaoba championship: two wrestlers inside a circle of spectators", "hr-ring", "/assets/img/heritage/championship-today-sm.webp")}
+    <div class="nx" aria-labelledby="nx-title">
+      <h2 id="nx-title" class="nx-h">Next camp</h2>
+      <div class="nx-tabs" role="group" aria-label="Choose your sport"><button type="button" data-nx="bjj" aria-pressed="true">BJJ</button><button type="button" data-nx="wrestling" aria-pressed="false">Wrestling</button><button type="button" data-nx="judo" aria-pressed="false">Judo</button></div>
+      <!--NEXTCAMPS-->
     </div>
   </div>
 </section>
@@ -282,7 +301,7 @@ def home():
         <p class="body muted">We connect this heritage with the sports people train today: wrestling, judo, Brazilian jiu-jitsu and grappling.</p>
         <a class="link link-go" href="/culture/">What is Chidaoba</a>
       </div>
-      <figure class="roots-pic reveal"><img src="/assets/img/heritage/championship-today.webp" srcset="/assets/img/heritage/championship-today-sm.webp 720w, /assets/img/heritage/championship-today.webp 1600w" sizes="(max-width:800px) 100vw, 92vw" width="1600" height="900" alt="Wrestlers in a circle of straw surrounded by spectators" loading="lazy" decoding="async"><figcaption>An open-air chidaoba championship in Georgia.</figcaption></figure>
+      <figure class="roots-pic reveal"><img src="/assets/img/heritage/festival-archive.webp" srcset="/assets/img/heritage/festival-archive-sm.webp 720w, /assets/img/heritage/festival-archive.webp 1145w" sizes="(max-width:800px) 100vw, 92vw" width="1145" height="800" alt="A large crowd around a chidaoba bout at a village festival" loading="lazy" decoding="async"><figcaption>A chidaoba bout at a village festival, from the archive.</figcaption></figure>
       <div class="stats stats-3 stagger">
         <div class="stat"><b data-count="9">9</b><span>Olympic gold medals for Georgia in judo and wrestling</span></div>
         <div class="stat"><b>1 : 82,000</b><span>One Olympic medal for every 82,000 people</span></div>
@@ -300,18 +319,7 @@ def home():
       <p class="body soft reveal">Camps for BJJ and grappling, wrestling and judo, with local coaches, accommodation and meals.</p>
     </div>
     <div id="home-camps" class="camp-list" hidden></div>
-    <article class="feature reveal" id="home-camps-soon">
-      <div class="feature-visual feature-photo"><img src="/assets/venues/mulakhi/exterior.webp" srcset="/assets/venues/mulakhi/exterior-sm.webp 800w, /assets/venues/mulakhi/exterior.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
-      <div class="feature-body">
-                <h3 class="display h-md">The first camps are being planned<span class="dot">.</span></h3>
-        <p class="body soft">We are preparing our first training camps and experiences in Georgia. Dates, coaches, locations and registration will be published here first.</p>
-        <ul class="chips"><li>BJJ &amp; grappling</li><li>Wrestling</li><li>Judo</li></ul>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
-          <a class="btn btn-primary" href="/camps/">Explore camps {arrow()}</a>
-          <a class="btn btn-ghost" href="/camps/#notify">Get dates by email {arrow()}</a>
-        </div>
-      </div>
-    </article>
+    <div class="camp-list" id="home-camps-soon"><!--CAMPLIST:all--></div>
   </div>
 </section>
 
@@ -353,8 +361,7 @@ def inner(label, title, lead, what, what_items, cta_html, extra=""):
     items = "".join(f"<li>{i}</li>" for i in what_items)
     return f"""
 <section class="page-hero dark">
-  {sym_svg("ghost")}
-  <div class="wrap" style="position:relative">
+  <div class="wrap ph-grid">
     <h1 class="display h-xl">{title}</h1>
     <p class="lead soft">{lead}</p>
   </div>
@@ -400,8 +407,8 @@ def culture():
     return f"""
 <div class="cx">
 <section class="cx-hero dark" aria-labelledby="c-title">
-  <div class="ghost-word" aria-hidden="true">ჭ</div>
-  <div class="wrap">
+  <div class="wrap ph-grid">
+    {ring([("p", ["Chidaoba", "Georgian wrestling", "Zurna", "Doli", "Chokha"])], "/assets/img/heritage/wrestlers-ermakov.webp", "", "ph-ring")}
     <h1 id="c-title" class="display"><span class="ln"><span>About Chidaoba</span></span></h1>
     <p class="lead soft fade-load">Chidaoba is the traditional wrestling of Georgia. Standing bouts in a short jacket, open-air arenas and live music. This is where our name comes from.</p>
   </div>
@@ -525,6 +532,7 @@ SPORT_PAGES = {
 }
 SPORT_NAV = [("bjj", "BJJ and grappling"), ("wrestling", "Wrestling"), ("judo", "Judo")]
 
+SP_RING = {'bjj': ('/assets/img/camps/bakuriani/eurika-hotel-snow.jpg', ['Jiu-jitsu', 'Grappling', 'Bakuriani', 'Svaneti', 'Georgia']), 'wrestling': ('/assets/img/heritage/championship-today.webp', ['Wrestling', 'Freestyle', 'Greco-Roman', 'Chidaoba', 'Georgia']), 'judo': ('/assets/img/heritage/festival-archive.webp', ['Judo', 'Tbilisi', 'Georgia', 'Judo', 'Chidaoba'])}
 def sport_page(key):
     s = SPORT_PAGES[key]
     why = "".join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in s["why"])
@@ -547,8 +555,8 @@ def sport_page(key):
     others = "".join(f'<a href="{SPORT_PAGES[k]["path"]}"><b>{SPORT_PAGES[k]["h1"]}</b><span>{SPORT_PAGES[k]["lead"].split(".")[0]}.</span></a>' for k, _ in SPORT_NAV if k != key)
     return f"""
 <section class="page-hero dark camps-hero sp-hero">
-  {sym_svg("ghost")}
-  <div class="wrap" style="position:relative">
+  <div class="wrap ph-grid">
+    {ring([("p", SP_RING[key][1])], SP_RING[key][0], "", "ph-ring")}
     <p class="label soft sp-crumb"><a href="/camps/">Camps</a></p>
     <h1 class="display h-xl"><span class="ln"><span>{s["h1"]}</span></span></h1>
     <p class="lead soft fade-load">{s["lead"]}</p>
@@ -596,8 +604,8 @@ def camps():
     ch = "".join(f'<a href="#{k}"><b>{i+1:02d}</b> {t}</a>' for i, (k, t) in enumerate(chapters))
     return f"""
 <section class="page-hero dark camps-hero">
-  {sym_svg("ghost")}
-  <div class="wrap" style="position:relative">
+  <div class="wrap ph-grid">
+    {ring([("p", ["Training camps", "Bakuriani", "Svaneti", "Jiu-jitsu", "Wrestling", "Judo"])], "/assets/img/camps/bakuriani/eurika-hotel-snow.jpg", "", "ph-ring")}
     <h1 class="display h-xl"><span class="ln"><span>Training camps</span></span></h1>
     <p class="lead soft fade-load">Training camps in Georgia for BJJ and grappling, freestyle and Greco-Roman wrestling, and judo, with experienced local coaches.</p>
     <a class="hero-story fade-load" href="/georgia/" style="margin-top:22px">Why train in Georgia {arrow()}</a>
@@ -752,9 +760,54 @@ def camps_static_list(lang, disc=None):
     """Plain links to the upcoming camps, replaced by the camp cards once the page script runs."""
     L = SL[lang]
     cs = [_loc(c, lang) for c in _camps() if c.get("status") != "completed" and (not disc or c.get("discipline") == disc)]
-    return "".join(f'<a class="camp-card camp-pre" href="{_url(c, lang)}"><div class="cc-body"><h3 class="display h-md">{_e(c.get("title"))}</h3>'
+    def cover(c):
+        u = c.get("cover_url") or next((g.get("url") for g in (c.get("gallery") or []) if g.get("url")), None) or ({"mulakhi": "/assets/venues/mulakhi/exterior.webp"}.get(c.get("venue_key") or ""))
+        return (u or "").replace(SITE, "")
+    return "".join(f'<a class="camp-card camp-pre" href="{_url(c, lang)}">' + (f'<div class="cp-img"><img src="{_e(cover(c))}" alt="" loading="lazy" decoding="async"></div>' if cover(c) else "") + f'<div class="cc-body"><h3 class="display h-md">{_e(c.get("title"))}</h3>'
                    f'<p class="body">{_e(_dates(c, lang))}{(" · " + _e(", ".join(x for x in (c.get("venue"), c.get("city")) if x))) if c.get("venue") or c.get("city") else ""}</p>'
                    f'<span class="link link-go">{L["view"]}</span></div></a>' for c in cs)
+
+NX = {"en": {"from": "from", "days": "days", "req": "Request a spot", "see": "See camp", "none": "No {s} camp dates yet", "noneb": "Tell us you are interested and we will write when dates open.",
+             "int": "I am interested", "also": "Also", "soon": "Dates coming soon"},
+      "ka": {"from": "ფასი", "days": "დღე", "req": "ადგილის მოთხოვნა", "see": "ბანაკის ნახვა", "none": "{s}: ბანაკის თარიღები ჯერ არ არის", "noneb": "გვითხარით, რომ დაინტერესებული ხართ და მოგწერთ, როცა თარიღები გამოცხადდება.",
+             "int": "დაინტერესებული ვარ", "also": "ასევე", "soon": "თარიღები მალე გამოცხადდება"}}
+NX_SPORTS = [("bjj", "BJJ", "BJJ"), ("wrestling", "Wrestling", "ჭიდაობა"), ("judo", "Judo", "ძიუდო")]
+def next_camps(lang):
+    L, pre = NX[lang], ("/ka" if lang == "ka" else "")
+    allc = [c for c in _camps() if c.get("status") == "published"]
+    allc.sort(key=lambda c: c.get("start_date") or "9999")
+    out = ""
+    for k, en, ka in NX_SPORTS:
+        name = ka if lang == "ka" else en
+        cs = [_loc(c, lang) for c in allc if c.get("discipline") == k]
+        if cs:
+            c = cs[0]
+            s, e2 = c.get("start_date"), c.get("end_date")
+            if s:
+                y, m, d = (int(x) for x in s[:10].split("-"))
+                d2 = int(e2[8:10]) if e2 and e2[:7] == s[:7] else None
+                big = f"{d}–{d2}" if d2 and d2 != d else str(d)
+                small = f"{MONTHS[lang][m-1]} {y}"
+            else:
+                big, small = "", _e(c.get("dates_note") or L["soon"])
+            days = ""
+            if s and e2:
+                from datetime import date as _d
+                n = (_d.fromisoformat(e2[:10]) - _d.fromisoformat(s[:10])).days + 1
+                days = f"{n} {L['days']}"
+            prices = [p.get("price") for p in (c.get("packages") or []) if p.get("price")]
+            price = f"{L['from']} {min(prices):g} {c.get('currency') or ''}".strip() if prices else ""
+            where = ", ".join(x for x in (c.get("venue"), c.get("city")) if x)
+            meta = " · ".join(x for x in (where, days, price) if x)
+            more = "".join(f'<a class="nx-more" href="{_url(o, lang)}">{L["also"]}: {_e(o.get("title"))}</a>' for o in cs[1:3])
+            date = (f'<div class="nx-d"><b>{big}</b><span>{small}</span></div>' if big else f'<div class="nx-d nx-d-soon"><span>{small}</span></div>')
+            body = (f'{date}<div class="nx-b"><h3>{_e(c.get("title"))}</h3><p>{_e(meta)}</p></div>'
+                    f'<a class="btn btn-primary nx-go" href="{_url(c, lang)}#book">{L["req"]}</a>{more}')
+        else:
+            body = (f'<div class="nx-b nx-none"><h3>{L["none"].replace("{s}", name)}</h3><p>{L["noneb"]}</p></div>'
+                    f'<a class="btn btn-ghost nx-go" href="{pre}/camps/?interest={k}#interest">{L["int"]}</a>')
+        out += f'<div class="nx-p" data-nx-p="{k}">{body}</div>'
+    return out
 
 def camp_detail():
     return '<div id="camp-root"><!--CAMPSTATIC--></div>' + \
@@ -814,8 +867,8 @@ def georgia():
     return f"""
 <div class="cx gx">
 <section class="cx-hero dark" aria-labelledby="g-title">
-  <div class="ghost-word" aria-hidden="true">ჭ</div>
-  <div class="wrap">
+  <div class="wrap ph-grid">
+    {ring([("p", ["Champions", "Mountains", "Food", "Hospitality", "Georgia"])], "/assets/img/heritage/festival-archive.webp", "", "ph-ring")}
     <h1 id="g-title" class="display"><span class="ln"><span>Why train in Georgia</span></span></h1>
     <p class="lead soft fade-load">Georgia has a long wrestling tradition, world-class judo and wrestling athletes and a growing BJJ community. It is also an easy and affordable country to visit, with mountains, sea and great food.</p>
   </div>
@@ -1061,7 +1114,8 @@ def shop():
     SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
     return f"""
 <section class="page-hero dark shop-hero">
-  <div class="wrap" style="position:relative">
+  <div class="wrap ph-grid">
+    {ring([("p", ["Gis", "Singlets", "Judogi", "Rashguards", "Men", "Women", "Kids"])], "/assets/img/products/bjj-gi.png", "", "ph-ring", "", "ring-prod")}
     <h1 class="display h-xl"><span class="ln"><span>Shop</span></span></h1>
     <p class="lead soft fade-load">Gis, fight wear, gear and clothing for BJJ, wrestling and judo. Choose your size, add to your bag and send the order on WhatsApp. No online payment.</p>
     <p class="shop-q-l fade-load">Who are you shopping for? <button type="button" class="shop-fit-link" data-open-fit>Find my gi size</button></p>
@@ -1345,8 +1399,8 @@ def contact():
     Q_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
     return f"""
 <section class="page-hero dark">
-  {sym_svg("ghost")}
-  <div class="wrap" style="position:relative">
+  <div class="wrap ph-grid">
+    {ring([("p", ["Contact", "WhatsApp", "Email", "Chidaoba", "Georgia"])], "/assets/img/heritage/championship-today.webp", "", "ph-ring", "/assets/img/heritage/championship-today-sm.webp")}
     <h1 class="display h-xl"><span class="ln"><span>Contact</span></span></h1>
     <p class="lead soft fade-load">Questions about a camp, the shop or working with us? Choose how you want to reach us.</p>
   </div>
@@ -1491,6 +1545,8 @@ if __name__ == "__main__":
             slug = re.search(r'CHD_CAMP_SLUG="([^"]+)"', d)
             d = d.replace("<!--CAMPSTATIC-->", camp_static(slug.group(1), lang) if slug else "")
             d = re.sub(r"<!--CAMPLIST:(\w+)-->", lambda m: camps_static_list(lang, None if m.group(1) == "all" else m.group(1)), d)
+            d = d.replace("<!--NEXTCAMPS-->", next_camps(lang))
+            d = re.sub(r'<svg class="ring-t".*?</svg>', lambda m: re.sub(r'<span class="nw">(.*?)</span>', r"\1", m.group(0)), d, flags=re.S)
             d = d.replace("<!--LANGSW-->", i18n.switcher(path, lang) if ml else "")
             return d.replace("<!--ALT-->", i18n.alternates(path) if ml else "")
         outs = [(out, fin(doc, "en"))]
