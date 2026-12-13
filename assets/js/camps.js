@@ -310,6 +310,15 @@
 
   function paras(t) { return (t || '').split(/\n\s*\n/).map(function (p) { return '<p>' + e(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); }
 
+  // a seminar uses the camp page: swap the word "camp" for "seminar" in what the visitor reads, and point back to Seminars
+  function seminarWords(root) {
+    var map = { 'camps': 'seminars', 'Camps': 'Seminars', 'camp': 'seminar', 'Camp': 'Seminar' };
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = tw.nextNode())) list.push(n);
+    list.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/\b(camps|Camps|camp|Camp)\b/g, function (w) { return map[w]; }); });
+    root.querySelectorAll('[placeholder]').forEach(function (el) { el.placeholder = el.placeholder.replace(/\bcamp\b/g, 'seminar'); });
+    root.querySelectorAll('a[href="/camps/"]').forEach(function (a) { a.setAttribute('href', '/seminars/'); });
+  }
   function renderCamp(c) {
     document.title = c.title + ' | CHIDAOBA';
     var st = state(c), s = spots(c), n = H.days(c.start_date, c.end_date), early = H.isEarly(c);
@@ -339,7 +348,12 @@
       var feats = [];
       c.packages.forEach(function (p) { (p.features || []).forEach(function (f) { if (feats.indexOf(f) < 0) feats.push(f); }); });
       var price = function (p) { var ep = early && p.early_price !== '' && p.early_price != null; return (ep ? '<s>' + H.money(p.price, c.currency) + '</s>' : '') + '<b>' + H.money(ep ? p.early_price : p.price, c.currency) + '</b>'; };
-      var body = feats.length
+      var one = c.packages.length === 1 && feats.length;   // one package: a simple card, no table to scroll on a phone
+      var p1 = c.packages[0];
+      var body = one
+        ? '<div class="pkg-one"><div class="po-head"><b>' + e(p1.name) + '</b><div class="cmp-p">' + price(p1) + '</div></div><ul class="po-list">' +
+          feats.map(function (f) { return '<li>' + e(f) + '</li>'; }).join('') + '</ul>' + (p1.description ? '<p class="po-d">' + e(p1.description) + '</p>' : '') + '</div>'
+        : feats.length
         ? '<div class="cmp-wrap"><table class="cmp"><thead><tr><th></th>' + c.packages.map(function (p) { return '<th><span>' + e(p.name) + '</span><div class="cmp-p">' + price(p) + '</div></th>'; }).join('') + '</tr></thead><tbody>' +
           feats.map(function (f) { return '<tr><td>' + e(f) + '</td>' + c.packages.map(function (p) { var y = (p.features || []).indexOf(f) >= 0; return '<td class="' + (y ? 'y' : 'n') + '">' + (y ? '<i aria-label="Included">✓</i>' : '<i aria-label="Not included">–</i>') + '</td>'; }).join('') + '</tr>'; }).join('') +
           (c.packages.some(function (p) { return p.description; }) ? '<tr class="cmp-d"><td></td>' + c.packages.map(function (p) { return '<td>' + e(p.description || '') + '</td>'; }).join('') + '</tr>' : '') +
@@ -457,6 +471,7 @@
     }
     var md = document.querySelector('meta[name="description"]'); if (md && c.summary) md.setAttribute('content', c.summary);
 
+    if (c.kind === 'seminar') seminarWords(root);
     wireMedia(root);
     wireCoaches(root, coItems);
     wireShare(root, c);
@@ -493,7 +508,7 @@
       var mq = encodeURIComponent(q || loc), open = c.map_url || ('https://www.google.com/maps/search/?api=1&query=' + mq);
       vh += '<div class="map"><div class="map-top"><div><span class="label">Where</span><b>' + e(V ? V.name : (c.venue || loc)) + '</b><span>' + e(loc) + '</span></div>' +
         '<a class="btn btn-ghost" href="' + e(open) + '" target="_blank" rel="noopener">Open in Google Maps <span class="arr">→</span></a></div>' +
-        '<button type="button" class="map-load" data-q="' + e(mq) + '">Show map</button></div>';
+        '<button type="button" class="map-load" data-q="' + e(mq) + '"><span class="ml-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Show the map here</span></button></div>';
     }
     return vh;
   }

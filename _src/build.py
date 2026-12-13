@@ -62,9 +62,10 @@ BAG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 SITE = "https://chidaoba.com"
 
 def og_img(path):
-    k = {"/": "home", "/camps/": "camps", "/camps/camp/": "camps", "/camps/spring-2027/": "spring", "/camps/bakuriani-winter-2027/": "camps", "/camps/bjj-grappling-georgia/": "spring", "/camps/wrestling-georgia/": "camps", "/camps/judo-georgia/": "camps", "/camps/venue/": "camps", "/shop/": "shop",
-         "/culture/": "culture", "/georgia/": "georgia"}.get(path)
-    return f"og-{k}.png" if k else "og.png"
+    k = {"/": "home.png", "/camps/": "camps.jpg", "/camps/camp/": "camps.jpg", "/camps/spring-2027/": "spring.jpg", "/camps/bakuriani-winter-2027/": "bakuriani.jpg",
+         "/camps/bjj-grappling-georgia/": "camps.jpg", "/camps/wrestling-georgia/": "camps.jpg", "/camps/judo-georgia/": "camps.jpg", "/camps/venue/": "camps.jpg",
+         "/shop/": "shop.png", "/culture/": "culture.png", "/georgia/": "georgia.png", "/seminars/": "seminars.jpg", "/partners/": "partners.jpg", "/contact/": "contact.jpg"}.get(path)
+    return f"og-{k}" if k else "og.png"
 
 def org_ld():
     d = {"@context": "https://schema.org", "@graph": [
@@ -72,7 +73,7 @@ def org_ld():
          "logo": "https://chidaoba.com/assets/img/icon-512.png", "email": EMAIL, "telephone": WA_SHOW.replace(" ", ""),
          "sameAs": [IG, FB], "address": {"@type": "PostalAddress", "addressCountry": "GE"}},
         {"@type": "WebSite", "@id": "https://chidaoba.com/#site", "name": "CHIDAOBA", "url": "https://chidaoba.com/",
-         "inLanguage": ["en", "ka"], "publisher": {"@id": "https://chidaoba.com/#org"}}]}
+         "inLanguage": "en", "publisher": {"@id": "https://chidaoba.com/#org"}}]}
     return '\n<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
 def supa_hint(path):
@@ -105,8 +106,7 @@ def head(title, desc, path):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{title}">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ka_GE">
-{GOOGLE_TAG}<meta name="twitter:card" content="summary_large_image">
+{'<meta property="og:locale:alternate" content="ka_GE">' + chr(10) if KA_ON else ""}{GOOGLE_TAG}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="https://chidaoba.com/assets/img/{og_img(path)}">{org_ld() if path == "/" else ""}
@@ -188,7 +188,7 @@ def footer(path=""):
         <a class="btn btn-ghost" href="/contact/">Contact us {arrow()}</a>
       </div>
     </div>"""
-    news = "" if path in ("/", "/unsubscribe/", "/ig/") else f'<div class="foot-news">{newsletter_form("foot")}</div>'
+    news = "" if path in ("/", "/unsubscribe/", "/ig/") else f'<!--FN--><div class="foot-news">{newsletter_form("foot")}</div><!--/FN-->'
     home = " is-home" if path == "/" else ""
     return f"""<footer class="site-foot{home}">
   <div class="wrap">{cta}
@@ -212,7 +212,10 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "146"
+ASSET_V = "148"
+# Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
+# The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
+KA_ON = False
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -305,11 +308,11 @@ def home():
         <p class="body muted">We connect this heritage with the sports people train today: wrestling, judo, Brazilian jiu-jitsu and grappling.</p>
         <a class="link link-go" href="/culture/">What is Chidaoba</a>
       </div>
-      <figure class="roots-pic reveal"><img src="/assets/img/heritage/festival-archive.webp" srcset="/assets/img/heritage/festival-archive-sm.webp 720w, /assets/img/heritage/festival-archive.webp 1145w" sizes="(max-width:800px) 100vw, 92vw" width="1145" height="800" alt="A large crowd around a chidaoba bout at a village festival" loading="lazy" decoding="async"><figcaption>A chidaoba bout at a village festival, from the archive.</figcaption></figure>
+      <figure class="roots-pic reveal"><img src="/assets/img/heritage/championship-today.webp" srcset="/assets/img/heritage/championship-today-sm.webp 720w, /assets/img/heritage/championship-today.webp 1600w" sizes="(max-width:800px) 100vw, 92vw" width="1600" height="900" alt="Wrestlers in a circle of straw surrounded by spectators" loading="lazy" decoding="async"><figcaption>An open-air chidaoba championship in Georgia.</figcaption></figure>
       <div class="stats stats-3 stagger">
         <div class="stat"><b data-count="9">9</b><span>Olympic gold medals for Georgia in judo and wrestling</span></div>
         <div class="stat"><b>1 : 82,000</b><span>One Olympic medal for every 82,000 people</span></div>
-        <div class="stat"><b data-count="2018" data-from="1900">2018</b><span>Chidaoba added to UNESCO’s list of intangible cultural heritage</span></div>
+        <div class="stat"><b>2018</b><span>Chidaoba added to UNESCO’s list of intangible cultural heritage</span></div>
       </div>
       <a class="link link-go home-why" href="/georgia/">Why train in Georgia</a>
     </div>
@@ -1687,13 +1690,20 @@ if __name__ == "__main__":
             sem = camps_static_list(lang, kind="seminar")
             d = d.replace("<!--SEMLIST-->", sem).replace("<!--SEMEMPTY-->", " hidden" if sem else "").replace("<!--SEMHID-->", "" if sem else " hidden")
             d = d.replace("<!--NEXTCAMPS-->", next_camps(lang))
+            # one email sign-up per page: when the page has its own, the footer one is left out
+            d = re.sub(r"<!--FN-->.*?<!--/FN-->", "", d, flags=re.S) if d.count('class="news-ints"') > 1 else d.replace("<!--FN-->", "").replace("<!--/FN-->", "")
             d = re.sub(r'<svg class="ring-t".*?</svg>', lambda m: re.sub(r'<span class="nw">(.*?)</span>', r"\1", m.group(0)), d, flags=re.S)
-            d = d.replace("<!--LANGSW-->", i18n.switcher(path, lang) if ml else "")
-            return d.replace("<!--ALT-->", i18n.alternates(path) if ml else "")
+            d = d.replace("<!--LANGSW-->", i18n.switcher(path, lang) if ml and KA_ON else "")
+            return d.replace("<!--ALT-->", i18n.alternates(path) if ml and KA_ON else "")
         outs = [(out, fin(doc, "en"))]
         if ml:
             multi.append(path)
             for l, t in trs.items():
+                if not KA_ON:  # old Georgian links open the English page
+                    outs.append((os.path.join(l, out), f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CHIDAOBA</title><meta name="robots" content="noindex">'
+                                 f'<link rel="canonical" href="https://chidaoba.com{path}"><meta http-equiv="refresh" content="0;url={path}">'
+                                 f'<script>location.replace("{path}"+location.search+location.hash)</script></head><body><a href="{path}">CHIDAOBA</a></body></html>'))
+                    continue
                 d = t.page(doc, path)
                 if l == "ka":  # WhatsApp messages written in Georgian
                     d = d.replace("?text=Hi%20CHIDAOBA%2C%20", "?text=%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AF%E1%83%9D%E1%83%91%E1%83%90%20CHIDAOBA%2C%20").replace("Hi%20CHIDAOBA%21%20I%20would%20like%20a%20private%20camp%20for%20my%20club.%20Club%3A%20%2C%20sport%3A%20%2C%20people%3A%20%2C%20dates%3A%20", "%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AF%E1%83%9D%E1%83%91%E1%83%90%20CHIDAOBA%21%20%E1%83%9B%E1%83%98%E1%83%9C%E1%83%93%E1%83%90%20%E1%83%99%E1%83%94%E1%83%A0%E1%83%AB%E1%83%9D%20%E1%83%91%E1%83%90%E1%83%9C%E1%83%90%E1%83%99%E1%83%98%20%E1%83%A9%E1%83%94%E1%83%9B%E1%83%98%20%E1%83%99%E1%83%9A%E1%83%A3%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1.%20%E1%83%99%E1%83%9A%E1%83%A3%E1%83%91%E1%83%98%3A%20%2C%20%E1%83%A1%E1%83%90%E1%83%AE%E1%83%94%E1%83%9D%E1%83%91%E1%83%90%3A%20%2C%20%E1%83%A0%E1%83%90%E1%83%9D%E1%83%93%E1%83%94%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%3A%20%2C%20%E1%83%97%E1%83%90%E1%83%A0%E1%83%98%E1%83%A6%E1%83%94%E1%83%91%E1%83%98%3A%20").replace("Hi%20CHIDAOBA%21%20I%20have%20a%20question%20about%20the%20camps%3A", "%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AF%E1%83%9D%E1%83%91%E1%83%90%20CHIDAOBA%21%20%E1%83%99%E1%83%98%E1%83%97%E1%83%AE%E1%83%95%E1%83%90%20%E1%83%9B%E1%83%90%E1%83%A5%E1%83%95%E1%83%A1%20%E1%83%91%E1%83%90%E1%83%9C%E1%83%90%E1%83%99%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A8%E1%83%94%E1%83%A1%E1%83%90%E1%83%AE%E1%83%94%E1%83%91%3A")
@@ -1708,7 +1718,7 @@ if __name__ == "__main__":
                         return '<script type="application/ld+json">' + json.dumps(dd, ensure_ascii=False) + '</script>'
                     d = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _faq, d, flags=re.S)
                 if l == "ka":  # Georgian link previews
-                    d = re.sub(r'/assets/img/og-(\w+)\.png', r'/assets/img/og-\1-ka.png', d)
+                    d = re.sub(r'/assets/img/og-(\w+)\.(png|jpg)', r'/assets/img/og-\1-ka.\2', d)
                     d = d.replace('<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="ka_GE">',
                                   '<meta property="og:locale" content="ka_GE">\n<meta property="og:locale:alternate" content="en_US">')
                 if l == "ka":  # numbers the text translator skips
@@ -1726,7 +1736,7 @@ if __name__ == "__main__":
         print(l, "missing", len(miss))
     import datetime
     today = datetime.date.today().isoformat()
-    urls = [pre + p for p in multi if p not in ("/camps/camp/", "/unsubscribe/", "/ig/") for pre in ("", "/ka")]
+    urls = [pre + p for p in multi if p not in ("/camps/camp/", "/unsubscribe/", "/ig/") for pre in (("", "/ka") if KA_ON else ("",))]
     sm = "".join(f"<url><loc>https://chidaoba.com{html.escape(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
