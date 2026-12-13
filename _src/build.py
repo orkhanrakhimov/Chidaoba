@@ -35,7 +35,7 @@ def sym_svg(cls, extra=""):
     return f'<svg class="{cls}" viewBox="130 10 670 940" aria-hidden="true" focusable="false"{extra}><path d="{SYM}" fill-rule="evenodd"/></svg>'
 
 RING_N = [0]
-def ring(sets, img, alt="", cls="", sm="", photo_cls=""):
+def ring(sets, img, alt="", cls="", sm="", photo_cls="", inner=""):
     """The circle: a round photo with words set around it, the way chidaoba is wrestled inside a ring of people.
     sets: list of (key, [words]); the first set shows, the others are swapped in by the home page tabs."""
     RING_N[0] += 1
@@ -45,7 +45,8 @@ def ring(sets, img, alt="", cls="", sm="", photo_cls=""):
         t = "".join(f'<tspan dx="14">{w}</tspan><tspan class="rd" dx="14">●</tspan>' for w in words)
         texts += f'<text data-ring="{k}"{"" if i == 0 else " class=\"off\""}><textPath href="#{rid}" textLength="2700" lengthAdjust="spacing">{t}</textPath></text>'
     srcset = f' srcset="{sm} 720w, {img} 1600w" sizes="(max-width:800px) 80vw, 40vw"' if sm else ""
-    return (f'<div class="ring {cls}"><div class="ring-ph {photo_cls}"><img src="{img}"{srcset} alt="{alt}" decoding="async"></div>'
+    pic = inner or f'<img src="{img}"{srcset} alt="{alt}" decoding="async">'
+    return (f'<div class="ring {cls}"><div class="ring-ph {photo_cls}">{pic}</div>'
             f'<svg class="ring-t" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><path id="{rid}" d="M500,500 m-432,0 a432,432 0 1,1 864,0 a432,432 0 1,1 -864,0"/></defs>{texts}</svg></div>')
 
 BAG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
@@ -203,7 +204,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "129"
+ASSET_V = "130"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -276,14 +277,14 @@ def home():
 <section class="hero dark home-ring" aria-labelledby="hero-title">
   <div class="wrap hr-grid">
     <div class="hr-text">
-      <h1 id="hero-title" class="display hr-h">Grappling in Georgia</h1>
+      <h1 id="hero-title" class="display hr-h">Train in Georgia</h1>
       <p class="lead hr-lead">Training camps for BJJ, wrestling and judo, and gear for the mats. In Georgia, wrestling happens inside a circle of people.</p>
       <div class="hero-go">
         <a class="hg hg-red" href="/camps/"><span>Camps</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
         <a class="hg hg-white" href="/shop/"><span>Shop</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
       </div>
     </div>
-    {ring([("bjj", ["Jiu-jitsu", "Grappling", "Bakuriani", "Svaneti", "Georgia"]), ("wrestling", ["Wrestling", "Chidaoba", "Freestyle", "Greco-Roman", "Georgia"]), ("judo", ["Judo", "Tbilisi", "Georgia", "Chidaoba", "Judo", "Georgia"])], "/assets/img/heritage/championship-today.webp", "An open-air chidaoba championship: two wrestlers inside a circle of spectators", "hr-ring", "/assets/img/heritage/championship-today-sm.webp")}
+    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo", "CHIDAOBA"])], "", "", "hr-ring", "", "ring-logo", hero_draw())}
     <div class="nx" aria-labelledby="nx-title">
       <h2 id="nx-title" class="nx-h">Next camp</h2>
       <div class="nx-tabs" role="group" aria-label="Choose your sport"><button type="button" data-nx="bjj" aria-pressed="true">BJJ</button><button type="button" data-nx="wrestling" aria-pressed="false">Wrestling</button><button type="button" data-nx="judo" aria-pressed="false">Judo</button></div>
@@ -408,7 +409,7 @@ def culture():
 <div class="cx">
 <section class="cx-hero dark" aria-labelledby="c-title">
   <div class="wrap ph-grid">
-    {ring([("p", ["Chidaoba", "Georgian wrestling", "Zurna", "Doli", "Chokha"])], "/assets/img/heritage/wrestlers-ermakov.webp", "", "ph-ring")}
+    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo", "CHIDAOBA"])], "/assets/img/heritage/wrestlers-ermakov.webp", "", "ph-ring")}
     <h1 id="c-title" class="display"><span class="ln"><span>About Chidaoba</span></span></h1>
     <p class="lead soft fade-load">Chidaoba is the traditional wrestling of Georgia. Standing bouts in a short jacket, open-air arenas and live music. This is where our name comes from.</p>
   </div>
@@ -605,7 +606,7 @@ def camps():
     return f"""
 <section class="page-hero dark camps-hero">
   <div class="wrap ph-grid">
-    {ring([("p", ["Training camps", "Bakuriani", "Svaneti", "Jiu-jitsu", "Wrestling", "Judo"])], "/assets/img/camps/bakuriani/eurika-hotel-snow.jpg", "", "ph-ring")}
+    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo", "CHIDAOBA"])], "/assets/img/camps/bakuriani/eurika-hotel-snow.jpg", "", "ph-ring")}
     <h1 class="display h-xl"><span class="ln"><span>Training camps</span></span></h1>
     <p class="lead soft fade-load">Training camps in Georgia for BJJ and grappling, freestyle and Greco-Roman wrestling, and judo, with experienced local coaches.</p>
     <a class="hero-story fade-load" href="/georgia/" style="margin-top:22px">Why train in Georgia {arrow()}</a>
@@ -868,7 +869,7 @@ def georgia():
 <div class="cx gx">
 <section class="cx-hero dark" aria-labelledby="g-title">
   <div class="wrap ph-grid">
-    {ring([("p", ["Champions", "Mountains", "Food", "Hospitality", "Georgia"])], "/assets/img/heritage/festival-archive.webp", "", "ph-ring")}
+    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo", "CHIDAOBA"])], "/assets/img/heritage/festival-archive.webp", "", "ph-ring")}
     <h1 id="g-title" class="display"><span class="ln"><span>Why train in Georgia</span></span></h1>
     <p class="lead soft fade-load">Georgia has a long wrestling tradition, world-class judo and wrestling athletes and a growing BJJ community. It is also an easy and affordable country to visit, with mountains, sea and great food.</p>
   </div>
@@ -1115,7 +1116,7 @@ def shop():
     return f"""
 <section class="page-hero dark shop-hero">
   <div class="wrap ph-grid">
-    {ring([("p", ["Gis", "Singlets", "Judogi", "Rashguards", "Men", "Women", "Kids"])], "/assets/img/products/bjj-gi.png", "", "ph-ring", "", "ring-prod")}
+    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo", "CHIDAOBA"])], "/assets/img/products/bjj-gi.png", "", "ph-ring", "", "ring-prod")}
     <h1 class="display h-xl"><span class="ln"><span>Shop</span></span></h1>
     <p class="lead soft fade-load">Gis, fight wear, gear and clothing for BJJ, wrestling and judo. Choose your size, add to your bag and send the order on WhatsApp. No online payment.</p>
     <p class="shop-q-l fade-load">Who are you shopping for? <button type="button" class="shop-fit-link" data-open-fit>Find my gi size</button></p>
@@ -1400,7 +1401,7 @@ def contact():
     return f"""
 <section class="page-hero dark">
   <div class="wrap ph-grid">
-    {ring([("p", ["Contact", "WhatsApp", "Email", "Chidaoba", "Georgia"])], "/assets/img/heritage/championship-today.webp", "", "ph-ring", "/assets/img/heritage/championship-today-sm.webp")}
+    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo", "CHIDAOBA"])], "/assets/img/heritage/championship-today.webp", "", "ph-ring", "/assets/img/heritage/championship-today-sm.webp")}
     <h1 class="display h-xl"><span class="ln"><span>Contact</span></span></h1>
     <p class="lead soft fade-load">Questions about a camp, the shop or working with us? Choose how you want to reach us.</p>
   </div>

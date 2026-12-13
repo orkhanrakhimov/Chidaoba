@@ -294,6 +294,8 @@ document.addEventListener('click', function (ev) {
     var seen = true;
     new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting && !seen) { seen = true; play(); } else if (!en.isIntersecting) seen = false; }); }, { threshold: .35 }).observe(hero);
   }
+  var rg = s.closest('.ring');
+  if (rg && !still) { rg.addEventListener('mouseenter', play); rg.addEventListener('click', play); setInterval(function () { if (!document.hidden && rg.getBoundingClientRect().top < innerHeight) play(); }, 9000); }
   if (still) { root.classList.remove('op-in'); return; }
   if (!root.classList.contains('op-in')) { play(); watch(); lean(); return; }
   // intro
@@ -388,7 +390,6 @@ document.addEventListener('click', function (ev) {
   function show(k) {
     tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.nx === k ? 'true' : 'false'); });
     box.querySelectorAll('[data-nx-p]').forEach(function (p) { p.classList.toggle('on', p.dataset.nxP === k); });
-    if (ring) ring.querySelectorAll('[data-ring]').forEach(function (t) { t.classList.toggle('off', t.dataset.ring !== k); });
   }
   tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.nx); }); });
   show('bjj');

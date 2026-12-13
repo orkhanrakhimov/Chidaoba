@@ -2591,3 +2591,9 @@ html[lang="ka"] .hero.home-ring h1.hr-h{font-size:clamp(30px,3.6vw,56px);line-he
 html[lang="ka"] .hero.home-ring h1.hr-h{font-size:clamp(30px,4.2vw,64px)}
 @media (max-width:560px){.hero.home-ring h1.hr-h{font-size:clamp(30px,9.4vw,40px)}}
 @media (prefers-reduced-motion:reduce){.camp-pre .cp-img img{transition:none}}
+/* home circle: the logo writes itself inside the ring */
+.ring-ph.ring-logo{background:#161616;display:grid;place-items:center;cursor:pointer}
+.ring-logo .hero-sym.hero-draw{position:static;height:64%;width:auto;margin:0;transform:none}
+.ring-logo .hero-draw .hs-s{stroke:var(--chalk)}
+.ring-logo .hero-draw .hs-full{fill:var(--chalk)}
+@media (max-width:800px){.ring-logo .hero-sym.hero-draw{height:64%;right:auto;bottom:auto}}
