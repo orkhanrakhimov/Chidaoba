@@ -7,5 +7,5 @@ window.CHD_CONFIG = {
   EMAIL: "chidaobaculture@gmail.com",
   WHATSAPP: "995595606670",
   // Cloudflare Turnstile "Site Key" (public). The matching Secret Key goes only into the Supabase Vault as turnstile_secret.
-  TURNSTILE_SITE_KEY: ""
+  TURNSTILE_SITE_KEY: "0x4AAAAAAGt0nvh-IABYwkwt"
 };
