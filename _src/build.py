@@ -204,7 +204,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "132"
+ASSET_V = "133"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -357,7 +357,8 @@ def inner(label, title, lead, what, what_items, cta_html, extra=""):
     items = "".join(f"<li>{i}</li>" for i in what_items)
     return f"""
 <section class="page-hero dark">
-  <div class="wrap ph-grid">
+  {sym_svg("ghost")}
+  <div class="wrap" style="position:relative">
     <h1 class="display h-xl">{title}</h1>
     <p class="lead soft">{lead}</p>
   </div>
@@ -403,8 +404,8 @@ def culture():
     return f"""
 <div class="cx">
 <section class="cx-hero dark" aria-labelledby="c-title">
-  <div class="wrap ph-grid">
-    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo"])], "/assets/img/heritage/wrestlers-ermakov.webp", "", "ph-ring")}
+  <div class="ghost-word" aria-hidden="true">ჭ</div>
+  <div class="wrap">
     <h1 id="c-title" class="display"><span class="ln"><span>About Chidaoba</span></span></h1>
     <p class="lead soft fade-load">Chidaoba is the traditional wrestling of Georgia. Standing bouts in a short jacket, open-air arenas and live music. This is where our name comes from.</p>
   </div>
@@ -551,8 +552,8 @@ def sport_page(key):
     others = "".join(f'<a href="{SPORT_PAGES[k]["path"]}"><b>{SPORT_PAGES[k]["h1"]}</b><span>{SPORT_PAGES[k]["lead"].split(".")[0]}.</span></a>' for k, _ in SPORT_NAV if k != key)
     return f"""
 <section class="page-hero dark camps-hero sp-hero">
-  <div class="wrap ph-grid">
-    {ring([("p", SP_RING[key][1])], SP_RING[key][0], "", "ph-ring")}
+  {sym_svg("ghost")}
+  <div class="wrap" style="position:relative">
     <p class="label soft sp-crumb"><a href="/camps/">Camps</a></p>
     <h1 class="display h-xl"><span class="ln"><span>{s["h1"]}</span></span></h1>
     <p class="lead soft fade-load">{s["lead"]}</p>
@@ -600,8 +601,8 @@ def camps():
     ch = "".join(f'<a href="#{k}"><b>{i+1:02d}</b> {t}</a>' for i, (k, t) in enumerate(chapters))
     return f"""
 <section class="page-hero dark camps-hero">
-  <div class="wrap ph-grid">
-    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo"])], "/assets/img/camps/bakuriani/eurika-hotel-snow.jpg", "", "ph-ring")}
+  {sym_svg("ghost")}
+  <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Training camps</span></span></h1>
     <p class="lead soft fade-load">Training camps in Georgia for BJJ and grappling, freestyle and Greco-Roman wrestling, and judo, with experienced local coaches.</p>
     <a class="hero-story fade-load" href="/georgia/" style="margin-top:22px">Why train in Georgia {arrow()}</a>
@@ -863,8 +864,8 @@ def georgia():
     return f"""
 <div class="cx gx">
 <section class="cx-hero dark" aria-labelledby="g-title">
-  <div class="wrap ph-grid">
-    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo"])], "/assets/img/heritage/festival-archive.webp", "", "ph-ring")}
+  <div class="ghost-word" aria-hidden="true">ჭ</div>
+  <div class="wrap">
     <h1 id="g-title" class="display"><span class="ln"><span>Why train in Georgia</span></span></h1>
     <p class="lead soft fade-load">Georgia has a long wrestling tradition, world-class judo and wrestling athletes and a growing BJJ community. It is also an easy and affordable country to visit, with mountains, sea and great food.</p>
   </div>
@@ -1110,8 +1111,7 @@ def shop():
     SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
     return f"""
 <section class="page-hero dark shop-hero">
-  <div class="wrap ph-grid">
-    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo"])], "/assets/img/products/bjj-gi.png", "", "ph-ring", "", "ring-prod")}
+  <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Shop</span></span></h1>
     <p class="lead soft fade-load">Gis, fight wear, gear and clothing for BJJ, wrestling and judo. Choose your size, add to your bag and send the order on WhatsApp. No online payment.</p>
     <p class="shop-q-l fade-load">Who are you shopping for? <button type="button" class="shop-fit-link" data-open-fit>Find my gi size</button></p>
@@ -1395,8 +1395,8 @@ def contact():
     Q_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
     return f"""
 <section class="page-hero dark">
-  <div class="wrap ph-grid">
-    {ring([("p", ["Wrestling", "Grappling", "Jiu-jitsu", "Judo"])], "/assets/img/heritage/championship-today.webp", "", "ph-ring", "/assets/img/heritage/championship-today-sm.webp")}
+  {sym_svg("ghost")}
+  <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Contact</span></span></h1>
     <p class="lead soft fade-load">Questions about a camp, the shop or working with us? Choose how you want to reach us.</p>
   </div>

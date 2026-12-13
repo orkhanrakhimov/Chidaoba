@@ -2565,8 +2565,6 @@ html[lang="ka"] .hr-h{font-size:clamp(32px,4.2vw,64px);line-height:1.05}
 .ph-grid > *{grid-column:1}
 .ph-grid > .ring{grid-column:2;grid-row:1 / span 12;width:clamp(260px,30vw,440px);align-self:center}
 .ph-grid h1{max-width:none}
-.cx-hero h1{font-size:clamp(46px,7vw,120px)}
-.page-hero{padding:clamp(40px,7vw,96px) 0 clamp(48px,7vw,96px)}
 @media (max-width:800px){
   .ph-grid{grid-template-columns:1fr}
   .ph-grid > .ring{grid-column:1;grid-row:auto;width:min(58vw,260px);justify-self:end;margin-bottom:-8px}
