@@ -21,11 +21,11 @@ UNESCO = "https://ich.unesco.org/en/RL/chidaoba-wrestling-in-georgia-01371"
 NAV = [("/", "Home"), ("/culture/", "Our story"), ("/camps/", "Camps"),
        ("/georgia/", "Why Georgia"), ("/shop/", "Shop")]
 
-def hero_draw():
+def hero_draw(cls="hero-sym hero-draw"):
     # two pen strokes under a mask of the exact symbol: the letter is written, then the real shape takes over
     s1 = "M760,208 L344,208 C250,208 200,262 200,330 C200,405 275,460 375,460 C450,460 525,425 560,345"
     s2 = "M556,0 L556,300 C556,350 585,395 620,442 L662,498 C700,550 724,600 724,664 C724,790 630,875 489,875 C340,875 240,800 240,720 L240,600"
-    return (f'<svg class="hero-sym hero-draw" viewBox="130 10 670 940" aria-hidden="true" focusable="false">'
+    return (f'<svg class="{cls}" viewBox="130 10 670 940" aria-hidden="true" focusable="false">'
             f'<defs><mask id="hs-m" maskUnits="userSpaceOnUse" x="130" y="10" width="670" height="940"><path d="{SYM}" fill="#fff" fill-rule="evenodd"/></mask></defs>'
             f'<g mask="url(#hs-m)"><path class="hs-s hs-1" pathLength="1" d="{s1}"/><path class="hs-s hs-2" pathLength="1" d="{s2}"/>'
             f'<path class="hs-p hs-1" pathLength="1" d="{s1}"/><path class="hs-p hs-2" pathLength="1" d="{s2}"/></g>'
@@ -211,7 +211,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "134"
+ASSET_V = "135"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -364,7 +364,7 @@ def inner(label, title, lead, what, what_items, cta_html, extra=""):
     items = "".join(f"<li>{i}</li>" for i in what_items)
     return f"""
 <section class="page-hero dark">
-  {sym_svg("ghost")}
+  {hero_draw("hero-draw pg-draw")}
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl">{title}</h1>
     <p class="lead soft">{lead}</p>
@@ -411,7 +411,7 @@ def culture():
     return f"""
 <div class="cx">
 <section class="cx-hero dark" aria-labelledby="c-title">
-  <div class="ghost-word" aria-hidden="true">ჭ</div>
+  {hero_draw("hero-draw pg-draw")}
   <div class="wrap">
     <h1 id="c-title" class="display"><span class="ln"><span>About Chidaoba</span></span></h1>
     <p class="lead soft fade-load">Chidaoba is the traditional wrestling of Georgia. Standing bouts in a short jacket, open-air arenas and live music. This is where our name comes from.</p>
@@ -559,7 +559,7 @@ def sport_page(key):
     others = "".join(f'<a href="{SPORT_PAGES[k]["path"]}"><b>{SPORT_PAGES[k]["h1"]}</b><span>{SPORT_PAGES[k]["lead"].split(".")[0]}.</span></a>' for k, _ in SPORT_NAV if k != key)
     return f"""
 <section class="page-hero dark camps-hero sp-hero">
-  {sym_svg("ghost")}
+  {hero_draw("hero-draw pg-draw")}
   <div class="wrap" style="position:relative">
     <p class="label soft sp-crumb"><a href="/camps/">Camps</a></p>
     <h1 class="display h-xl"><span class="ln"><span>{s["h1"]}</span></span></h1>
@@ -608,7 +608,7 @@ def camps():
     ch = "".join(f'<a href="#{k}"><b>{i+1:02d}</b> {t}</a>' for i, (k, t) in enumerate(chapters))
     return f"""
 <section class="page-hero dark camps-hero">
-  {sym_svg("ghost")}
+  {hero_draw("hero-draw pg-draw")}
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Training camps</span></span></h1>
     <p class="lead soft fade-load">Training camps in Georgia for BJJ and grappling, freestyle and Greco-Roman wrestling, and judo, with experienced local coaches.</p>
@@ -871,7 +871,7 @@ def georgia():
     return f"""
 <div class="cx gx">
 <section class="cx-hero dark" aria-labelledby="g-title">
-  <div class="ghost-word" aria-hidden="true">ჭ</div>
+  {hero_draw("hero-draw pg-draw")}
   <div class="wrap">
     <h1 id="g-title" class="display"><span class="ln"><span>Why train in Georgia</span></span></h1>
     <p class="lead soft fade-load">Georgia has a long wrestling tradition, world-class judo and wrestling athletes and a growing BJJ community. It is also an easy and affordable country to visit, with mountains, sea and great food.</p>
@@ -1118,6 +1118,7 @@ def shop():
     SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
     return f"""
 <section class="page-hero dark shop-hero">
+  {hero_draw("hero-draw pg-draw")}
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Shop</span></span></h1>
     <p class="lead soft fade-load">Gis, fight wear, gear and clothing for BJJ, wrestling and judo. Choose your size, add to your bag and send the order on WhatsApp. No online payment.</p>
@@ -1351,7 +1352,7 @@ def privacy():
 
 def notfound():
     return f"""
-<section class="page-hero dark" style="min-height:70vh">{sym_svg("ghost")}<div class="wrap" style="position:relative">
+<section class="page-hero dark" style="min-height:70vh">{hero_draw("hero-draw pg-draw")}<div class="wrap" style="position:relative">
 <h1 class="display h-xl">Page not found</h1>
 <p class="lead soft">This page does not exist.</p>
 <div style="margin-top:36px"><a class="btn btn-primary" href="/">Back to home {arrow()}</a></div></div></section>"""
@@ -1402,7 +1403,7 @@ def contact():
     Q_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
     return f"""
 <section class="page-hero dark">
-  {sym_svg("ghost")}
+  {hero_draw("hero-draw pg-draw")}
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Contact</span></span></h1>
     <p class="lead soft fade-load">Questions about a camp, the shop or working with us? Choose how you want to reach us.</p>

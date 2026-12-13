@@ -278,7 +278,7 @@ document.addEventListener('click', function (ev) {
 // screen, then moves to its place while the page appears. Later: a quiet redraw. Desktop: it leans toward the pointer.
 (function () {
   var s = document.querySelector('.hero-draw'); if (!s) return;
-  var root = document.documentElement, hero = s.closest('.hero');
+  var root = document.documentElement, hero = s.closest('section') || document.body;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function play() { s.classList.remove('go'); s.classList.remove('drawn'); void s.getBoundingClientRect(); s.classList.add('go'); }
   function lean() {

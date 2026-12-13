@@ -2609,3 +2609,8 @@ html[lang="ka"] .hero.home-ring h1.hr-h{font-size:clamp(30px,4.2vw,64px)}
 html[lang="ka"] .ring-t text.rw{font-family:'CHIDAOBA Georgian','Noto Sans Georgian',sans-serif;font-size:52px;font-stretch:100%;font-variation-settings:normal;letter-spacing:0;font-weight:700}
 .ring-t text.rw{font-size:46px}.ring-t text.rd{font-size:34px}html[lang="ka"] .ring-t text.rw{font-size:46px}
 .ring-t text.rw,html[lang="ka"] .ring-t text.rw{font-size:40px}
+/* inner pages: the symbol writes itself in the page head, large and dark behind the title */
+.pg-draw{position:absolute;z-index:0;right:-4vw;top:-10%;height:130%;width:auto;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cx-hero .pg-draw{right:2vw;top:4vh;height:min(92vh,96vw)}
+.page-hero .wrap,.cx-hero .wrap{z-index:1}
+@media (max-width:800px){.pg-draw{right:-26vw;top:0;height:100%}.cx-hero .pg-draw{right:-20vw;top:4vh;height:70vh}}
