@@ -18,7 +18,7 @@ WA_SHOW = "+995 595 606 670"
 WA = "https://wa.me/" + WA_NUM + "?text=" + "Hi%20CHIDAOBA%2C%20"
 UNESCO = "https://ich.unesco.org/en/RL/chidaoba-wrestling-in-georgia-01371"
 
-NAV = [("/", "Home"), ("/culture/", "Our story"), ("/georgia/", "Why Georgia"), ("/camps/", "Camps"),
+NAV = [("/", "Home"), ("/culture/", "Our story"), ("/georgia/", "Why Georgia"), ("/camps/", "Camps"), ("/seminars/", "Seminars"),
        ("/shop/", "Shop"), ("/partners/", "Partners"), ("/contact/", "Contact")]
 
 def hero_draw(cls="hero-sym hero-draw"):
@@ -194,7 +194,7 @@ def footer(path=""):
     <div class="foot-grid">
       {news}
       <nav class="foot-col" aria-label="Explore"><h3>Explore</h3><ul>
-        <li><a href="/culture/">Our story</a></li><li><a href="/camps/">Camps</a></li><li><a href="/camps/bjj-grappling-georgia/">BJJ and grappling camps</a></li><li><a href="/camps/wrestling-georgia/">Wrestling camps</a></li><li><a href="/camps/judo-georgia/">Judo camps</a></li><li><a href="/camps/prepare/">Before you go</a></li>
+        <li><a href="/culture/">Our story</a></li><li><a href="/camps/">Camps</a></li><li><a href="/seminars/">Seminars</a></li><li><a href="/camps/bjj-grappling-georgia/">BJJ and grappling camps</a></li><li><a href="/camps/wrestling-georgia/">Wrestling camps</a></li><li><a href="/camps/judo-georgia/">Judo camps</a></li><li><a href="/camps/prepare/">Before you go</a></li>
         <li><a href="/georgia/">Why Georgia</a></li><li><a href="/shop/">Shop</a></li><li><a href="/partners/">Partners</a></li></ul></nav>
       <div class="foot-col"><h3>Connect</h3>{socials()}<ul style="margin-top:22px"><li><a href="/contact/">Contact</a></li></ul></div>
       <div class="foot-col"><h3>Legal</h3><ul><li><a href="/privacy/">Privacy</a></li></ul></div>
@@ -211,11 +211,11 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "139"
+ASSET_V = "141"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
-EXTRA_JS = {"/": ["config", "venues", "data", "camps"], "/camps/": ["config", "venues", "data", "camps"], "/camps/camp/": ["config", "venues", "catalog", "data", "camps"], "/camps/spring-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/bakuriani-winter-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/venue/": ["config", "venues", "data", "camps"], "/camps/bjj-grappling-georgia/": ["config", "venues", "data", "camps"], "/camps/wrestling-georgia/": ["config", "venues", "data", "camps"], "/camps/judo-georgia/": ["config", "venues", "data", "camps"], "/admin/": ["config", "venues", "catalog", "data", "admin"], "/shop/": ["config", "catalog", "shop"]}
+EXTRA_JS = {"/seminars/": ["config", "venues", "data", "camps"], "/": ["config", "venues", "data", "camps"], "/camps/": ["config", "venues", "data", "camps"], "/camps/camp/": ["config", "venues", "catalog", "data", "camps"], "/camps/spring-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/bakuriani-winter-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/venue/": ["config", "venues", "data", "camps"], "/camps/bjj-grappling-georgia/": ["config", "venues", "data", "camps"], "/camps/wrestling-georgia/": ["config", "venues", "data", "camps"], "/camps/judo-georgia/": ["config", "venues", "data", "camps"], "/admin/": ["config", "venues", "catalog", "data", "admin"], "/shop/": ["config", "catalog", "shop"]}
 
 def page(path, title, desc, main):
     names = EXTRA_JS.get(path, [])
@@ -760,10 +760,10 @@ def camp_static(slug, lang):
               "organizer": {"@type": "Organization", "name": "CHIDAOBA", "url": SITE}, "url": SITE + _url(c, lang)}
         out += '<script type="application/ld+json">' + json.dumps(ev, ensure_ascii=False) + "</script>"
     return out
-def camps_static_list(lang, disc=None):
+def camps_static_list(lang, disc=None, kind="camp"):
     """Plain links to the upcoming camps, replaced by the camp cards once the page script runs."""
     L = SL[lang]
-    cs = [_loc(c, lang) for c in _camps() if c.get("status") != "completed" and (not disc or c.get("discipline") == disc)]
+    cs = [_loc(c, lang) for c in _camps() if c.get("status") != "completed" and (c.get("kind") or "camp") == kind and (not disc or c.get("discipline") == disc)]
     def cover(c):
         u = c.get("cover_url") or next((g.get("url") for g in (c.get("gallery") or []) if g.get("url")), None) or ({"mulakhi": "/assets/venues/mulakhi/exterior.webp"}.get(c.get("venue_key") or ""))
         return (u or "").replace(SITE, "")
@@ -1420,6 +1420,40 @@ PARTNER_FIT = [
 ]
 PARTNERS = [("ADCC Georgia", "/assets/img/partners/adcc-georgia.webp", "https://www.adcc.ge/", "adcc.ge",
              "Submission grappling events in Georgia under ADCC rules. Home of the Caucasus Championship.")]
+def seminars():
+    return f"""
+<section class="page-hero dark">
+  {hero_draw("hero-draw pg-draw")}
+  <div class="wrap" style="position:relative">
+    <h1 class="display h-xl"><span class="ln"><span>Seminars</span></span></h1>
+    <p class="lead soft fade-load">One-day and weekend seminars with top coaches, in Tbilisi and around Georgia.</p>
+  </div>
+</section>
+<section class="section dark sem-sec" aria-labelledby="sem-up">
+  <div class="wrap">
+    <h2 id="sem-up" class="display h-lg">Upcoming seminars</h2>
+    <div id="sem-list" class="camp-list"<!--SEMHID-->><!--SEMLIST--></div>
+    <div id="sem-empty" class="sem-empty"<!--SEMEMPTY-->>
+      <div><h3>No seminars announced yet</h3><p>The first seminars are being planned. Leave your email and we will tell you as soon as one opens.</p></div>
+      {newsletter_form("seminars", interests=("bjj", "wrestling", "judo"), title="Hear about the next seminars", sub="Choose your sports. We email you when a seminar is announced.", btn="Notify me", hidden=("camps",))}
+    </div>
+  </div>
+</section>
+<section class="section light sem-sec" aria-labelledby="sem-run">
+  <div class="wrap">
+    <h2 id="sem-run" class="display h-lg">Run a seminar with us</h2>
+    <p class="lead sem-lead">If you want to run a seminar, we help you with everything, from the venue to the promotion.</p>
+    <div class="sem-run">
+      <div class="sr-card"><h3>For clubs</h3><p>Host a seminar at your club. We bring the coach, handle the sign-ups and promote it. You bring the mats and your members.</p>
+        <a class="btn btn-primary" href="/contact/?about=seminar-host#ask">Host a seminar {arrow()}</a></div>
+      <div class="sr-card"><h3>For coaches</h3><p>Tell us what you teach and when you can come. We take care of the rest:</p>
+        <ul class="sr-list"><li>The venue and the mats</li><li>Dates that suit you and the local clubs</li><li>Promotion on our site, Instagram and with partner clubs</li><li>Sign-ups and payments from participants</li><li>Your travel, stay and meals in Georgia</li></ul>
+        <a class="btn btn-primary" href="/contact/?about=seminar-coach#ask">Teach a seminar {arrow()}</a></div>
+    </div>
+  </div>
+</section>
+"""
+
 def partners():
     ext = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5"/></svg>'
     cards = "".join(f'<a class="pc" href="{u}" target="_blank" rel="noopener"><span class="pc-logo"><img src="{img}" alt="" loading="lazy" decoding="async"></span>'
@@ -1504,9 +1538,11 @@ def contact():
   if (!about) return;
   var t = document.getElementById('c-topic'), m = document.getElementById('c-msg');
   var KAc = document.documentElement.lang === 'ka', k = about.toLowerCase();
-  var topic = k === 'club' ? 3 : k === 'partner' ? 4 : /^shop|მაღაზ/.test(k) ? 2 : 1;
+  var topic = (k === 'club' || /^seminar-/.test(k)) ? 3 : k === 'partner' ? 4 : /^shop|მაღაზ/.test(k) ? 2 : 1;
   if (t && t.options[topic]) t.selectedIndex = topic;
-  var line = k === 'club' ? (KAc ? 'მინდა კერძო ბანაკი ჩემი კლუბისთვის. კლუბი: , სპორტი: , ადამიანები: , თარიღები: ' : 'I would like a private camp for my club. Club: , sport: , people: , dates: ')
+  var line = k === 'seminar-host' ? (KAc ? 'გვინდა სემინარის ჩატარება ჩვენს კლუბში. კლუბი: , ქალაქი: , სპორტი: ' : 'We would like to host a seminar at our club. Club: , city: , sport: ')
+           : k === 'seminar-coach' ? (KAc ? 'მინდა სემინარის ჩატარება საქართველოში. სახელი: , რას ვასწავლი: , თარიღები: ' : 'I would like to teach a seminar in Georgia. Name: , what I teach: , dates: ')
+           : k === 'club' ? (KAc ? 'მინდა კერძო ბანაკი ჩემი კლუბისთვის. კლუბი: , სპორტი: , ადამიანები: , თარიღები: ' : 'I would like a private camp for my club. Club: , sport: , people: , dates: ')
            : topic === 4 ? (KAc ? 'მინდა პარტნიორობაზე ვისაუბრო: ' : 'I would like to talk about a partnership: ')
            : topic === 2 ? (KAc ? 'კითხვა მაღაზიაზე: ' : 'A question about the shop: ')
            : (KAc ? 'კითხვა ბანაკზე "' : 'A question about "') + about + '": ';
@@ -1561,6 +1597,8 @@ PAGES = [
     ("/camps/venue/", "camps/venue/index.html", "Ilia Gabliani Sports Complex, Svaneti | CHIDAOBA",
      "Where we train: Ilia Gabliani Sports Complex in Mulakhi, Svaneti. Training hall, rooms for 40, meals, pool and mountain views.", venue_page),
     ("/admin/", "admin/index.html", "Admin | CHIDAOBA", "Admin.", admin),
+    ("/seminars/", "seminars/index.html", "BJJ, Wrestling and Judo Seminars in Georgia | CHIDAOBA",
+     "One-day and weekend BJJ, wrestling and judo seminars with top coaches in Tbilisi and around Georgia. Host a seminar at your club or teach one in Georgia.", seminars),
     ("/partners/", "partners/index.html", "Partners: ADCC Georgia | CHIDAOBA",
      "The organisations we work with to grow CHIDAOBA, including ADCC Georgia, home of the Caucasus Championship.", partners),
     ("/shop/", "shop/index.html", "BJJ Gis, Rashguards and Wrestling Gear | CHIDAOBA Shop", "BJJ gis and belts, judogi, wrestling singlets and shoes, rashguards, fight shorts and training gear for men, women and kids. Order on WhatsApp, delivery in Georgia.", shop),
@@ -1611,6 +1649,8 @@ if __name__ == "__main__":
             slug = re.search(r'CHD_CAMP_SLUG="([^"]+)"', d)
             d = d.replace("<!--CAMPSTATIC-->", camp_static(slug.group(1), lang) if slug else "")
             d = re.sub(r"<!--CAMPLIST:(\w+)-->", lambda m: camps_static_list(lang, None if m.group(1) == "all" else m.group(1)), d)
+            sem = camps_static_list(lang, kind="seminar")
+            d = d.replace("<!--SEMLIST-->", sem).replace("<!--SEMEMPTY-->", " hidden" if sem else "").replace("<!--SEMHID-->", "" if sem else " hidden")
             d = d.replace("<!--NEXTCAMPS-->", next_camps(lang))
             d = re.sub(r'<svg class="ring-t".*?</svg>', lambda m: re.sub(r'<span class="nw">(.*?)</span>', r"\1", m.group(0)), d, flags=re.S)
             d = d.replace("<!--LANGSW-->", i18n.switcher(path, lang) if ml else "")

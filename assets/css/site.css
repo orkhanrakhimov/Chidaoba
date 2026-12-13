@@ -87,7 +87,7 @@ ul { padding: 0; list-style: none; }
 .menu-open .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 .mobile-menu { display: none; }
 
-@media (max-width: 980px) {
+@media (max-width: 1100px) {
   .nav { display: none; }
   .burger { display: block; }
   .mobile-menu { position: fixed; inset: var(--head) 0 0 0; background: var(--carbon); color: var(--chalk); z-index: 49;
@@ -2699,3 +2699,23 @@ html[lang="ka"] .page-hero .wrap h1,html[lang="ka"] .cx-hero .wrap h1{font-size:
   .pw{grid-template-columns:1fr}
   .pw-tabs{grid-template-columns:1fr 1fr}
 }
+/* seminars */
+.sem-sec{padding:clamp(56px,7vw,104px) 0}
+.sem-sec .camp-list{margin-top:28px}
+.sem-empty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;background:var(--carbon-2);border-radius:22px;padding:clamp(24px,3vw,44px);margin-top:28px}
+.sem-empty[hidden]{display:none}
+.sem-empty h3{font-size:clamp(24px,2.4vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.sem-empty > div > p{font-size:17px;line-height:1.55;margin-top:14px;color:#D9D9D9;max-width:30em}
+.sem-empty .news{margin:0}
+.sem-run{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.sr-card{background:#F2F2F2;border-radius:22px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.sr-card h3{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.02em}
+.sr-card p{font-size:17px;line-height:1.55;max-width:30em;flex:1}
+@media (max-width:800px){.sem-empty,.sem-run{grid-template-columns:1fr}}
+.nav a{white-space:nowrap}
+.sem-lead{margin-top:18px;max-width:34em;color:var(--carbon)}
+.sr-list{display:grid;gap:10px;margin:0 0 6px;padding:0;list-style:none;flex:1}
+.sr-list li{position:relative;padding-left:24px;font-size:16px;line-height:1.45}
+.sr-list li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.sr-card p{flex:none}
+.sr-card:first-child p{flex:1}

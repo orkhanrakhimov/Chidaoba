@@ -127,7 +127,7 @@
         '<td class="act"><a href="#regs/' + c.id + '">Requests</a><a href="#edit/' + c.id + '">Edit</a>' + (c.status !== 'draft' ? '<a href="' + ({ 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/' }[c.slug] || '/camps/camp/?c=' + encodeURIComponent(c.slug)) + '" target="_blank">View ↗</a>' : '') + '</td></tr>';
     }).join('');
     app.innerHTML = shell(
-      '<div class="adm-top"><h1 class="display h-md">Camps<span class="dot">.</span></h1><a class="btn btn-primary" href="#new">New camp +</a></div>' +
+      '<div class="adm-top"><h1 class="display h-md">Camps<span class="dot">.</span></h1><a class="btn btn-primary" href="#new">New camp or seminar +</a></div>' +
       '<div class="kpis"><div><span>People signed up</span><b>' + tot.people + '</b></div><div><span>Expected value</span><b>' + money(tot.booked, cur) + '</b></div>' +
       '<div><span>Paid</span><b>' + money(tot.received, cur) + '</b></div><div><span>New requests</span><b>' + tot.unpaid + '</b></div></div>' +
       (state.camps.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Camp</th><th>Status</th><th>Signed up</th><th>Value</th><th>Paid</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
@@ -193,7 +193,7 @@
 
   // ---------------- camp editor ----------------
   function blank() {
-    return { title: '', slug: '', discipline: 'bjj', status: 'draft', featured: false, start_date: '', end_date: '', city: '', country: 'Georgia', venue: '', level: 'All levels',
+    return { title: '', slug: '', kind: 'camp', discipline: 'bjj', status: 'draft', featured: false, start_date: '', end_date: '', city: '', country: 'Georgia', venue: '', level: 'All levels',
       summary: '', description: '', capacity: 20, currency: 'EUR', early_bird_deadline: '', registration_deadline: '', deposit_pct: 30, payment_days: 7,
       group_min: 4, group_discount_pct: 10, bank_details: '', packages: [{ id: 'training', name: 'Training only', description: '', price: '', early_price: '' }],
       addons: [], schedule: [], included: [], excluded: [], coaches: [], faq: [], cover_url: null, gallery: [], venue_key: '', address: '', map_url: '', venue_info: '',
@@ -253,7 +253,7 @@
       '<label class="ka-toggle"><input type="checkbox" id="ka-on"' + (kaOn ? ' checked' : '') + '> Show Georgian fields <span>ქართული ვერსია</span></label>' +
 
       sec('Basics', '<div class="g2">' + inp('title', 'Title', c.title, 'text', ' required') + inp('slug', 'Web address (auto)', c.slug, 'text', ' pattern="[a-z0-9-]{3,80}"') +
-        sel('discipline', 'Discipline', c.discipline, H.DISC) + sel('status', 'Status', c.status, STATUS) +
+        sel('kind', 'Type', c.kind || 'camp', { camp: 'Camp (several days)', seminar: 'Seminar (one day or a weekend)' }) + sel('discipline', 'Discipline', c.discipline, H.DISC) + sel('status', 'Status', c.status, STATUS) +
         inp('start_date', 'Start date', c.start_date, 'date') + inp('end_date', 'End date', c.end_date, 'date') +
         inp('dates_note', 'Dates text until exact dates are set (e.g. Spring 2027)', c.dates_note || '') +
         inp('city', 'City', c.city) + inp('country', 'Country', c.country) + inp('venue', 'Venue', c.venue) + inp('level', 'Level', c.level) +
@@ -396,7 +396,7 @@
     var num = function (v) { return v === '' || v == null ? null : +v; };
     var lines = function (v) { return v.split('\n').map(function (s) { return s.trim(); }).filter(Boolean); };
     var o = { id: c.id };
-    ['title', 'slug', 'discipline', 'status', 'city', 'country', 'venue', 'level', 'summary', 'description', 'currency', 'address', 'map_url', 'venue_info'].forEach(function (k) { o[k] = E[k].value.trim(); });
+    ['title', 'slug', 'kind', 'discipline', 'status', 'city', 'country', 'venue', 'level', 'summary', 'description', 'currency', 'address', 'map_url', 'venue_info'].forEach(function (k) { o[k] = E[k].value.trim(); });
     o.dates_note = E.dates_note.value.trim() || null;
     o.venue_key = E.venue_key.value || null; o.cover_url = c.cover_url || null; o.gallery = c.gallery || [];
     ['start_date', 'end_date', 'early_bird_deadline', 'registration_deadline'].forEach(function (k) { o[k] = E[k].value || null; });
@@ -689,7 +689,7 @@
       else if (/sign in|expired/i.test(err.message)) { H.api.signOut(); login(); } else toast(err.message, true);
     });
   }
-  var PAGE = { '/': 'Home', '/shop/': 'Shop', '/camps/': 'Camps', '/camps/camp/': 'A camp page', '/camps/spring-2027/': 'Spring camp 2027', '/camps/bakuriani-winter-2027/': 'Bakuriani winter camp', '/ig/': 'Instagram links page', '/unsubscribe/': 'Unsubscribe', '/camps/venue/': 'Venue', '/camps/prepare/': 'Before you go', '/camps/waivers/': 'Waivers', '/georgia/': 'Why Georgia', '/culture/': 'Our story', '/contact/': 'Contact', '/privacy/': 'Privacy' };
+  var PAGE = { '/': 'Home', '/shop/': 'Shop', '/camps/': 'Camps', '/seminars/': 'Seminars', '/partners/': 'Partners', '/camps/camp/': 'A camp page', '/camps/spring-2027/': 'Spring camp 2027', '/camps/bakuriani-winter-2027/': 'Bakuriani winter camp', '/ig/': 'Instagram links page', '/unsubscribe/': 'Unsubscribe', '/camps/venue/': 'Venue', '/camps/prepare/': 'Before you go', '/camps/waivers/': 'Waivers', '/georgia/': 'Why Georgia', '/culture/': 'Our story', '/contact/': 'Contact', '/privacy/': 'Privacy' };
   function pageName(p) { var ka = /^\/ka(\/|$)/.test(p || ''), k = (p || '/').replace(/^\/ka/, '') || '/'; return (PAGE[k] || k) + (ka ? ' (Georgian)' : ''); }
   function refName(r) { if (!r) return 'Direct, or link without source'; var m = { 'instagram.com': 'Instagram', instagram: 'Instagram', ig: 'Instagram', 'facebook.com': 'Facebook', facebook: 'Facebook', fb: 'Facebook', google: 'Google', tiktok: 'TikTok', 'google.com': 'Google', 't.co': 'X / Twitter', 'youtube.com': 'YouTube', 'tiktok.com': 'TikTok', 'wa.me': 'WhatsApp', 'web.whatsapp.com': 'WhatsApp' }; return m[r] || (/google\./.test(r) ? 'Google' : r); }
   function bars(rows, total, label) {

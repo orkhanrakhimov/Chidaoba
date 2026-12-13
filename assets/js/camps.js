@@ -1,6 +1,10 @@
 // CHIDAOBA, public camps: list, detail page, booking
 (function () {
   var H = window.CHD; if (!H) return;
+  // camps and seminars share one table: camp lists show camps, the seminars page shows seminars
+  var allEv = H.api.listCamps.bind(H.api);
+  H.api.listSeminars = function () { return allEv().then(function (c) { return (c || []).filter(function (x) { return x.kind === 'seminar'; }); }); };
+  H.api.listCamps = function () { return allEv().then(function (c) { return (c || []).filter(function (x) { return x.kind !== 'seminar'; }); }); };
   var e = H.esc, $ = function (s, r) { return (r || document).querySelector(s); };
   var WA = 'https://wa.me/' + ((window.CHD_CONFIG || {}).WHATSAPP || '');
 
@@ -72,8 +76,16 @@
       (c.age_min ? '<div><dt>Who</dt><dd>' + e((c.level || 'All levels') + ', ' + c.age_min + '+') + '</dd></div>' : (c.level ? '<div><dt>Level</dt><dd>' + e(c.level) + '</dd></div>' : '')) + '</dl>' +
       '<div class="cc-foot"><div class="cc-price">' + (from != null ? '<span>From</span><b>' + H.money(from, c.currency) + '</b>' + (early ? '<em>Early-bird</em>' : '') : '<b>Price coming soon</b>') + '</div>' +
       (s && open ? '<div class="cc-spots"><span>' + s.left + ' of ' + c.capacity + ' spots left</span><i><b style="width:' + s.pct + '%"></b></i></div>' : '') +
-      '<span class="btn ' + (open ? 'btn-primary' : 'btn-ghost') + ' cc-btn">' + (open ? 'See camp and book' : 'See camp') + '</span></div></div></a>';
+      '<span class="btn ' + (open ? 'btn-primary' : 'btn-ghost') + ' cc-btn">' + (c.kind === 'seminar' ? (open ? 'See seminar and book' : 'See seminar') : (open ? 'See camp and book' : 'See camp')) + '</span></div></div></a>';
   }
+  // seminars page: upcoming seminars, or the empty note stays
+  var sl = $('#sem-list');
+  if (sl) H.api.listSeminars().then(function (c) {
+    var up = (c || []).map(loc).filter(function (x) { return x.status !== 'completed'; });
+    if (!up.length) return;
+    sl.innerHTML = up.map(card).join(''); sl.hidden = false;
+    var em = $('#sem-empty'); if (em) em.hidden = true;
+  }).catch(function () { });
   // home page: next camps, if any are published
   var hc = $('#home-camps');
   if (hc) H.api.listCamps().then(function (c) {
