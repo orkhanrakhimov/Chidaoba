@@ -18,8 +18,8 @@ WA_SHOW = "+995 595 606 670"
 WA = "https://wa.me/" + WA_NUM + "?text=" + "Hi%20CHIDAOBA%2C%20"
 UNESCO = "https://ich.unesco.org/en/RL/chidaoba-wrestling-in-georgia-01371"
 
-NAV = [("/", "Home"), ("/culture/", "Our story"), ("/camps/", "Camps"),
-       ("/georgia/", "Why Georgia"), ("/shop/", "Shop")]
+NAV = [("/", "Home"), ("/culture/", "Our story"), ("/georgia/", "Why Georgia"), ("/camps/", "Camps"),
+       ("/shop/", "Shop"), ("/partners/", "Partners"), ("/contact/", "Contact")]
 
 def hero_draw(cls="hero-sym hero-draw"):
     # two pen strokes under a mask of the exact symbol: the letter is written, then the real shape takes over
@@ -195,7 +195,7 @@ def footer(path=""):
       {news}
       <nav class="foot-col" aria-label="Explore"><h3>Explore</h3><ul>
         <li><a href="/culture/">Our story</a></li><li><a href="/camps/">Camps</a></li><li><a href="/camps/bjj-grappling-georgia/">BJJ and grappling camps</a></li><li><a href="/camps/wrestling-georgia/">Wrestling camps</a></li><li><a href="/camps/judo-georgia/">Judo camps</a></li><li><a href="/camps/prepare/">Before you go</a></li>
-        <li><a href="/georgia/">Why Georgia</a></li><li><a href="/shop/">Shop</a></li></ul></nav>
+        <li><a href="/georgia/">Why Georgia</a></li><li><a href="/shop/">Shop</a></li><li><a href="/partners/">Partners</a></li></ul></nav>
       <div class="foot-col"><h3>Connect</h3>{socials()}<ul style="margin-top:22px"><li><a href="/contact/">Contact</a></li></ul></div>
       <div class="foot-col"><h3>Legal</h3><ul><li><a href="/privacy/">Privacy</a></li></ul></div>
     </div>
@@ -211,7 +211,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "137"
+ASSET_V = "138"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -1396,6 +1396,43 @@ def unsubscribe():
 <div class="row-btns" style="margin-top:32px"><a class="btn btn-primary" href="mailto:{EMAIL}?subject=Unsubscribe">Email us</a><a class="btn btn-ghost" href="/">Back to home</a></div></div>
 </div></section>"""
 
+def partners():
+    return f"""
+<section class="page-hero dark">
+  {hero_draw("hero-draw pg-draw")}
+  <div class="wrap" style="position:relative">
+    <h1 class="display h-xl"><span class="ln"><span>Partners</span></span></h1>
+    <p class="lead soft fade-load">The organisations we work with to grow grappling in Georgia.</p>
+  </div>
+</section>
+<section class="section light" aria-labelledby="pt-adcc">
+  <div class="wrap pt-card">
+    <a class="pt-logo" href="https://www.adcc.ge/" target="_blank" rel="noopener" aria-label="ADCC Georgia website"><img src="/assets/img/partners/adcc-georgia.webp" width="751" height="321" alt="ADCC logo" loading="lazy" decoding="async"></a>
+    <div class="pt-body">
+      <h2 id="pt-adcc" class="display h-lg">ADCC Georgia</h2>
+      <p class="lead">ADCC Georgia runs submission grappling events in Georgia under ADCC rules, for kids, juniors, adults and masters. It is the home of the Caucasus Championship.</p>
+      <p class="body">We work together on camps and events. Amiran Svimonishvili, head coach of our Bakuriani winter camp, is a co-founder of ADCC Georgia.</p>
+      <a class="btn btn-primary" href="https://www.adcc.ge/" target="_blank" rel="noopener">Visit adcc.ge {arrow()}</a>
+    </div>
+  </div>
+</section>
+<section class="section alt" aria-labelledby="pt-why">
+  <div class="wrap">
+    <h2 id="pt-why" class="display h-lg">Why partner with us</h2>
+    <div class="pw" data-tabs><div class="pw-tabs" role="tablist" aria-label="Why partner with us"><button type="button" role="tab" id="pw-t-abroad" aria-controls="pw-abroad" aria-selected="true"><span>Reach athletes from abroad</span></button><button type="button" role="tab" id="pw-t-camps" aria-controls="pw-camps" aria-selected="false"><span>Take part in the camps</span></button><button type="button" role="tab" id="pw-t-gear" aria-controls="pw-gear" aria-selected="false"><span>Your name on gear and online</span></button><button type="button" role="tab" id="pw-t-network" aria-controls="pw-network" aria-selected="false"><span>Grow the sport together</span></button></div><div class="pw-pans"><div class="pw-p" role="tabpanel" id="pw-abroad" aria-labelledby="pw-t-abroad"><h3>Reach athletes from abroad</h3><p>Our camps bring BJJ, wrestling and judo athletes from other countries to train in Georgia. Partners are in front of them before, during and after the camp.</p></div><div class="pw-p" role="tabpanel" id="pw-camps" aria-labelledby="pw-t-camps"><h3>Take part in the camps</h3><p>Run a session, host a camp at your venue or bring your team. We handle the requests, the questions and the days in between.</p></div><div class="pw-p" role="tabpanel" id="pw-gear" aria-labelledby="pw-t-gear"><h3>Your name on gear and online</h3><p>Partner logos can go on camp kits and our gear, and partners are featured on this site and on our Instagram.</p></div><div class="pw-p" role="tabpanel" id="pw-network" aria-labelledby="pw-t-network"><h3>Grow the sport together</h3><p>We connect clubs, coaches, events and federations so grappling grows in Georgia. Partners get a place in that network.</p></div></div></div>
+  </div>
+</section>
+<section class="section dark" aria-labelledby="pt-join">
+  <div class="wrap pt-join">
+    <h2 id="pt-join" class="display h-lg">Become a partner</h2>
+    <div>
+      <p class="lead">Clubs, gyms, federations and brands: if you want to work with us on camps, events or gear, get in touch.</p>
+      <a class="btn btn-primary" href="/contact/?about=partner#ask">Contact us {arrow()}</a>
+    </div>
+  </div>
+</section>
+"""
+
 def contact():
     topics = ["General question", "Camps &amp; events", "Shop &amp; apparel", "Coach / athlete / club", "Partnership or collaboration", "Press"]
     opts = "".join(f"<option value=\"{t}\">{t}</option>" for t in topics)
@@ -1450,9 +1487,10 @@ def contact():
   if (!about) return;
   var t = document.getElementById('c-topic'), m = document.getElementById('c-msg');
   var KAc = document.documentElement.lang === 'ka', k = about.toLowerCase();
-  var topic = k === 'club' ? 3 : /^shop|მაღაზ/.test(k) ? 2 : 1;
+  var topic = k === 'club' ? 3 : k === 'partner' ? 4 : /^shop|მაღაზ/.test(k) ? 2 : 1;
   if (t && t.options[topic]) t.selectedIndex = topic;
   var line = k === 'club' ? (KAc ? 'მინდა კერძო ბანაკი ჩემი კლუბისთვის. კლუბი: , სპორტი: , ადამიანები: , თარიღები: ' : 'I would like a private camp for my club. Club: , sport: , people: , dates: ')
+           : topic === 4 ? (KAc ? 'მინდა პარტნიორობაზე ვისაუბრო: ' : 'I would like to talk about a partnership: ')
            : topic === 2 ? (KAc ? 'კითხვა მაღაზიაზე: ' : 'A question about the shop: ')
            : (KAc ? 'კითხვა ბანაკზე "' : 'A question about "') + about + '": ';
   if (m && !m.value) m.value = line;
@@ -1506,6 +1544,8 @@ PAGES = [
     ("/camps/venue/", "camps/venue/index.html", "Ilia Gabliani Sports Complex, Svaneti | CHIDAOBA",
      "Where we train: Ilia Gabliani Sports Complex in Mulakhi, Svaneti. Training hall, rooms for 40, meals, pool and mountain views.", venue_page),
     ("/admin/", "admin/index.html", "Admin | CHIDAOBA", "Admin.", admin),
+    ("/partners/", "partners/index.html", "Partners: ADCC Georgia | CHIDAOBA",
+     "The organisations CHIDAOBA works with to grow grappling in Georgia, including ADCC Georgia, home of the Caucasus Championship.", partners),
     ("/shop/", "shop/index.html", "BJJ Gis, Rashguards and Wrestling Gear | CHIDAOBA Shop", "BJJ gis and belts, judogi, wrestling singlets and shoes, rashguards, fight shorts and training gear for men, women and kids. Order on WhatsApp, delivery in Georgia.", shop),
     ("/camps/prepare/", "camps/prepare/index.html", "Before you go: steps to join a camp | CHIDAOBA",
      "Before a CHIDAOBA camp: the waiver every participant signs, what happens after you request a spot, getting to Georgia, a packing list and answers to common questions.", prepare_page),
