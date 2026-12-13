@@ -212,7 +212,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "148"
+ASSET_V = "149"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -224,6 +224,7 @@ EXTRA_JS = {"/seminars/": ["config", "venues", "data", "camps"], "/": ["config",
 def page(path, title, desc, main):
     names = EXTRA_JS.get(path, [])
     names = names if "config" in names else ["config"] + names
+    names = ["config", "guard"] + [n for n in names if n != "config"]  # guard: bot check for the forms, right after the settings
     js = "".join(f'<script src="/assets/js/{n}.js?v={ASSET_V}" defer></script>' for n in names)
     out = head(title, desc, path) + header(path) + f'<main id="main">{main}</main>\n' + footer(path)
     if path == "/admin/":

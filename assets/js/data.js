@@ -14,7 +14,7 @@
   var NET = 'Can’t reach the database. Check your internet connection, turn off content blockers for this site, and make sure the Supabase project is active.';
   var LOC = ({ ka: 'ka-GE', ru: 'ru-RU' })[document.documentElement.lang] || 'en-GB';
   var DISC = { bjj: 'BJJ & Grappling', wrestling: 'Freestyle & Greco-Roman Wrestling', judo: 'Judo', other: 'Other' };
-  var ERR = {
+  var ERR = { verify_human: 'Please confirm you are not a robot and try again.', too_many_attempts: 'Too many requests were sent from this connection. Please wait a few minutes and try again, or write to us on WhatsApp.', rejected: 'Your request could not be sent. Please write to us on WhatsApp.',
     camp_not_open: 'Registration for this camp is not open.',
     registration_closed: 'Registration for this camp has closed.',
     package_required: 'Please choose a package.',

@@ -110,7 +110,7 @@
     return fetch(CFG.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {
       method: 'POST', headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + CFG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p: body })
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error('offline'); return j || {}; }); });
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(/too_many_attempts|verify_human/.test((j && j.message) || '') ? 'guard' : 'offline'); return j || {}; }); });
   }
   window.CHD_RPC = rpc;
   function mailto(data, subject) {
@@ -158,8 +158,8 @@
             return;
           }
           ok();
-        }).catch(function () {
-          btn.disabled = false; mailto(data, subject);
+        }).catch(function (er) {
+          btn.disabled = false; if (er && er.message === 'guard') return; mailto(data, subject);
           say(TT('Your email app should open with the message ready. Just press send.', 'გაიხსნება თქვენი ელფოსტის აპი მზა შეტყობინებით. უბრალოდ დააჭირეთ გაგზავნას.'), 'ok');
         });
         return;

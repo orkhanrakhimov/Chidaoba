@@ -2548,3 +2548,12 @@ html[lang="ka"] .psc-t b{font-size:14px}
 .map-load:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 .ml-pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#FFFFFF}
 .ml-pin svg{width:18px;height:18px}
+/* bot check window */
+.hv{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.72);display:grid;place-items:center;padding:20px}
+.hv[hidden]{display:none}
+.hv-box{background:#FFFFFF;color:var(--carbon);border-radius:22px;width:min(420px,100%);padding:28px;text-align:center}
+.hv-box h3{font-size:24px;font-weight:800}
+.hv-p{font-size:16px;line-height:1.5;margin:10px 0 18px;color:var(--ink-soft)}
+.hv-w{min-height:65px;display:grid;place-items:center}
+.hv-x{margin-top:16px;font:600 15px var(--font);background:#F2F2F2;color:var(--carbon);border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+.hv-x:hover{background:#E4E4E4}
