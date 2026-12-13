@@ -424,7 +424,7 @@ document.addEventListener('click', function (ev) {
 (function () {
   var links = [].slice.call(document.querySelectorAll('a[data-lb]')); if (!links.length) return;
   var KA = document.documentElement.lang === 'ka';
-  var box = document.createElement('div'); box.className = 'lb'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  var box = document.createElement('div'); box.className = 'lb lb2'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
   box.innerHTML = '<img alt=""><button type="button" class="lb-x" aria-label="' + (KA ? 'დახურვა' : 'Close') + '">×</button>' +
     '<button type="button" class="lb-p" aria-label="' + (KA ? 'წინა' : 'Previous') + '">‹</button><button type="button" class="lb-n" aria-label="' + (KA ? 'შემდეგი' : 'Next') + '">›</button>';
   document.body.appendChild(box);

@@ -2467,15 +2467,15 @@ html[lang="ka"] .ps h3{text-transform:none;font-family:var(--font-ka)}
 @media (max-width:800px){.ps{grid-template-columns:1fr}.ps-head{grid-template-columns:88px minmax(0,1fr);align-items:center}.ps-coach{width:88px;height:88px}.ps-grid{grid-template-columns:1fr 1fr}.ps-ph:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){.ps-ph img{transition:none}}
 /* photo viewer */
-.lb{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.94);display:grid;place-items:center;padding:24px}
-.lb[hidden]{display:none}
-.lb img{max-width:min(1400px,100%);max-height:86vh;border-radius:12px}
-.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#FFFFFF;color:#0A0A0A;font-size:26px;line-height:1;cursor:pointer}
-.lb .lb-p,.lb .lb-n{top:50%;transform:translateY(-50%);font-size:22px}
-.lb .lb-p{left:16px;right:auto}.lb .lb-n{right:16px}
+.lb2{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.94);display:grid;place-items:center;padding:24px}
+.lb2[hidden]{display:none}
+.lb2 img{max-width:min(1400px,100%);max-height:86vh;border-radius:12px}
+.lb2 button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#FFFFFF;color:#0A0A0A;font-size:26px;line-height:1;cursor:pointer}
+.lb2 .lb-p,.lb2 .lb-n{top:50%;transform:translateY(-50%);font-size:22px}
+.lb2 .lb-p{left:16px;right:auto}.lb2 .lb-n{right:16px}
 .section.alt .sr-card{background:#FFFFFF}
 @media (max-width:800px){.ps-ph:nth-child(6){display:none}}
-.lb img{width:auto;height:auto;max-width:calc(100vw - 48px);max-height:86vh;object-fit:contain}
+.lb2 img{width:auto;height:auto;max-width:calc(100vw - 48px);max-height:86vh;object-fit:contain}
 
 /* past seminars v2: small clickable cards, a preview opens on top */
 .pscs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:28px}
@@ -2557,3 +2557,16 @@ html[lang="ka"] .psc-t b{font-size:14px}
 .hv-w{min-height:65px;display:grid;place-items:center}
 .hv-x{margin-top:16px;font:600 15px var(--font);background:#F2F2F2;color:var(--carbon);border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
 .hv-x:hover{background:#E4E4E4}
+/* photo viewer: the photo is pinned to the middle of the screen itself, so no browser can push it off one side */
+.lb2{display:block!important}
+.lb2[hidden]{display:none!important}
+.lb2 img{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:auto!important;height:auto!important;max-width:calc(100vw - 140px)!important;max-height:calc(100vh - 140px)!important;max-height:calc(100dvh - 140px)!important;object-fit:contain;border-radius:12px;margin:0!important}
+.lb2 .lb-x{position:absolute;top:16px;right:16px;transform:none}
+.lb2 .lb-p,.lb2 .lb-n{position:absolute;top:50%;transform:translateY(-50%)}
+@media (max-width:700px){.lb2 img{max-width:calc(100vw - 24px)!important;max-height:calc(100vh - 160px)!important;max-height:calc(100dvh - 160px)!important}.lb2 .lb-p,.lb2 .lb-n{top:auto;bottom:20px;transform:none}}
+
+/* camp page photo viewer: middle column may shrink, so a large photo never spills off the left edge in any browser */
+.lb:not(.lb2){grid-template-columns:64px minmax(0,1fr) 64px}
+.lb:not(.lb2) figure{min-width:0;width:100%}
+.lb:not(.lb2) img{max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);width:auto;height:auto;min-width:0}
+@media (max-width:600px){.lb:not(.lb2){grid-template-columns:36px minmax(0,1fr) 36px}}
