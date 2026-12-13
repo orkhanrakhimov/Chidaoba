@@ -65,6 +65,7 @@ try { (function () {
         var r = el.getBoundingClientRect();
         var p = Math.max(0, Math.min(1, (vh * 0.82 - r.top) / (r.height + vh * 0.3)));
         var ws = el.children, n = Math.round(p * ws.length);
+        if (el._n === n) return; el._n = n;            // only touch the words when the count changes
         for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i < n);
       });
       pars.forEach(function (im) {
@@ -295,7 +296,12 @@ try { (function () {
     new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting && !seen) { seen = true; play(); } else if (!en.isIntersecting) seen = false; }); }, { threshold: .35 }).observe(hero);
   }
   var rg = s.closest('.ring');
-  if (rg && !still) { rg.addEventListener('mouseenter', play); rg.addEventListener('click', play); setInterval(function () { if (!document.hidden && rg.getBoundingClientRect().top < innerHeight) play(); }, 9000); }
+  if (rg && !still) {
+    var inView = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; rg.classList.toggle('paused', !inView); }).observe(rg);
+    rg.addEventListener('mouseenter', play); rg.addEventListener('click', play);
+    setInterval(function () { if (!document.hidden && inView) play(); }, 9000);
+  }
   if (still) { root.classList.remove('op-in'); return; }
   if (!root.classList.contains('op-in')) { play(); watch(); lean(); return; }
   // intro

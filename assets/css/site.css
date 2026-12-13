@@ -2582,3 +2582,7 @@ html.lb-open,html.lb-open body{overflow:hidden;overscroll-behavior:none}
   .lb2 .lb-p{left:calc(50% - 72px)!important;right:auto!important;bottom:max(28px,env(safe-area-inset-bottom))!important;top:auto!important;transform:none!important}
   .lb2 .lb-n{right:calc(50% - 72px)!important;left:auto!important;bottom:max(28px,env(safe-area-inset-bottom))!important;top:auto!important;transform:none!important}
 }
+/* smoother on phones: moving pieces get their own layer, and the spinning words stop when off screen */
+.ring-t,.pg-draw,.hero-draw{will-change:transform}
+.ring.paused .ring-t{animation-play-state:paused}
+.ring-t{backface-visibility:hidden}
