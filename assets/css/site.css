@@ -2780,3 +2780,8 @@ html[lang="ka"] .psp-box h3{font-size:clamp(20px,2.4vw,30px);line-height:1.15}
 html[lang="ka"] .psc-t b{font-size:14px}
 @media (max-width:560px){.psp-head{grid-template-columns:1fr;padding-right:0}.psp-head h3{padding-right:44px}}
 @media (max-width:560px){html[lang="ka"] .psc-t b{font-size:12.5px}html[lang="ka"] .psc-t span span{font-size:12.5px}}
+/* phones: the header is always tall enough for the whole symbol, which sits fully inside the screen */
+@media (max-width:800px){
+  .page-hero,.cx-hero{min-height:calc(min(62vw,270px) + 44px)}
+  .page-hero .pg-draw,.cx-hero .pg-draw{right:var(--pad);top:14px;height:min(62vw,270px)}
+}
