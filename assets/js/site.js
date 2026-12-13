@@ -1,5 +1,5 @@
 // CHIDAOBA, site behaviours
-(function () {
+try { (function () {
   var body = document.body;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EMAIL = 'chidaobaculture@gmail.com';
@@ -168,32 +168,32 @@
       say(TT('Your email app should open with the message ready. Just press send.', 'გაიხსნება თქვენი ელფოსტის აპი მზა შეტყობინებით. უბრალოდ დააჭირეთ გაგზავნას.'), 'ok');
     });
   });
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
 // footer: live Tbilisi time
-(function () {
+try { (function () {
   var el = document.querySelector('[data-tbilisi-time]'); if (!el) return;
   function tick() {
     try { el.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tbilisi' }).format(new Date()) + ' local time, GMT+4'; } catch (e) { }
   }
   tick(); setInterval(tick, 30000);
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
 // header bag count (shop bag is stored in this browser)
-(function () {
+try { (function () {
   try {
     var b = JSON.parse(localStorage.getItem('chd_bag') || '[]'), n = b.reduce(function (s, i) { return s + (i.q || 0); }, 0);
     document.querySelectorAll('[data-bag-n]').forEach(function (x) { x.textContent = n; x.hidden = !n; });
   } catch (e) { }
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
 // language switcher: keep ?query (e.g. /camps/camp/?c=...) and remember choice
-(function () {
+try { (function () {
   document.querySelectorAll('.lang-dd a').forEach(function (a) {
     if (location.search) a.setAttribute('href', a.getAttribute('href').split('?')[0] + location.search);
     a.addEventListener('click', function () { try { localStorage.setItem('chd_lang', a.getAttribute('hreflang')); } catch (e) { } });
   });
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
 // close the language dropdown when clicking elsewhere
 document.addEventListener('click', function (ev) {
@@ -201,7 +201,7 @@ document.addEventListener('click', function (ev) {
 });
 
 // visitor stats: page views and a few actions, no cookies, nothing personal (Admin → Visitors)
-(function () {
+try { (function () {
   var C = window.CHD_CONFIG || {};
   var host = location.hostname;
   var on = /(^|\.)chidaoba\.com$/.test(host);
@@ -234,9 +234,9 @@ document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href*="wa.me/"]');
     if (a && a.id !== 'bag-send' && a.id !== 'pv-wa') window.CHD_TRACK('wa');
   }, true);
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 // the floating WhatsApp button steps aside while a form, the footer or another WhatsApp button is on screen
-(function () {
+try { (function () {
   var f = document.querySelector('.wa-float');
   if (!f || !('IntersectionObserver' in window)) return;
   var seen = [];
@@ -250,9 +250,9 @@ document.addEventListener('click', function (ev) {
     });
   }
   watch(); setTimeout(watch, 2500);
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 // tabs: [data-tabs] with role=tab buttons and role=tabpanel panels. Without script every panel stays visible.
-(function () {
+try { (function () {
   [].forEach.call(document.querySelectorAll('[data-tabs]'), function (box) {
     var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
     if (!tabs.length) return;
@@ -273,10 +273,10 @@ document.addEventListener('click', function (ev) {
       });
     });
   });
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 // home hero: the symbol writes itself. First visit of a session: it is written large in the middle of a clear
 // screen, then moves to its place while the page appears. Later: a quiet redraw. Desktop: it leans toward the pointer.
-(function () {
+try { (function () {
   var s = document.querySelector('.hero-draw'); if (!s) return;
   var root = document.documentElement, hero = s.closest('section') || document.body;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -318,10 +318,10 @@ document.addEventListener('click', function (ev) {
   play();
   setTimeout(finish, 1450);
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, finish, { once: true, passive: true }); });
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
 // unsubscribe page: the link in our emails carries a private code (?t=...)
-(function () {
+try { (function () {
   var ask = document.getElementById('un-ask'); if (!ask) return;
   var t = new URLSearchParams(location.search).get('t'), msg = document.getElementById('un-msg');
   function show(id) { ['un-ask', 'un-done', 'un-back', 'un-bad'].forEach(function (k) { document.getElementById(k).hidden = k !== id; }); }
@@ -335,11 +335,11 @@ document.addEventListener('click', function (ev) {
   }
   document.getElementById('un-yes').addEventListener('click', function () { go(false, this); });
   document.getElementById('un-again').addEventListener('click', function () { go(true, this); });
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
 // phones: never let a word split across lines. If a word in a heading, button or label is wider
 // than its line, the text is made slightly smaller until every word fits on one line.
-(function () {
+try { (function () {
   var SEL = 'h1,h2,h3,h4,.display,.btn,.label,.lead,.cc-status,.ig-row b,a[href^="mailto:"] b,a[href^="tel:"] b,.stat b,.ch-stats b,summary,th,dt,.foot-col a,.who-btn b,.door-txt b,.fit-what,.fit-size,.ptile h3,.pcat-h,.nav a';
   var KAP = document.documentElement.lang === 'ka';
   function split(el) {
@@ -380,10 +380,10 @@ document.addEventListener('click', function (ev) {
   window.addEventListener('resize', later);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   if ('MutationObserver' in window) new MutationObserver(function () { if (!busy) later(); }).observe(document.documentElement, { childList: true, subtree: true });
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
 /* home: choose a sport, see its next camp and its words around the circle */
-(function () {
+try { (function () {
   var box = document.querySelector('.nx'); if (!box) return;
   var tabs = box.querySelectorAll('[data-nx]'), ring = document.querySelector('.hr-ring');
   box.classList.add('js-nx');
@@ -393,10 +393,10 @@ document.addEventListener('click', function (ev) {
   }
   tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.nx); }); });
   show('bjj');
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
 /* the circle: measure each word and space them evenly round the ring, in either language */
-(function () {
+try { (function () {
   var L = 2714.34;
   function place() {
     document.querySelectorAll('.ring-t').forEach(function (svg) {
@@ -418,32 +418,62 @@ document.addEventListener('click', function (ev) {
   place();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   window.addEventListener('load', place);
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
-/* photo viewer for galleries marked data-lb: tap a photo to see it large, arrows or swipe for the next */
-(function () {
-  var links = [].slice.call(document.querySelectorAll('a[data-lb]')); if (!links.length) return;
-  var KA = document.documentElement.lang === 'ka';
-  var box = document.createElement('div'); box.className = 'lb lb2'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-  box.innerHTML = '<img alt=""><button type="button" class="lb-x" aria-label="' + (KA ? 'დახურვა' : 'Close') + '">×</button>' +
-    '<button type="button" class="lb-p" aria-label="' + (KA ? 'წინა' : 'Previous') + '">‹</button><button type="button" class="lb-n" aria-label="' + (KA ? 'შემდეგი' : 'Next') + '">›</button>';
-  document.body.appendChild(box);
-  var img = box.querySelector('img'), i = 0, last = null, x0 = null;
-  function show(n) { i = (n + links.length) % links.length; img.src = links[i].href; img.alt = links[i].getAttribute('aria-label') || ''; }
-  function open(n) { last = document.activeElement; show(n); box.hidden = false; document.body.style.overflow = 'hidden'; box.querySelector('.lb-x').focus(); }
-  function close() { box.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
-  links.forEach(function (a, n) { a.addEventListener('click', function (ev) { ev.preventDefault(); open(n); }); });
-  box.querySelector('.lb-x').addEventListener('click', close);
-  box.querySelector('.lb-p').addEventListener('click', function () { show(i - 1); });
-  box.querySelector('.lb-n').addEventListener('click', function () { show(i + 1); });
-  box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
-  document.addEventListener('keydown', function (ev) { if (box.hidden) return; if (ev.key === 'Escape') { ev.stopImmediatePropagation(); close(); } if (ev.key === 'ArrowLeft') show(i - 1); if (ev.key === 'ArrowRight') show(i + 1); });
-  box.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
-  box.addEventListener('touchend', function (ev) { if (x0 === null) return; var d = ev.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1)); x0 = null; });
-})();
+/* photo viewer for galleries marked data-lb: tap a photo to see it full screen, then the arrows, a swipe or the
+   keyboard for the next one, and the cross, Esc or a tap on the dark area to close. One listener on the page,
+   so it works for every photo whenever it appears. */
+try { (function () {
+  var KA = document.documentElement.lang === 'ka', box = null, img, cnt, list = [], i = 0, last = null, x0 = null, y0 = null;
+  function build() {
+    box = document.createElement('div'); box.className = 'lb lb2'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', KA ? 'ფოტო' : 'Photo');
+    box.innerHTML = '<img alt=""><span class="lb-c" aria-live="polite"></span>' +
+      '<button type="button" class="lb-x" aria-label="' + (KA ? 'დახურვა' : 'Close') + '">×</button>' +
+      '<button type="button" class="lb-p" aria-label="' + (KA ? 'წინა' : 'Previous') + '">‹</button>' +
+      '<button type="button" class="lb-n" aria-label="' + (KA ? 'შემდეგი' : 'Next') + '">›</button>';
+    document.body.appendChild(box);
+    img = box.querySelector('img'); cnt = box.querySelector('.lb-c');
+    box.querySelector('.lb-x').addEventListener('click', close);
+    box.querySelector('.lb-p').addEventListener('click', function (ev) { ev.stopPropagation(); show(i - 1); });
+    box.querySelector('.lb-n').addEventListener('click', function (ev) { ev.stopPropagation(); show(i + 1); });
+    box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
+    box.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (ev) {
+      if (x0 === null) return; var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = y0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+      else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) close();          // swipe down closes, like a phone photo app
+    });
+  }
+  function show(n) {
+    i = (n + list.length) % list.length;
+    img.src = list[i].getAttribute('href'); img.alt = list[i].getAttribute('aria-label') || '';
+    cnt.textContent = list.length > 1 ? (i + 1) + ' / ' + list.length : '';
+    box.classList.toggle('one', list.length < 2);
+  }
+  function open(a) {
+    if (!box) build();
+    var group = a.closest('.psp, .ps-grid, .pscs, section') || document;
+    list = [].slice.call(group.querySelectorAll('a[data-lb]'));
+    last = document.activeElement; show(Math.max(0, list.indexOf(a)));
+    box.hidden = false; document.documentElement.classList.add('lb-open'); box.querySelector('.lb-x').focus();
+  }
+  function close() { if (!box || box.hidden) return; box.hidden = true; document.documentElement.classList.remove('lb-open'); if (last && last.focus) last.focus(); }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-lb]');
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault(); open(a);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (!box || box.hidden) return;
+    if (ev.key === 'Escape') { ev.stopImmediatePropagation(); close(); }
+    if (ev.key === 'ArrowLeft') show(i - 1);
+    if (ev.key === 'ArrowRight') show(i + 1);
+  }, true);
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
 /* past seminars: a card opens its preview without jumping the page; Esc, the cross or the dark area close it */
-(function () {
+try { (function () {
   var cards = document.querySelectorAll('[data-ps]'); if (!cards.length) return;
   var open = null, back = null;
   function close() { if (!open) return; open.classList.remove('on'); document.body.style.overflow = ''; open = null; if (back) back.focus(); }
@@ -458,4 +488,4 @@ document.addEventListener('click', function (ev) {
     p.addEventListener('click', function (ev) { if (ev.target === p || ev.target.closest('.psp-x')) { ev.preventDefault(); close(); } });
   });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && open) close(); });
-})();
+})(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
