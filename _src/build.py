@@ -171,7 +171,8 @@ def newsletter_form(where, interests=("camps", "shop"), title="The Culture Lette
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">{"".join(f'<input type="hidden" name="interest" value="{h}">' for h in hidden)}
       <label class="news-label" for="nl-{where}">{title}</label>
       <p class="news-sub">{sub}</p>
-      <div class="news-ints" role="group" aria-label="What would you like to hear about?">{chips}</div>
+      <p class="news-hint" id="nh-{where}">Tap to choose one or more:</p>
+      <div class="news-ints" role="group" aria-labelledby="nh-{where}">{chips}</div>
       <div class="news-row"><input id="nl-{where}" name="email" type="email" autocomplete="email" placeholder="Your email" required>
       <button class="btn btn-primary" type="submit">{btn}</button></div>
       <label class="news-consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to receive emails and accept the <a href="/privacy/">privacy policy</a>. Unsubscribe any time.</span></label>
@@ -211,7 +212,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "145"
+ASSET_V = "146"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
