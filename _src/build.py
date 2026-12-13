@@ -1433,7 +1433,7 @@ def partners():
   {hero_draw("hero-draw pg-draw")}
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Partners</span></span></h1>
-    <p class="lead soft fade-load">We bring athletes to Georgia to train, and we make the gear they train in. We work with clubs, brands, events and venues that want to be part of it.</p>
+    <p class="lead soft fade-load">The organisations we work with to grow CHIDAOBA.</p>
   </div>
 </section>
 <section class="section light pt-sec" aria-labelledby="pt-list">
@@ -1562,7 +1562,7 @@ PAGES = [
      "Where we train: Ilia Gabliani Sports Complex in Mulakhi, Svaneti. Training hall, rooms for 40, meals, pool and mountain views.", venue_page),
     ("/admin/", "admin/index.html", "Admin | CHIDAOBA", "Admin.", admin),
     ("/partners/", "partners/index.html", "Partners: ADCC Georgia | CHIDAOBA",
-     "The organisations CHIDAOBA works with to grow grappling in Georgia, including ADCC Georgia, home of the Caucasus Championship.", partners),
+     "The organisations we work with to grow CHIDAOBA, including ADCC Georgia, home of the Caucasus Championship.", partners),
     ("/shop/", "shop/index.html", "BJJ Gis, Rashguards and Wrestling Gear | CHIDAOBA Shop", "BJJ gis and belts, judogi, wrestling singlets and shoes, rashguards, fight shorts and training gear for men, women and kids. Order on WhatsApp, delivery in Georgia.", shop),
     ("/camps/prepare/", "camps/prepare/index.html", "Before you go: steps to join a camp | CHIDAOBA",
      "Before a CHIDAOBA camp: the waiver every participant signs, what happens after you request a spot, getting to Georgia, a packing list and answers to common questions.", prepare_page),
