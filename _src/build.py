@@ -285,7 +285,7 @@ def home():
   <div class="wrap hr-grid">
     <div class="hr-text">
       <h1 id="hero-title" class="display hr-h">Train in Georgia</h1>
-      <p class="lead hr-lead">Training camps for BJJ, wrestling and judo, and gear for the mats. In Georgia, wrestling happens inside a circle of people.</p>
+      <p class="lead hr-lead">Training camps for BJJ, wrestling and judo, and gear for the mats.</p>
       <div class="hero-go">
         <a class="hg hg-red" href="/camps/"><span>Camps</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
         <a class="hg hg-white" href="/shop/"><span>Shop</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
