@@ -684,7 +684,7 @@ def camps():
     <div class="cz-before cz-more">
       <a href="/camps/prepare/"><b>Before you go</b><span>The waiver to sign, what to expect and what to bring.</span></a>
       <a href="/camps/waivers/"><b>Waivers</b><span>Adult and under 18, ready to download and print.</span></a>
-      <a href="https://wa.me/{WA_NUM}?text=Hi%20CHIDAOBA%21%20I%20would%20like%20a%20private%20camp%20for%20my%20club.%20Club%3A%20%2C%20sport%3A%20%2C%20people%3A%20%2C%20dates%3A%20" rel="noopener"><b>Camps for your club</b><span>We can build a private camp around your team’s level, dates and budget.</span></a>
+      <a href="/contact/?about=club#ask"><b>Camps for your club</b><span>We can build a private camp around your team’s level, dates and budget.</span></a>
     </div>
   </div>
 </section>
@@ -1449,8 +1449,13 @@ def contact():
   var q = new URLSearchParams(location.search), about = q.get('about');
   if (!about) return;
   var t = document.getElementById('c-topic'), m = document.getElementById('c-msg');
-  if (t) [].forEach.call(t.options, function (o) {{ if (/^Camps|^ბანაკ/.test(o.textContent)) o.selected = true; }});
-  if (m && !m.value) m.value = (document.documentElement.lang === 'ka' ? 'კითხვა ბანაკზე "' : 'A question about "') + about + '": ';
+  var KAc = document.documentElement.lang === 'ka', k = about.toLowerCase();
+  var topic = k === 'club' ? 3 : /^shop|მაღაზ/.test(k) ? 2 : 1;
+  if (t && t.options[topic]) t.selectedIndex = topic;
+  var line = k === 'club' ? (KAc ? 'მინდა კერძო ბანაკი ჩემი კლუბისთვის. კლუბი: , სპორტი: , ადამიანები: , თარიღები: ' : 'I would like a private camp for my club. Club: , sport: , people: , dates: ')
+           : topic === 2 ? (KAc ? 'კითხვა მაღაზიაზე: ' : 'A question about the shop: ')
+           : (KAc ? 'კითხვა ბანაკზე "' : 'A question about "') + about + '": ';
+  if (m && !m.value) m.value = line;
 }})();
 </script>"""
 

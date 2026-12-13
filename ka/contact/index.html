@@ -98,8 +98,13 @@
   var q = new URLSearchParams(location.search), about = q.get('about');
   if (!about) return;
   var t = document.getElementById('c-topic'), m = document.getElementById('c-msg');
-  if (t) [].forEach.call(t.options, function (o) { if (/^Camps|^ბანაკ/.test(o.textContent)) o.selected = true; });
-  if (m && !m.value) m.value = (document.documentElement.lang === 'ka' ? 'კითხვა ბანაკზე "' : 'A question about "') + about + '": ';
+  var KAc = document.documentElement.lang === 'ka', k = about.toLowerCase();
+  var topic = k === 'club' ? 3 : /^shop|მაღაზ/.test(k) ? 2 : 1;
+  if (t && t.options[topic]) t.selectedIndex = topic;
+  var line = k === 'club' ? (KAc ? 'მინდა კერძო ბანაკი ჩემი კლუბისთვის. კლუბი: , სპორტი: , ადამიანები: , თარიღები: ' : 'I would like a private camp for my club. Club: , sport: , people: , dates: ')
+           : topic === 2 ? (KAc ? 'კითხვა მაღაზიაზე: ' : 'A question about the shop: ')
+           : (KAc ? 'კითხვა ბანაკზე "' : 'A question about "') + about + '": ';
+  if (m && !m.value) m.value = line;
 })();
 </script></main>
 <footer class="site-foot">
