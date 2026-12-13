@@ -211,7 +211,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "143"
+ASSET_V = "144"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -1425,6 +1425,10 @@ PAST_SEMINARS = [
      "bio": "Five-time world champion and black belt under Rousimar Palhares (Toquinho).",
      "photos": [("demo", "Muhammad Kurbanov shows a leg lock to the group"), ("drill-1", "Drilling a leg entanglement"), ("drill-2", "Two athletes working a heel hook position"),
                 ("warmup", "Warm-up on the mats"), ("lineup", "Participants lined up before the session"), ("listen", "Athletes listening to the explanation")]},
+    {"title": "Wrestling fundamentals for grapplers", "coach": "Oto Adeishvili", "ig": "otoo_adeishvili", "dir": "adeishvili-wrestling",
+     "bio": "U20 European champion, with many Georgian and international titles.",
+     "photos": [("demo", "Oto Adeishvili explains a hand-fighting position"), ("clinch", "Working the head and arm clinch"), ("single-leg", "Demonstrating a low single-leg finish"),
+                ("drill", "Two athletes drilling hand fighting"), ("lineup", "Participants lined up before the session"), ("body-lock", "Showing a body lock to the group")]},
 ]
 def past_seminars():
     """Small cards, one per past seminar. A card opens a preview with the coach and the photos."""

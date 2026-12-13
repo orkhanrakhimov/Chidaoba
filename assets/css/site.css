@@ -2775,3 +2775,8 @@ html[lang="ka"] .ps h3{text-transform:none;font-family:var(--font-ka)}
 html[lang="ka"] .psp-box h3{text-transform:none;font-family:var(--font-ka)}
 .psp-box .ps-with{font-size:18px;font-weight:700;margin-top:8px}
 @media (max-width:560px){.pscs{grid-template-columns:1fr 1fr;gap:10px}.psc-t{grid-template-columns:1fr;gap:8px;padding:10px 12px 12px}.psc-coach{width:36px;height:36px}}
+.psc-t b,.psp-box h3{overflow-wrap:anywhere}
+html[lang="ka"] .psp-box h3{font-size:clamp(20px,2.4vw,30px);line-height:1.15}
+html[lang="ka"] .psc-t b{font-size:14px}
+@media (max-width:560px){.psp-head{grid-template-columns:1fr;padding-right:0}.psp-head h3{padding-right:44px}}
+@media (max-width:560px){html[lang="ka"] .psc-t b{font-size:12.5px}html[lang="ka"] .psc-t span span{font-size:12.5px}}
