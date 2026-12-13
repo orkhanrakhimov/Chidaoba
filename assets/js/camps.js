@@ -112,8 +112,8 @@
         list.innerHTML = '<div class="camp-empty">' +
           '<h3 class="display h-md">' + (all.length ? 'No camps in this discipline yet' : 'The first camps are being planned') + '<span class="dot">.</span></h3>' +
           '<p class="body soft">New dates are published here first. Message us and we’ll tell you as soon as registration opens.</p>' +
-          '<div class="row-btns"><a class="btn btn-primary" href="' + WA + '?text=' + encodeURIComponent('Hi CHIDAOBA, please tell me when camps open.') + '" rel="noopener">Notify me on WhatsApp <span class="arr">→</span></a>' +
-          '<a class="btn btn-ghost" href="https://wa.me/995595606670?text=' + encodeURIComponent(KA ? 'გამარჯობა CHIDAOBA! მაინტერესებს გუნდის ბანაკი.' : 'Hi CHIDAOBA! I would like to ask about a team camp.') + '" rel="noopener">Ask about a team camp on WhatsApp</a></div></div>';
+          '<div class="row-btns"><a class="btn btn-primary" href="' + (KA ? '/ka' : '') + '/camps/#interest">Notify me <span class="arr">→</span></a>' +
+          '<a class="btn btn-ghost" href="' + (KA ? '/ka' : '') + '/contact/?about=' + encodeURIComponent(KA ? 'გუნდის ბანაკი' : 'Team camp') + '#ask">' + (KA ? 'დაგვიკავშირდით' : 'Contact us') + '</a></div></div>';
         return;
       }
       list.innerHTML = up.map(card).join('') + (past.length ? '<p class="label muted past-label">Past camps</p>' + past.map(card).join('') : '');
@@ -277,7 +277,7 @@
         '<section class="section light"><div class="wrap venue-page"><div class="camp-block">' + venueHtml(V1, {}, V1.gallery) + '</div>' +
         '<div class="team-cta"><div><p class="label">Camps here</p><h3 class="display h-md">Train in the mountains of Svaneti</h3>' +
         '<p class="body muted">Our first camps at this venue are planned for spring and summer. Dates and prices are published on the Camps page first.</p></div>' +
-        '<div class="row-btns"><a class="btn btn-primary" href="/camps/">See camps <span class="arr">→</span></a><a class="btn btn-ghost" href="' + WA + '?text=' + encodeURIComponent('Hi CHIDAOBA, I’m interested in a camp at ' + V1.name + ', ' + V1.place + '.') + '" rel="noopener">Ask on WhatsApp</a></div></div></div></section>';
+        '<div class="row-btns"><a class="btn btn-primary" href="/camps/">See camps <span class="arr">→</span></a><a class="btn btn-ghost" href="' + (KA ? '/ka' : '') + '/contact/?about=' + encodeURIComponent(V1.name) + '#ask">' + (KA ? 'დაგვიკავშირდით' : 'Contact us') + '</a></div></div></div></section>';
       wireMedia(vroot);
     }
   }

@@ -2614,3 +2614,8 @@ html[lang="ka"] .ring-t text.rw{font-family:'CHIDAOBA Georgian','Noto Sans Georg
 .cx-hero .pg-draw{right:2vw;top:4vh;height:min(92vh,96vw)}
 .page-hero .wrap,.cx-hero .wrap{z-index:1}
 @media (max-width:800px){.pg-draw{right:-26vw;top:0;height:100%}.cx-hero .pg-draw{right:-20vw;top:4vh;height:70vh}}
+/* phones: the whole symbol in view at the top right of the page head */
+@media (max-width:800px){
+  .pg-draw,.cx-hero .pg-draw{right:-4vw;left:auto;top:10px;bottom:auto;height:min(70vw,300px)}
+  .hero-draw.pg-draw .hs-full{fill:#1E1E1E}
+}

@@ -184,7 +184,7 @@ def footer(path=""):
       <h2 class="display">Train with us<br>in Georgia</h2>
       <div class="foot-cta-btns">
         <a class="btn btn-primary" href="/camps/">See camps {arrow()}</a>
-        <a class="btn btn-ghost" href="{WA}" rel="noopener">WhatsApp us {arrow()}</a>
+        <a class="btn btn-ghost" href="/contact/">Contact us {arrow()}</a>
       </div>
     </div>"""
     news = "" if path in ("/", "/unsubscribe/", "/ig/") else f'<div class="foot-news">{newsletter_form("foot")}</div>'
@@ -211,7 +211,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "135"
+ASSET_V = "136"
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -351,7 +351,7 @@ def home():
       <h2 id="invite-title" class="display h-lg">Train with us<br>in Georgia</h2>
       <div class="foot-cta-btns">
         <a class="btn btn-primary" href="/camps/">See camps {arrow()}</a>
-        <a class="btn btn-ghost" href="{WA}" rel="noopener">WhatsApp us {arrow()}</a>
+        <a class="btn btn-ghost" href="/contact/">Contact us {arrow()}</a>
       </div>
     </div>
     <div class="news-wrap reveal">{newsletter_form("home")}</div>
@@ -1140,8 +1140,8 @@ def shop():
     <p class="shop-how-s">Choose items and sizes, send your bag on WhatsApp, and we confirm price, stock and delivery.</p></div>
   {depts}
   <div class="shop-empty" id="shop-empty" hidden><h3>No items found</h3><p>Try another category, sport or search.</p></div>
-  <div class="shop-note"><h3>Need something else?</h3><p>Team orders, custom prints for your club or a product we do not list yet. Message us and we will help.</p>
-    <a class="btn btn-primary" href="{WA}" rel="noopener">Message us on WhatsApp {arrow()}</a></div>
+  <div class="shop-note"><h3>Need something else?</h3><p>Team orders, custom prints for your club or a product we do not list yet. Contact us and we will help.</p>
+    <a class="btn btn-primary" href="/contact/?about=Shop#ask">Contact us {arrow()}</a></div>
 </div></section>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pv-name"><div class="pv-box">
   <button type="button" class="pv-x" aria-label="Close">×</button>
@@ -1261,7 +1261,7 @@ def prepare_page():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in CAMP_FAQS]}, ensure_ascii=False) + '</script>'
     ask = "https://wa.me/" + WA_NUM + "?text=" + urllib.parse.quote("Hi CHIDAOBA! I have a question about the camps:")
     return f"""
-<section class="page-hero dark"><div class="wrap">
+<section class="page-hero dark">{hero_draw("hero-draw pg-draw")}<div class="wrap" style="position:relative">
 <a class="back label muted" href="/camps/">← All camps</a>
 <h1 class="display h-lg">Before you go</h1>
 <p class="lead">The one thing every participant has to do, what happens after you send a request, and what to bring.</p>
@@ -1314,7 +1314,7 @@ def waivers_page():
       <a class="link" href="#wv-{k}">Read it here</a></div></div>"""
     docs = "".join(W.doc_html(w) for w in W.WAIVERS.values())
     return f"""
-<section class="page-hero dark"><div class="wrap">
+<section class="page-hero dark">{hero_draw("hero-draw pg-draw")}<div class="wrap" style="position:relative">
 <a class="back label muted" href="/camps/">← All camps</a>
 <h1 class="display h-lg">Camp waivers</h1>
 <p class="lead">Every participant signs a waiver before training. Download it, print it, sign it and bring it with you, or send a signed copy before you arrive.</p>
@@ -1329,7 +1329,7 @@ def waivers_page():
 
 def privacy():
     return f"""
-<section class="page-hero dark"><div class="wrap">
+<section class="page-hero dark">{hero_draw("hero-draw pg-draw")}<div class="wrap" style="position:relative">
 <h1 class="display h-lg">Privacy<span class="dot">.</span></h1></div></section>
 <section class="section light"><div class="wrap prose">
 <p class="label muted">Last updated: November 2026</p>
