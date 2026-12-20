@@ -2623,3 +2623,9 @@ html.lb-open,html.lb-open body{overflow:hidden;overscroll-behavior:none}
 .wc-txt span{display:block;font-size:16px;color:#333;line-height:1.45}
 .wc-txt em{font-style:normal;font-weight:800;color:#0A0A0A;margin-right:10px;white-space:nowrap}
 @media (max-width:600px){.when-card{grid-template-columns:72px minmax(0,1fr);gap:14px}.wc-badge{height:72px}.wc-badge b{font-size:30px}.wc-txt b{font-size:17px}.wc-txt span{font-size:15px}}
+/* the booking form panel must scroll on short screens (an earlier rounded-corner rule set overflow:hidden and hid the send button) */
+.modal-box{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:100%;max-height:100dvh}
+.modal-box .form-foot,.modal-box form>button[type=submit],#b-submit{scroll-margin-bottom:24px}
+body.modal-open .book-bar{display:none}
+.pv-box{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.b-people[hidden],.b-pk[hidden]{display:none!important}

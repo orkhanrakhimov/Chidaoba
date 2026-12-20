@@ -425,7 +425,7 @@
     html += '<aside class="book" id="book"><div class="book-in dark">';
     if (canBook && (c.packages || []).length) {
       html += '<h3 class="book-h">' + (st.key === 'full' ? 'Join the waitlist' : 'Request a spot') + '</h3>' +
-        '<fieldset class="b-pk"><legend>Package</legend>' + c.packages.map(function (p, i) {
+        '<fieldset class="b-pk"' + (isSem && c.packages.length === 1 ? ' hidden' : '') + '><legend>Package</legend>' + c.packages.map(function (p, i) {
           var ep = early && p.early_price !== '' && p.early_price != null;
           return '<label class="b-opt"><input type="radio" name="package" value="' + e(p.id) + '"' + (i === 0 ? ' checked' : '') + '>' +
             '<span><b>' + e(p.name) + '</b><em>' + H.money(ep ? p.early_price : p.price, c.currency) + (ep ? ' <s>' + H.money(p.price, c.currency) + '</s>' : '') + '</em></span></label>';
@@ -433,7 +433,7 @@
         ((c.addons || []).length ? '<fieldset class="b-ad"><legend>Add-ons</legend>' + c.addons.map(function (a) {
           return '<label class="b-chk"><input type="checkbox" name="addon" value="' + e(a.id) + '"><span>' + e(a.name) + '</span><em>+' + H.money(a.price, c.currency) + '</em></label>';
         }).join('') + '</fieldset>' : '') +
-        '<div class="b-people"><span>People</span><div class="stepper"><button type="button" data-d="-1" aria-label="Fewer people">−</button><output id="b-n">1</output><button type="button" data-d="1" aria-label="More people">+</button></div></div>' +
+        '<div class="b-people"' + (isSem ? ' hidden' : '') + '><span>People</span><div class="stepper"><button type="button" data-d="-1" aria-label="Fewer people">−</button><output id="b-n">1</output><button type="button" data-d="1" aria-label="More people">+</button></div></div>' +
         (c.group_min && c.group_discount_pct ? '<p class="note">' + c.group_min + '+ people: −' + c.group_discount_pct + '% group discount</p>' : '') +
         urgency(c, s) +
         '<div class="b-sum" id="b-sum"></div>' +
@@ -450,7 +450,7 @@
       }
     }
     if (c.start_date && c.status !== 'completed') html += calHtml(c);
-    if (canBook && (c.packages || []).length) html += '<a class="book-wa book-int" href="/camps/?camp=' + encodeURIComponent(c.slug) + '#interest">Not ready to request? Tell us you are interested</a>';
+    if (canBook && !isSem && (c.packages || []).length) html += '<a class="book-wa book-int" href="/camps/?camp=' + encodeURIComponent(c.slug) + '#interest">Not ready to request? Tell us you are interested</a>';
     html += '<a class="book-wa" href="/contact/?about=' + encodeURIComponent(c.title) + '#ask">Questions? Contact us</a></div></aside>';
     if (tail) html += '<div class="camp-main camp-tail">' + tail + '</div>';
     html += '</div></section>';
