@@ -214,7 +214,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "163"
+ASSET_V = "164"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False

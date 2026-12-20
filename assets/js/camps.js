@@ -385,7 +385,14 @@
       html += block('When', '<div class="when-card"><div class="wc-badge"><b>' + sd.getDate() + '</b><span>' + sd.toLocaleDateString('en-GB', { month: 'short' }) + '</span></div><div class="wc-txt">' +
         '<b>' + e(sd.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + '</b>' +
         its.map(function (it) { return '<span><em>' + e(String(it.time || '').replace(/\s*[-–]\s*/, ' to ')) + '</em>' + e(it.title) + '</span>'; }).join('') + '</div></div>');
-    } else if (sched.length) {
+    }
+    if (isSem && c.status !== 'completed') {   // waiver: one compact row
+      html += block('Waiver', '<div class="wv-mini"><p>Everyone signs a short waiver before training. Under 18: a parent or guardian signs it. Print it and bring it, or sign it at the door.</p>' +
+        '<div class="wv-mini-b"><a class="btn btn-ghost" href="/assets/docs/chidaoba-waiver-sem-adult.pdf" target="_blank" rel="noopener">Adult PDF</a>' +
+        '<a class="btn btn-ghost" href="/assets/docs/chidaoba-waiver-sem-minor.pdf" target="_blank" rel="noopener">Under 18 PDF</a>' +
+        '<a class="link" href="/seminars/waivers/">Read online</a></div></div>');
+    }
+    if (isSem && sched.length === 1 && c.start_date) { /* shown above */ } else if (sched.length) {
       var MAT = /bjj|grappl|wrestl|judo|session|sparr|open mat|ვარჯიშ|ჭიდაობ|ძიუდო|გრეპლ|სპარინგ|ტატამ/i;
       html += block(sched.length === 1 && c.kind !== 'seminar' ? 'A day at camp' : 'Schedule', (sched.length > 1 ? '<div class="sched-tabs" role="tablist">' + sched.map(function (d, i) { return '<button role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + e(d.day || 'Day ' + (i + 1)) + '</button>'; }).join('') + '</div>' : '') +
         sched.map(function (d, i) { return '<ol class="timeline sched-panel day-line"' + (i ? ' hidden' : '') + ' data-i="' + i + '">' + (d.items || []).map(function (it) {
