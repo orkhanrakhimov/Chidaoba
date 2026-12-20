@@ -44,7 +44,7 @@
   }
   function shell(inner, tab) {
     return '<header class="adm-head"><a class="adm-brand" href="#dash"><img src="/assets/img/symbol-chalk.svg" alt="" width="20" height="28"> Admin</a>' +
-      '<nav>' + [['dash', 'Camps'], ['regs', 'Requests'], ['shop', 'Shop'], ['subs', 'Signups'], ['msgs', 'Messages'], ['vis', 'Visitors']].map(function (t) {
+      '<nav>' + [['dash', 'Camps & seminars'], ['regs', 'Requests'], ['shop', 'Shop'], ['subs', 'Signups'], ['msgs', 'Messages'], ['vis', 'Visitors']].map(function (t) {
         var n = t[0] === 'msgs' ? (state.msgs || []).filter(function (m) { return m.status === 'new'; }).length : t[0] === 'regs' ? state.regs.filter(function (r) { return r.status === 'pending'; }).length : 0;
         return '<a href="#' + t[0] + '"' + (tab === t[0] ? ' class="on"' : '') + '>' + t[1] + (n ? '<i class="nav-n">' + n + '</i>' : '') + '</a>';
       }).join('') + '<a href="/" target="_blank">View site ↗</a></nav>' +
@@ -116,23 +116,29 @@
   // ---------------- dashboard ----------------
   function dash() {
     var tot = { people: 0, booked: 0, received: 0, unpaid: 0 }, cur = (state.camps[0] || {}).currency || 'EUR';
-    var rows = state.camps.map(function (c) {
-      var s = statsFor(c); if (c.status !== 'cancelled') { tot.people += s.people; tot.booked += s.booked; tot.received += s.received; tot.unpaid += s.unpaid; }
+    var row = function (c) {
+      var s = statsFor(c);
       var pct = c.capacity ? Math.min(100, Math.round(s.people / c.capacity * 100)) : 0;
       var cv = H.cover(c);
       return '<tr><td class="cam-td">' + (cv ? '<img class="cam-th" src="' + e(cv.thumb) + '" alt="">' : '<span class="cam-th"></span>') + '<div><a href="#edit/' + c.id + '"><b>' + e(c.title) + '</b></a><span class="sub">' + e(H.DISC[c.discipline] || '') + ' · ' + e((c.start_date ? H.dateRange(c.start_date, c.end_date) : (c.dates_note || H.dateRange()))) + '</span></div></td>' +
         '<td><span class="pill-s s-' + c.status + '">' + STATUS[c.status] + '</span></td>' +
         '<td data-l="Signed up"><b>' + s.people + (c.capacity ? ' / ' + c.capacity : '') + '</b>' + (c.capacity ? '<i class="bar"><b style="width:' + pct + '%"></b></i>' : '') + (s.wl ? '<span class="sub">+' + s.wl + ' waitlist</span>' : '') + '</td>' +
         '<td data-l="Value">' + money(s.booked, c.currency) + '</td><td data-l="Paid">' + money(s.received, c.currency) + (s.unpaid ? '<span class="sub warn">' + s.unpaid + ' new request' + (s.unpaid > 1 ? 's' : '') + '</span>' : '') + '</td>' +
-        '<td class="act"><a href="#regs/' + c.id + '">Requests</a><a href="#edit/' + c.id + '">Edit</a>' + (c.status !== 'draft' ? '<a href="' + ({ 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/' }[c.slug] || '/camps/camp/?c=' + encodeURIComponent(c.slug)) + '" target="_blank">View ↗</a>' : '') + '</td></tr>';
-    }).join('');
+        '<td class="act"><a href="#regs/' + c.id + '">Requests</a><a href="#edit/' + c.id + '">Edit</a>' + (c.status !== 'draft' ? '<a href="' + ({ 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/', 'andre-galvao-seminar-tbilisi': '/seminars/andre-galvao-tbilisi/' }[c.slug] || '/camps/camp/?c=' + encodeURIComponent(c.slug)) + '" target="_blank">View ↗</a>' : '') + '</td></tr>';
+    };
+    var isSemC = function (c) { return c.kind === 'seminar'; };
+    var table = function (list, head) { return list.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + head + '</th><th>Status</th><th>Signed up</th><th>Value</th><th>Paid</th><th></th></tr></thead><tbody>' + list.map(row).join('') + '</tbody></table></div>' : ''; };
+    var campsT = table(state.camps.filter(function (c) { return !isSemC(c); }), 'Camp'), semT = table(state.camps.filter(isSemC), 'Seminar');
+    var byCur = { booked: {}, received: {} };
+    state.camps.forEach(function (c) { var s = statsFor(c), k = c.currency || 'EUR'; if (c.status !== 'cancelled') { tot.people += s.people; tot.unpaid += s.unpaid; byCur.booked[k] = (byCur.booked[k] || 0) + s.booked; byCur.received[k] = (byCur.received[k] || 0) + s.received; } });
+    var sums = function (m) { var ks = Object.keys(m).filter(function (k) { return m[k]; }); return ks.length ? ks.map(function (k) { return money(m[k], k); }).join(' + ') : money(0, cur); };
     app.innerHTML = shell(
-      '<div class="adm-top"><h1 class="display h-md">Camps<span class="dot">.</span></h1><a class="btn btn-primary" href="#new">New camp or seminar +</a></div>' +
-      '<div class="kpis"><div><span>People signed up</span><b>' + tot.people + '</b></div><div><span>Expected value</span><b>' + money(tot.booked, cur) + '</b></div>' +
-      '<div><span>Paid</span><b>' + money(tot.received, cur) + '</b></div><div><span>New requests</span><b>' + tot.unpaid + '</b></div></div>' +
-      (state.camps.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Camp</th><th>Status</th><th>Signed up</th><th>Value</th><th>Paid</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      '<div class="adm-top"><h1 class="display h-md">Camps &amp; seminars<span class="dot">.</span></h1><a class="btn btn-primary" href="#new">New camp or seminar +</a></div>' +
+      '<div class="kpis"><div><span>People signed up</span><b>' + tot.people + '</b></div><div><span>Expected value</span><b>' + sums(byCur.booked) + '</b></div>' +
+      '<div><span>Paid</span><b>' + sums(byCur.received) + '</b></div><div><span>New requests</span><b>' + tot.unpaid + '</b></div></div>' +
+      (state.camps.length ? (campsT ? '<h2 class="adm-h2">Camps</h2>' + campsT : '') + (semT ? '<h2 class="adm-h2">Seminars</h2>' + semT : '')
         : '<p class="body">No camps yet. <a href="#new">Create your first camp →</a></p>') +
-      '<p class="note">Totals are per currency of each camp; the summary uses ' + cur + '.</p>', 'dash');
+      '<p class="note">Money is shown in each event’s own currency.</p>', 'dash');
   }
 
   // ---------------- registrations ----------------
@@ -140,14 +146,19 @@
     var camps = state.camps, camp = camps.filter(function (c) { return c.id === campId; })[0];
     var name = function (id) { var c = camps.filter(function (k) { return k.id === id; })[0]; return c ? c.title : '-'; };
     var cur = function (id) { var c = camps.filter(function (k) { return k.id === id; })[0]; return c ? c.currency : 'EUR'; };
-    var list = state.regs.filter(function (r) { return (!camp || r.camp_id === campId) && (state.filter === 'all' || r.status === state.filter); })
+    var kindOf = function (id) { var c = camps.filter(function (k) { return k.id === id; })[0]; return c && c.kind === 'seminar' ? 'seminar' : 'camp'; };
+    var list = state.regs.filter(function (r) { return (camp ? r.camp_id === campId : campId === 'camps' ? kindOf(r.camp_id) === 'camp' : campId === 'seminars' ? kindOf(r.camp_id) === 'seminar' : true) && (state.filter === 'all' || r.status === state.filter); })
       .filter(function (r) { var q = state.q.toLowerCase(); return !q || [r.full_name, r.email, r.ref, r.phone, r.country, r.club].join(' ').toLowerCase().indexOf(q) >= 0; });
-    var opts = '<option value="all">All camps</option>' + camps.map(function (c) { return '<option value="' + c.id + '"' + (c.id === campId ? ' selected' : '') + '>' + e(c.title) + '</option>'; }).join('');
+    var optOf = function (c) { return '<option value="' + c.id + '"' + (c.id === campId ? ' selected' : '') + '>' + e(c.title) + '</option>'; };
+    var opts = '<option value="all">All requests</option><option value="camps"' + (campId === 'camps' ? ' selected' : '') + '>All camp requests</option><option value="seminars"' + (campId === 'seminars' ? ' selected' : '') + '>All seminar requests</option>' +
+      '<optgroup label="Camps">' + camps.filter(function (c) { return c.kind !== 'seminar'; }).map(optOf).join('') + '</optgroup>' +
+      '<optgroup label="Seminars">' + camps.filter(function (c) { return c.kind === 'seminar'; }).map(optOf).join('') + '</optgroup>';
     var fopts = '<option value="all">Any status</option>' + Object.keys(RSTATUS).map(function (k) { return '<option value="' + k + '"' + (state.filter === k ? ' selected' : '') + '>' + RSTATUS[k] + '</option>'; }).join('');
     var rows = list.map(function (r) {
-      var wa = r.phone ? 'https://wa.me/' + r.phone.replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent('Hi ' + (r.full_name || '').split(' ')[0] + ', this is CHIDAOBA about your camp request ' + r.ref + '.') : null;
-      return '<tr data-id="' + r.id + '"><td><b>' + e(r.full_name) + '</b><span class="sub">' + e(r.ref) + ' · ' + new Date(r.created_at).toLocaleDateString('en-GB') + '</span>' + (camp ? '' : '<span class="sub">' + e(name(r.camp_id)) + '</span>') + '</td>' +
-        '<td><a href="mailto:' + e(r.email) + '?subject=' + encodeURIComponent('Your camp request ' + r.ref) + '">' + e(r.email) + '</a>' + (wa ? '<span class="sub"><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp ' + e(r.phone) + '</a></span>' : '') + '<span class="sub">' + e([r.country, r.age ? r.age + ' y' : '', r.experience, r.level, r.club].filter(Boolean).join(' · ')) + '</span></td>' +
+      var kw = kindOf(r.camp_id), age = +r.age || 0;
+      var wa = r.phone ? 'https://wa.me/' + r.phone.replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent('Hi ' + (r.full_name || '').split(' ')[0] + ', this is CHIDAOBA about your ' + kw + ' request ' + r.ref + '.') : null;
+      return '<tr data-id="' + r.id + '"><td><b>' + e(r.full_name) + '</b><span class="sub">' + e(r.ref) + ' · ' + new Date(r.created_at).toLocaleDateString('en-GB') + '</span>' + (age ? '<span class="sub' + (age < 18 ? ' warn' : '') + '">Age ' + age + (age < 18 ? ' · under 18: parent form needed' : '') + '</span>' : '') + (camp ? '' : '<span class="sub"><i class="kind-t k-' + kw + '">' + (kw === 'seminar' ? 'Seminar' : 'Camp') + '</i> ' + e(name(r.camp_id)) + '</span>') + '</td>' +
+        '<td><a href="mailto:' + e(r.email) + '?subject=' + encodeURIComponent('Your ' + kw + ' request ' + r.ref) + '">' + e(r.email) + '</a>' + (wa ? '<span class="sub"><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp ' + e(r.phone) + '</a></span>' : '') + '<span class="sub">' + e([r.country, r.age ? r.age + ' y' : '', r.experience, r.level, r.club].filter(Boolean).join(' · ')) + '</span></td>' +
         '<td>' + e(r.package_name) + (r.addons && r.addons.length ? '<span class="sub">+ ' + r.addons.map(function (a) { return e(a.name); }).join(', ') + '</span>' : '') + '<span class="sub">' + r.people + ' ' + (r.people > 1 ? 'people' : 'person') + '</span></td>' +
         '<td data-l="Amount"><b>' + money(r.total, cur(r.camp_id)) + '</b></td>' +
         '<td><select class="rs s-' + r.status + '">' + Object.keys(RSTATUS).map(function (k) { return '<option value="' + k + '"' + (r.status === k ? ' selected' : '') + '>' + RSTATUS[k] + '</option>'; }).join('') + '</select>' +

@@ -2630,3 +2630,6 @@ body.modal-open .book-bar{display:none}
 .pv-box{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .b-people[hidden],.b-pk[hidden]{display:none!important}
 .b-minor{margin:0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.8);background:rgba(224,32,27,.14);border-radius:12px;padding:12px 14px}.b-minor[hidden]{display:none}.b-minor a{color:#fff}
+.adm-h2{font-size:20px;font-weight:800;margin:28px 0 12px}
+.kind-t{font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:6px;margin-right:4px;background:#E7E7E7;color:#333}
+.kind-t.k-seminar{background:#0A0A0A;color:#fff}
