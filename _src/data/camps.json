@@ -53,7 +53,7 @@
   "currency": "USD",
   "dates_note": null,
   "deposit_pct": 0,
-  "description": "Andre Galvão teaches a two-hour no-gi seminar at Grapple Street in Tbilisi on Saturday 26 December, from 09:00 to 11:00.\n\nHe is a six-time ADCC world champion and a six-time IBJJF world champion, and one of the most successful grapplers of his generation.\n\nThe seminar is open to every level, from beginners to black belts, and to people from any club.",
+  "description": null,
   "discipline": "bjj",
   "early_bird_deadline": null,
   "end_date": "2026-12-26",
@@ -94,23 +94,15 @@
   "group_discount_pct": 0,
   "group_min": null,
   "id": "ee9b85b1-d4b0-4d96-876b-9b11303d4e82",
-  "included": [
-   "Two-hour no-gi seminar with Andre Galvão",
-   "Open to every level and every club"
-  ],
+  "included": [],
   "intensity": null,
   "ka": {
    "city": "თბილისი",
    "country": "საქართველო",
-   "description": "ანდრე გალვაო თბილისში, Grapple Street-ში, ორსაათიან no-gi სემინარს ატარებს შაბათს, 26 დეკემბერს, 09:00-დან 11:00-მდე.\n\nის ექვსგზის ADCC მსოფლიო ჩემპიონი და ექვსგზის IBJJF მსოფლიო ჩემპიონია, თავისი თაობის ერთ-ერთი ყველაზე წარმატებული გრეპლერი.\n\nსემინარი ღიაა ყველა დონისთვის, დამწყებიდან შავ ქამრამდე, და ნებისმიერი კლუბის წევრისთვის.",
    "fit_for": [
     "დამწყებები",
     "ნებისმიერი ქამრის გამოცდილი გრეპლერები",
     "ნებისმიერი კლუბის წევრები"
-   ],
-   "included": [
-    "ორსაათიანი no-gi სემინარი ანდრე გალვაოსთან",
-    "ღიაა ყველა დონისა და კლუბისთვის"
    ],
    "level": "ყველა დონე",
    "summary": "ორი საათი no-gi ანდრე გალვაოსთან, ექვსგზის ADCC და ექვსგზის IBJJF მსოფლიო ჩემპიონთან, Grapple Street-ში, თბილისში. ღიაა ყველა დონისთვის.",
