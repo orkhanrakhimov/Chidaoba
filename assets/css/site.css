@@ -2607,3 +2607,10 @@ html.lb-open,html.lb-open body{overflow:hidden;overscroll-behavior:none}
   .sem-sec .camp-list>.camp-card:only-child .cc-body{padding:clamp(24px,2.6vw,36px)}
 }
 .day-line time .t-to{display:block;font-weight:500;color:#777;font-size:.86em;margin-top:2px}
+/* seminar: one compact location row */
+.venue-mini{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:18px;align-items:center;background:#EFEFEF;border-radius:18px;padding:14px 16px}
+.venue-mini img{width:72px;height:72px;object-fit:contain;border-radius:12px;display:block;background:#0A0A0A}
+.venue-mini b{display:block;font-size:19px;font-weight:800}
+.venue-mini span{display:block;color:#555;font-size:15px;margin-top:3px}
+@media (max-width:600px){.venue-mini{grid-template-columns:60px minmax(0,1fr)}.venue-mini img{width:60px;height:60px}.venue-mini .btn{grid-column:1/-1;justify-content:center}}
+.camp-tail{grid-column:1}

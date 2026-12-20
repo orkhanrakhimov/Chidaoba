@@ -59,6 +59,7 @@
   }
 
   // ================= LIST =================
+  function pos(c) { return /^[0-9. %a-z]{2,24}$/i.test(c.cover_pos || '') ? ' style="object-position:' + c.cover_pos + '"' : ''; }
   function firstTime(c) { var d = (c.schedule || [])[0], it = d && (d.items || [])[0]; return (it && it.time) || ''; }
   function card(c) {
     var st = state(c), s = spots(c), from = H.fromPrice(c), early = H.isEarly(c);
@@ -68,7 +69,7 @@
     var open = st.key === 'open' || st.key === 'few';
     var where = [c.venue, c.city].filter(Boolean).join(', ') || c.country || 'TBA';
     return '<a class="camp-card st-' + st.key + (c.featured ? ' featured' : '') + (cv ? ' has-img' : '') + '" href="' + campUrl(c.slug) + '">' +
-      (cv ? '<div class="cc-img"><img src="' + e(cv.thumb) + '"' + (cv.url && cv.url !== cv.thumb ? ' srcset="' + e(cv.thumb) + ' 640w, ' + e(cv.url) + ' 1600w" sizes="(min-width:900px) 55vw, 100vw"' : '') + ' alt="' + e(cv.alt || '') + '" loading="lazy">' +
+      (cv ? '<div class="cc-img"><img src="' + e(cv.thumb) + '"' + (cv.url && cv.url !== cv.thumb ? ' srcset="' + e(cv.thumb) + ' 640w, ' + e(cv.url) + ' 1600w" sizes="(min-width:900px) 55vw, 100vw"' : '') + ' alt="' + e(cv.alt || '') + '" loading="lazy"' + pos(c) + '>' +
         '<span class="cc-date">' + e(when) + '</span></div>' : '') + '<div class="cc-body">' +
       '<div class="cc-top"><span class="label">' + e(H.DISC[c.discipline] || '') + '</span><span class="cc-state">' + e(st.label) + '</span></div>' +
       '<h3>' + e(c.title) + '</h3>' +
@@ -334,7 +335,7 @@
     var sched = (c.schedule || []).filter(function (d) { return d && (d.day || (d.items || []).length); });
     var html = '';
     var cv = H.cover(c), V = H.venue(c);
-    html += '<section class="camp-hero dark' + (cv ? ' has-img' : '') + '">' + (cv ? '<img class="camp-hero-img" fetchpriority="high" decoding="async" src="' + e(cv.url) + '" alt="' + e(cv.alt || '') + '">' : '') + '<div class="wrap">' +
+    html += '<section class="camp-hero dark' + (cv ? ' has-img' : '') + '">' + (cv ? '<img class="camp-hero-img" fetchpriority="high" decoding="async" src="' + e(cv.url) + '" alt="' + e(cv.alt || '') + '"' + pos(c) + '>' : '') + '<div class="wrap">' +
       '<a class="back label muted" href="/camps/">← All camps</a>' +
       '<h1 class="display h-lg">' + e(c.title) + '</h1>' +
       '<div class="facts-row">' +
@@ -350,8 +351,13 @@
     if (isSem && coItems.length) html += block(coItems.length > 1 ? 'Your coaches' : 'Your coach', coItems.map(coachFeature).join(''));
     html += fitHtml(c);
     var gal = (c.gallery || []).map(function (g) { return { url: g.url, thumb: g.url, alt: g.alt || c.title }; }).concat(V ? V.gallery : []);
-    if (V || c.address || c.venue_info || gal.length) {
-      html += block(c.kind === 'seminar' ? 'Where you’ll train' : 'Where you’ll train &amp; stay', venueHtml(V, c, gal));
+    if (isSem && (c.venue || c.city)) {
+      var mapU = c.map_url || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([c.venue, c.address, c.city, c.country].filter(Boolean).join(', ')));
+      html += block('Location', '<div class="venue-mini">' + (gal[0] ? '<img src="' + e(gal[0].url) + '" alt="' + e(gal[0].alt || c.venue || '') + '" loading="lazy">' : '') +
+        '<div><b>' + e(c.venue || c.city) + '</b><span>' + e([c.address, c.city, c.country].filter(Boolean).join(', ')) + '</span></div>' +
+        '<a class="btn btn-ghost" href="' + e(mapU) + '" target="_blank" rel="noopener">' + (/google\./.test(mapU) ? 'Open in Google Maps' : 'Open in Maps') + ' <span class="arr">→</span></a></div>');
+    } else if (V || c.address || c.venue_info || gal.length) {
+      html += block('Where you’ll train &amp; stay', venueHtml(V, c, gal));
       galleryData = gal;
     }
     if ((c.packages || []).length && !(isSem && c.packages.length === 1)) {
@@ -389,6 +395,7 @@
     } else if (c.status !== 'completed') {
       html += block('Coaches', '<div class="co-empty"><span class="co-ph co-ini" aria-hidden="true">?</span><div><b>Coaches will be announced soon</b><p>We are confirming the coaches for this camp. Their profiles will appear here.</p></div></div>');
     }
+    var tailStart = html.length;   // seminars: what to bring and questions go under the booking box
     if ((c.bring || []).length) {
       var SHOP = window.CHD_SHOP || {};
       html += block('What to bring', '<ul class="bring">' + c.bring.map(function (b) {
@@ -405,6 +412,8 @@
     }
     if (c.status !== 'completed' && !isSem) html += block('Before you go', '<a class="prep-card prep-card-s" href="' + (KA ? '/ka' : '') + '/camps/prepare/"><div><p class="body">The waiver to sign, what to expect after you request, and what to bring.</p></div><span class="btn btn-primary">See the steps</span></a>');
     if ((c.faq || []).length) html += block('Questions', '<div class="faq">' + c.faq.map(function (f) { return '<details><summary>' + e(f.q) + '</summary><p>' + e(f.a) + '</p></details>'; }).join('') + '</div>');
+    var tail = '';
+    if (isSem) { tail = html.slice(tailStart); html = html.slice(0, tailStart); }
     html += '</div>';
 
     // booking panel
@@ -438,6 +447,7 @@
     if (c.start_date && c.status !== 'completed') html += calHtml(c);
     if (canBook && (c.packages || []).length) html += '<a class="book-wa book-int" href="/camps/?camp=' + encodeURIComponent(c.slug) + '#interest">Not ready to request? Tell us you are interested</a>';
     html += '<a class="book-wa" href="/contact/?about=' + encodeURIComponent(c.title) + '#ask">Questions? Contact us</a></div></aside>';
+    if (tail) html += '<div class="camp-main camp-tail">' + tail + '</div>';
     html += '</div></section>';
     if (canBook && (c.packages || []).length) html += '<div class="book-bar dark" id="book-bar"><div><span>From</span><b>' + H.money(H.fromPrice(c), c.currency) + '</b></div><a class="btn btn-primary" href="#book">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + '</a></div>';
     html += modal(c, st);
