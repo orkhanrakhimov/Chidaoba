@@ -59,6 +59,7 @@
   }
 
   // ================= LIST =================
+  function firstTime(c) { var d = (c.schedule || [])[0], it = d && (d.items || [])[0]; return (it && it.time) || ''; }
   function card(c) {
     var st = state(c), s = spots(c), from = H.fromPrice(c), early = H.isEarly(c);
     var n = H.days(c.start_date, c.end_date);
@@ -71,7 +72,7 @@
         '<span class="cc-date">' + e(when) + '</span></div>' : '') + '<div class="cc-body">' +
       '<div class="cc-top"><span class="label">' + e(H.DISC[c.discipline] || '') + '</span><span class="cc-state">' + e(st.label) + '</span></div>' +
       '<h3>' + e(c.title) + '</h3>' +
-      '<dl class="cc-meta"><div><dt>Dates</dt><dd>' + e(when) + (n ? ', ' + n + (KA ? ' დღე' : ' days') : '') + '</dd></div>' +
+      '<dl class="cc-meta"><div><dt>Dates</dt><dd>' + e(when) + (n === 1 ? (firstTime(c) ? ', ' + firstTime(c) : '') : n ? ', ' + n + (KA ? ' დღე' : ' days') : '') + '</dd></div>' +
       '<div><dt>Where</dt><dd>' + e(where) + '</dd></div>' +
       (c.age_min ? '<div><dt>Who</dt><dd>' + e((c.level || 'All levels') + ', ' + c.age_min + '+') + '</dd></div>' : (c.level ? '<div><dt>Level</dt><dd>' + e(c.level) + '</dd></div>' : '')) + '</dl>' +
       '<div class="cc-foot"><div class="cc-price">' + (from != null ? '<span>From</span><b>' + H.money(from, c.currency) + '</b>' + (early ? '<em>Early-bird</em>' : '') : '<b>Price coming soon</b>') + '</div>' +
@@ -330,7 +331,7 @@
       '<a class="back label muted" href="/camps/">← All camps</a>' +
       '<h1 class="display h-lg">' + e(c.title) + '</h1>' +
       '<div class="facts-row">' +
-      fact('Dates', (c.start_date ? H.dateRange(c.start_date, c.end_date) : (c.dates_note || H.dateRange()))) + (n ? fact('Duration', n + ' days') : '') +
+      fact('Dates', (c.start_date ? H.dateRange(c.start_date, c.end_date) : (c.dates_note || H.dateRange()))) + (n === 1 ? (firstTime(c) ? fact('Time', firstTime(c)) : '') : n ? fact('Duration', n + ' days') : '') +
       fact('Where', [c.venue, c.city, c.country].filter(Boolean).join(', ') || 'TBA') + (c.level ? fact('Level', c.level) : '') +
       (s ? fact('Spots', s.left ? s.left + ' of ' + c.capacity + ' left' : 'Full (waitlist open)') : '') +
       '</div><div class="hero-row">' + (canBook && (c.packages || []).length ? '<a class="btn btn-primary hero-book" href="#book">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + ' <span class="arr">→</span></a>' : '<span class="hero-status-text">' + e(st.label) + '</span>') + shareHtml() + '</div>' + (canBook ? urgency(c, s) : '') + '</div></section>';
@@ -341,7 +342,7 @@
     html += fitHtml(c);
     var gal = (c.gallery || []).map(function (g) { return { url: g.url, thumb: g.url, alt: g.alt || c.title }; }).concat(V ? V.gallery : []);
     if (V || c.address || c.venue_info || gal.length) {
-      html += block('Where you’ll train &amp; stay', venueHtml(V, c, gal));
+      html += block(c.kind === 'seminar' ? 'Where you’ll train' : 'Where you’ll train &amp; stay', venueHtml(V, c, gal));
       galleryData = gal;
     }
     if ((c.packages || []).length) {
@@ -366,7 +367,7 @@
     }
     if (sched.length) {
       var MAT = /bjj|grappl|wrestl|judo|session|sparr|open mat|ვარჯიშ|ჭიდაობ|ძიუდო|გრეპლ|სპარინგ|ტატამ/i;
-      html += block(sched.length === 1 ? 'A day at camp' : 'Schedule', (sched.length > 1 ? '<div class="sched-tabs" role="tablist">' + sched.map(function (d, i) { return '<button role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + e(d.day || 'Day ' + (i + 1)) + '</button>'; }).join('') + '</div>' : '') +
+      html += block(sched.length === 1 && c.kind !== 'seminar' ? 'A day at camp' : 'Schedule', (sched.length > 1 ? '<div class="sched-tabs" role="tablist">' + sched.map(function (d, i) { return '<button role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + e(d.day || 'Day ' + (i + 1)) + '</button>'; }).join('') + '</div>' : '') +
         sched.map(function (d, i) { return '<ol class="timeline sched-panel day-line"' + (i ? ' hidden' : '') + ' data-i="' + i + '">' + (d.items || []).map(function (it) {
           return '<li' + (MAT.test(it.title) ? ' class="mat"' : '') + '><time>' + e(it.time) + '</time><div><b>' + e(it.title) + '</b>' + (it.note ? '<p>' + e(it.note) + '</p>' : '') + '</div></li>'; }).join('') + '</ol>'; }).join(''));
     }
