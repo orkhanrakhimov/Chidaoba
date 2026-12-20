@@ -508,8 +508,8 @@
     if (loc) {
       var mq = encodeURIComponent(q || loc), open = c.map_url || ('https://www.google.com/maps/search/?api=1&query=' + mq);
       vh += '<div class="map"><div class="map-top"><div><span class="label">Where</span><b>' + e(V ? V.name : (c.venue || loc)) + '</b><span>' + e(loc) + '</span></div>' +
-        '<a class="btn btn-ghost" href="' + e(open) + '" target="_blank" rel="noopener">Open in Google Maps <span class="arr">→</span></a></div>' +
-        '<button type="button" class="map-load" data-q="' + e(mq) + '"><span class="ml-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Show the map here</span></button></div>';
+        '<a class="btn btn-ghost" href="' + e(open) + '" target="_blank" rel="noopener">' + (/google\./.test(open) ? 'Open in Google Maps' : 'Open in Maps') + ' <span class="arr">→</span></a></div>' +
+        (c.map_url && !/google\./.test(c.map_url) ? '' : '<button type="button" class="map-load" data-q="' + e(mq) + '"><span class="ml-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Show the map here</span></button>') + '</div>';
     }
     return vh;
   }
