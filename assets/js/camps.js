@@ -380,7 +380,12 @@
       html += block('Packages', body + (early ? '<p class="note">Early-bird prices until ' + e(H.dateRange(c.early_bird_deadline)) + '.</p>' : '') +
         (c.group_min && c.group_discount_pct ? '<p class="note">Groups of ' + c.group_min + '+ save ' + c.group_discount_pct + '%.</p>' : ''));
     }
-    if (sched.length) {
+    if (isSem && sched.length === 1 && c.start_date) {   // one session: a plain date card, not a timeline
+      var sd = H.d(c.start_date), its = sched[0].items || [];
+      html += block('When', '<div class="when-card"><div class="wc-badge"><b>' + sd.getDate() + '</b><span>' + sd.toLocaleDateString('en-GB', { month: 'short' }) + '</span></div><div class="wc-txt">' +
+        '<b>' + e(sd.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + '</b>' +
+        its.map(function (it) { return '<span><em>' + e(String(it.time || '').replace(/\s*[-–]\s*/, ' to ')) + '</em>' + e(it.title) + '</span>'; }).join('') + '</div></div>');
+    } else if (sched.length) {
       var MAT = /bjj|grappl|wrestl|judo|session|sparr|open mat|ვარჯიშ|ჭიდაობ|ძიუდო|გრეპლ|სპარინგ|ტატამ/i;
       html += block(sched.length === 1 && c.kind !== 'seminar' ? 'A day at camp' : 'Schedule', (sched.length > 1 ? '<div class="sched-tabs" role="tablist">' + sched.map(function (d, i) { return '<button role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + e(d.day || 'Day ' + (i + 1)) + '</button>'; }).join('') + '</div>' : '') +
         sched.map(function (d, i) { return '<ol class="timeline sched-panel day-line"' + (i ? ' hidden' : '') + ' data-i="' + i + '">' + (d.items || []).map(function (it) {

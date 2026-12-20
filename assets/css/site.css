@@ -2614,3 +2614,12 @@ html.lb-open,html.lb-open body{overflow:hidden;overscroll-behavior:none}
 .venue-mini span{display:block;color:#555;font-size:15px;margin-top:3px}
 @media (max-width:600px){.venue-mini{grid-template-columns:60px minmax(0,1fr)}.venue-mini img{width:60px;height:60px}.venue-mini .btn{grid-column:1/-1;justify-content:center}}
 .camp-tail{grid-column:1}
+/* seminar: one-session date card */
+.when-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;align-items:center;background:#EFEFEF;border-radius:18px;padding:16px}
+.wc-badge{background:#0A0A0A;color:#fff;border-radius:14px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wc-badge b{font-size:38px;font-weight:800;line-height:1}
+.wc-badge span{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#E0201B;margin-top:4px}
+.wc-txt b{display:block;font-size:20px;font-weight:800;margin-bottom:6px}
+.wc-txt span{display:block;font-size:16px;color:#333;line-height:1.45}
+.wc-txt em{font-style:normal;font-weight:800;color:#0A0A0A;margin-right:10px;white-space:nowrap}
+@media (max-width:600px){.when-card{grid-template-columns:72px minmax(0,1fr);gap:14px}.wc-badge{height:72px}.wc-badge b{font-size:30px}.wc-txt b{font-size:17px}.wc-txt span{font-size:15px}}
