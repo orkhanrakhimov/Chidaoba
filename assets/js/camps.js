@@ -651,8 +651,9 @@
       f('full_name', 'Full name', 'text', true, 'name') + f('email', 'Email', 'email', true, 'email') +
       f('phone', 'Phone / WhatsApp', 'tel', true, 'tel') + f('country', 'Country', 'text', true, 'country-name') +
       '<div class="field"><label for="b-experience">Experience</label><select id="b-experience" name="experience" required><option value="">Select…</option><option>Beginner</option><option>Under 1 year</option><option>1 to 3 years</option><option>3 to 5 years</option><option>5+ years</option><option>Competitive athlete</option><option>Coach</option></select></div>' +
-      f('age', 'Age', 'number', false) + f('level', 'Belt / level', 'text', false) + f('club', 'Club or academy', 'text', false, 'organization') +
+      f('age', 'Age', 'number', c.kind === 'seminar') + f('level', 'Belt / level', 'text', false) + f('club', 'Club or academy', 'text', false, 'organization') +
       '<div class="field full"><label for="b-notes">Why do you want to come?</label><textarea id="b-notes" name="notes" required minlength="10" placeholder="What you hope to get from the camp, people in your group, dietary needs, any questions."></textarea></div>' +
+      (c.kind === 'seminar' ? '<p class="field full b-minor" id="b-minor" hidden>Under 18: a parent or guardian signs the <a href="/seminars/waivers/#wv-sem-minor" target="_blank">under 18 seminar waiver</a> and brings or collects the child.</p>' : '') +
       '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<label class="consent"><input type="checkbox" name="consent" required><span>I agree that CHIDAOBA stores these details to organise this camp and contact me, as described in the <a href="/privacy/" target="_blank">privacy notice</a>.</span></label>' +
       '</div><div class="form-foot"><button class="btn btn-primary" type="submit" id="b-submit">' + (st.key === 'full' ? 'Join waitlist' : 'Send request') + ' <span class="arr">→</span></button><p class="form-msg" aria-live="polite"></p></div></form>' +
@@ -691,6 +692,8 @@
     draw();
 
     var modalEl = $('#b-modal'), form = $('#b-form'), msg = form.querySelector('.form-msg'), last;
+    var ageIn = form.querySelector('#b-age'), minor = form.querySelector('#b-minor');
+    if (ageIn && minor) ageIn.addEventListener('input', function () { var v = +ageIn.value; minor.hidden = !(v > 0 && v < 18); });
     function open() {
       var q = draw(); last = document.activeElement;
       $('#b-recap').innerHTML = '<span>' + e(q.pkg.name) + (q.addons.length ? ' + ' + q.addons.map(function (a) { return e(a.name); }).join(', ') : '') + ' · ' + q.people + ' ' + (q.people > 1 ? 'people' : 'person') + '</span><b>' + H.money(q.total, c.currency) + '</b>';

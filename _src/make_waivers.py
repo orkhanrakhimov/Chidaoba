@@ -12,12 +12,13 @@ fonts = (f"@font-face{{font-family:'Archivo';src:url(file://{ROOT}/assets/fonts/
 os.makedirs(os.path.join(ROOT, "assets/docs"), exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
-    for k, w in W.WAIVERS.items():
-        for lang in ("en", "ka"):
+    for k, w in W.ALL.items():
+        for lang in (("en",) if k.startswith("sem") else ("en", "ka")):
             ff = "'Gremi Web','Archivo',sans-serif" if lang == "ka" else "'Archivo',sans-serif"
             html = (f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{w['title'][0 if lang=='en' else 1]}</title>"
                     f"<style>{fonts}{wv}body{{margin:0;font-family:{ff};background:#fff}}.wv-doc{{border-radius:0;padding:0;max-width:none;font-size:10.5pt}}"
-                    f"{'.wv-doc{letter-spacing:.03em}.wv-f span,.wv-foot{font-size:10pt}' if lang=='ka' else ''}</style></head><body>{W.doc_html(w, lang)}</body></html>")
+                    f"{'.wv-doc{letter-spacing:.03em}.wv-f span,.wv-foot{font-size:10pt}' if lang=='ka' else ''}"
+                    f"{'.wv-doc{font-size:10pt}.wv-s{break-inside:auto!important}.wv-s h2{break-after:avoid}.wv-s li,.wv-s p{break-inside:avoid}.wv-foot{break-inside:avoid}' if k.startswith('sem') else ''}</style></head><body>{W.doc_html(w, lang)}</body></html>")
             tmp = f"/tmp/wv-{k}-{lang}.html"; open(tmp, "w", encoding="utf-8").write(html)
             pg.goto("file://" + tmp); pg.wait_for_timeout(500)
             out = os.path.join(ROOT, "assets/docs", f"chidaoba-waiver-{k}{'' if lang=='en' else '-ka'}.pdf")

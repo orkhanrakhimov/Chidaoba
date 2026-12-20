@@ -2629,3 +2629,4 @@ html.lb-open,html.lb-open body{overflow:hidden;overscroll-behavior:none}
 body.modal-open .book-bar{display:none}
 .pv-box{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .b-people[hidden],.b-pk[hidden]{display:none!important}
+.b-minor{margin:0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.8);background:rgba(224,32,27,.14);border-radius:12px;padding:12px 14px}.b-minor[hidden]{display:none}.b-minor a{color:#fff}

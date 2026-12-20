@@ -214,7 +214,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "161"
+ASSET_V = "162"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -1314,10 +1314,11 @@ function paint(){{var n=0;document.querySelectorAll('[data-pack]').forEach(funct
 document.addEventListener('change',function(e){{var c=e.target;if(c.dataset.pack){{S.p=S.p||{{}};S.p[c.dataset.pack]=c.checked;save();paint()}}}});paint()}})();</script>
 """
 
-def waivers_page():
+def waivers_page(sem=False):
     import waivers as W
+    WV = W.SEM_WAIVERS if sem else W.WAIVERS
     cards = ""
-    for w in W.WAIVERS.values():
+    for w in WV.values():
         k = w["slug"]
         cards += f"""<div class="wv-card" data-wv="{k}">
       <h2 class="display h-md">{w["short"][0]}</h2>
@@ -1325,16 +1326,16 @@ def waivers_page():
       <div class="row-btns"><a class="btn btn-primary" href="/assets/docs/chidaoba-waiver-{k}.pdf" download>Download PDF</a>
       <button type="button" class="btn btn-ghost" data-print="{k}">Print</button>
       <a class="link" href="#wv-{k}">Read it here</a></div></div>"""
-    docs = "".join(W.doc_html(w) for w in W.WAIVERS.values())
+    docs = "".join(W.doc_html(w) for w in WV.values())
     return f"""
 <section class="page-hero dark">{hero_draw("hero-draw pg-draw")}<div class="wrap" style="position:relative">
-<a class="back label muted" href="/camps/">← All camps</a>
-<h1 class="display h-lg">Camp waivers</h1>
-<p class="lead">Every participant signs a waiver before training. Download it, print it, sign it and bring it with you, or send a signed copy before you arrive.</p>
+<a class="back label muted" href="{"/seminars/" if sem else "/camps/"}">← {"All seminars" if sem else "All camps"}</a>
+<h1 class="display h-lg">{"Seminar waivers" if sem else "Camp waivers"}</h1>
+<p class="lead">{"Every participant signs a waiver before the seminar. Print it, sign it and bring it, or sign it at the door before training starts." if sem else "Every participant signs a waiver before training. Download it, print it, sign it and bring it with you, or send a signed copy before you arrive."}</p>
 </div></section>
 <section class="section light"><div class="wrap">
   <div class="wv-cards">{cards}</div>
-  <p class="body soft wv-note">Under 18: a parent or legal guardian fills in and signs the under 18 waiver. It includes permission for the child to travel and stay with CHIDAOBA during the camp.</p>
+  <p class="body soft wv-note">{"Under 18: a parent or legal guardian fills in and signs the under 18 waiver, and names the adult who brings and collects the child." if sem else "Under 18: a parent or legal guardian fills in and signs the under 18 waiver. It includes permission for the child to travel and stay with CHIDAOBA during the camp."}</p>
   <div class="wv-docs">{docs}</div>
 </div></section>
 <script>document.addEventListener('click',function(e){{var b=e.target.closest('[data-print]');if(!b)return;document.body.setAttribute('data-printing',b.dataset.print);window.print();}});window.addEventListener('afterprint',function(){{document.body.removeAttribute('data-printing')}});var q=new URLSearchParams(location.search).get('print');if(q==='adult'||q==='minor')window.addEventListener('load',function(){{document.body.setAttribute('data-printing',q);setTimeout(function(){{window.print()}},400)}});</script>
@@ -1654,6 +1655,8 @@ PAGES = [
     ("/shop/", "shop/index.html", "BJJ Gis, Rashguards and Wrestling Gear | CHIDAOBA Shop", "BJJ gis and belts, judogi, wrestling singlets and shoes, rashguards, fight shorts and training gear for men, women and kids. Order on WhatsApp, delivery in Georgia.", shop),
     ("/camps/prepare/", "camps/prepare/index.html", "Before you go: steps to join a camp | CHIDAOBA",
      "Before a CHIDAOBA camp: the waiver every participant signs, what happens after you request a spot, getting to Georgia, a packing list and answers to common questions.", prepare_page),
+    ("/seminars/waivers/", "seminars/waivers/index.html", "Seminar waivers for adults and under 18s | CHIDAOBA",
+     "Download and print the CHIDAOBA seminar waivers: one for adults and the parent or guardian consent for participants under 18.", lambda: waivers_page(True)),
     ("/camps/waivers/", "camps/waivers/index.html", "Camp waivers for adults and under 18s | CHIDAOBA",
      "Download and print the CHIDAOBA camp waivers: the participant waiver for adults and the parent or guardian consent and waiver for participants under 18.", waivers_page),
     ("/contact/", "contact/index.html", "Contact | CHIDAOBA",

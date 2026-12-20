@@ -115,15 +115,96 @@ WAIVERS = {
 }
 
 
+# ---------- seminars: one session at a host gym, no travel or accommodation ----------
+SEM_FIELDS = [("Seminar", "სემინარი"), ("Date", "თარიღი")]
+SEM_CONTACT = ("Please print, sign and bring this form to the seminar, or sign it at the door before training starts.",
+               "გთხოვთ, ამობეჭდოთ, ხელი მოაწეროთ და სემინარზე თან იქონიოთ, ან ვარჯიშის დაწყებამდე ადგილზე მოაწეროთ ხელი.")
+SEM_RELEASE = (
+    "To the extent permitted by the law of Georgia, I release CHIDAOBA, its organisers, the seminar instructor, its staff and the host venue from any claim for injury, illness, loss or damage arising from {who} participation in the seminar. This release does not cover harm caused intentionally or through gross negligence.",
+    "საქართველოს კანონმდებლობით დაშვებულ ფარგლებში, CHIDAOBA-ს, მის ორგანიზატორებს, სემინარის ინსტრუქტორს, პერსონალსა და მასპინძელ დარბაზს ვათავისუფლებ ნებისმიერი პრეტენზიისგან ტრავმის, ავადმყოფობის, დანაკარგის ან ზიანის გამო, რომელიც {who_ka} სემინარში მონაწილეობას უკავშირდება. ეს არ ვრცელდება განზრახ ან უხეში გაუფრთხილებლობით მიყენებულ ზიანზე.",
+)
+SEM_PHOTO = ("Photos and video are taken during the seminar for the CHIDAOBA website and social media.",
+             "სემინარის დროს CHIDAOBA-ს ვებგვერდისა და სოციალური ქსელებისთვის ფოტო და ვიდეო გადაიღება.")
+SEM_WAIVERS = {
+  "sem-adult": {
+    "slug": "sem-adult", "fields": SEM_FIELDS, "contact": SEM_CONTACT,
+    "title": ("Seminar waiver and release", "სემინარის თანხმობა და პასუხისმგებლობის მოხსნა"),
+    "short": ("Adult seminar waiver", "ზრდასრულის ფორმა"),
+    "for": ("For participants aged 18 and over.", "18 წლის და უფროსი ასაკის მონაწილეებისთვის."),
+    "sections": [
+      ("Participant", "მონაწილე", [("f", [("Full name", "სახელი და გვარი"), ("Date of birth", "დაბადების თარიღი"), ("Phone", "ტელეფონი"),
+                                          ("Club or academy", "კლუბი ან აკადემია"), ("Emergency contact: name, phone", "საგანგებო კონტაქტი: სახელი, ტელეფონი")])]),
+      ("Health", "ჯანმრთელობა", [
+        ("p", ("I confirm that I am in good health and fit to train. I have listed below any medical condition, injury, allergy or medication the instructor should know about.",
+               "ვადასტურებ, რომ ჯანმრთელი ვარ და ვარჯიშისთვის მზად ვარ. ქვემოთ ჩამოვწერე ყველა სამედიცინო მდგომარეობა, ტრავმა, ალერგია ან მედიკამენტი, რომლის შესახებაც ინსტრუქტორმა უნდა იცოდეს.")),
+        ("f", [("Medical conditions and past injuries", "სამედიცინო მდგომარეობა და წარსული ტრავმები"), ("Allergies and medication", "ალერგია და მედიკამენტები")])]),
+      ("Risks of training", "ვარჯიშის რისკები", [("p", COMMON_RISK[0])]),
+      ("My responsibility", "ჩემი პასუხისმგებლობა", [("ul", [
+        ("I take part of my own free will and I accept the risks described above.", "მონაწილეობას ჩემი ნებით ვიღებ და ზემოთ აღწერილ რისკებს ვიღებ."),
+        ("I will follow the instructions of the instructor and the organisers, train at a level that is safe for me and my partners, and tap or stop when needed.",
+         "შევასრულებ ინსტრუქტორისა და ორგანიზატორების მითითებებს, ვივარჯიშებ ჩემთვის და პარტნიორებისთვის უსაფრთხო დონეზე და საჭიროებისას დავნებდები ან შევჩერდები."),
+        ("I will stop training and tell the instructor if I feel unwell or am injured.", "თუ ცუდად ვიგრძნობ თავს ან ტრავმას მივიღებ, ვარჯიშს შევწყვეტ და ინსტრუქტორს ვაცნობებ."),
+        ("I will not train under the influence of alcohol or drugs.", "არ ვივარჯიშებ ალკოჰოლის ან ნარკოტიკის ზემოქმედების ქვეშ."),
+        ("I will keep good hygiene: clean training clothes, short nails, and no training with skin infections or open wounds.",
+         "დავიცავ ჰიგიენას: სუფთა სავარჯიშო ტანსაცმელი, მოკლე ფრჩხილები, და არ ვივარჯიშებ კანის ინფექციით ან ღია ჭრილობით."),
+        ("I am responsible for my own medical insurance.", "საკუთარ სამედიცინო დაზღვევაზე პასუხისმგებელი მე ვარ."),
+        ("CHIDAOBA and the host venue are not responsible for loss of or damage to my personal belongings.", "CHIDAOBA და მასპინძელი დარბაზი არ არიან პასუხისმგებელი ჩემი პირადი ნივთების დაკარგვაზე ან დაზიანებაზე.")])]),
+      ("Release of liability", "პასუხისმგებლობის მოხსნა", [("p", (SEM_RELEASE[0].format(who="my"), SEM_RELEASE[1].format(who_ka="ჩემს")))]),
+      ("Medical treatment", "სამედიცინო დახმარება", [("p", (
+        "If I am injured or fall ill, I allow the organisers to give first aid, call emergency services and arrange transport to a doctor or hospital. Any medical costs are my responsibility or that of my insurance.",
+        "ტრავმის ან ავადმყოფობის შემთხვევაში, ორგანიზატორებს ვაძლევ უფლებას, აღმომიჩინონ პირველადი დახმარება, გამოიძახონ სასწრაფო და მოაწყონ ტრანსპორტირება ექიმთან ან საავადმყოფოში. სამედიცინო ხარჯები ჩემი ან ჩემი დაზღვევის პასუხისმგებლობაა."))]),
+      ("Photos and video", "ფოტო და ვიდეო", [("p", SEM_PHOTO), ("tick", [("I agree to appear in them", "თანახმა ვარ, მათში გამოვჩნდე"), ("I do not agree", "არ ვარ თანახმა")])]),
+      ("Declaration", "განცხადება", [
+        ("p", ("I am 18 or older. I have read and understood this waiver, I have had the chance to ask questions, and I sign it voluntarily.",
+               "18 წლის ან უფროსი ვარ. წავიკითხე და გავიგე ეს ფორმა, მქონდა შესაძლებლობა, კითხვები დამესვა, და ხელს ნებაყოფლობით ვაწერ.")),
+        ("f", [("Signature", "ხელმოწერა"), ("Full name", "სახელი და გვარი"), ("Date", "თარიღი")])]),
+    ],
+  },
+  "sem-minor": {
+    "slug": "sem-minor", "fields": SEM_FIELDS, "contact": SEM_CONTACT,
+    "title": ("Parent or guardian consent for a seminar", "მშობლის ან მეურვის თანხმობა სემინარისთვის"),
+    "short": ("Under 18 seminar waiver", "18 წლამდე ფორმა"),
+    "for": ("For participants under 18. A parent or legal guardian completes and signs it.", "18 წლამდე მონაწილეებისთვის. ავსებს და ხელს აწერს მშობელი ან კანონიერი მეურვე."),
+    "sections": [
+      ("Child", "ბავშვი", [("f", [("Full name", "სახელი და გვარი"), ("Date of birth", "დაბადების თარიღი"), ("Age", "ასაკი"), ("Club or academy", "კლუბი ან აკადემია")])]),
+      ("Parent or guardian", "მშობელი ან მეურვე", [("f", [("Full name", "სახელი და გვარი"), ("Relationship to the child", "კავშირი ბავშვთან"),
+                                                          ("Phone", "ტელეფონი"), ("Email", "ელფოსტა")])]),
+      ("Health", "ჯანმრთელობა", [
+        ("p", ("I confirm that my child is in good health and fit to train. I have listed below everything the instructor needs to know.",
+               "ვადასტურებ, რომ ჩემი შვილი ჯანმრთელია და ვარჯიშისთვის მზად არის. ქვემოთ ჩამოვწერე ყველაფერი, რაც ინსტრუქტორმა უნდა იცოდეს.")),
+        ("f", [("Medical conditions and past injuries", "სამედიცინო მდგომარეობა და წარსული ტრავმები"), ("Allergies and medication", "ალერგია და მედიკამენტები")])]),
+      ("Permission to take part", "მონაწილეობის ნებართვა", [
+        ("p", ("I give permission for my child to take part in the seminar named above, including training in Brazilian jiu-jitsu, grappling, wrestling or judo.",
+               "ჩემს შვილს ვაძლევ ნებართვას, მონაწილეობა მიიღოს ზემოთ დასახელებულ სემინარში, მათ შორის ბრაზილიური ჯიუ-ჯიტსუს, გრეპლინგის, ჭიდაობის ან ძიუდოს ვარჯიშში.")),
+        ("p", COMMON_RISK[0])]),
+      ("Bringing and collecting the child", "ბავშვის მოყვანა და წაყვანა", [
+        ("p", ("The seminar is a training session, not childcare. I or the adult named below will bring my child, stay reachable by phone during the seminar and collect my child at the end. The organisers may stop my child from training if they think it is not safe.",
+               "სემინარი ვარჯიშია და არა ბავშვზე ზრუნვის სერვისი. მე ან ქვემოთ დასახელებული ზრდასრული მოვიყვან ჩემს შვილს, სემინარის განმავლობაში ტელეფონით ხელმისაწვდომი ვიქნები და ბოლოს წავიყვან. ორგანიზატორებს შეუძლიათ, ჩემს შვილს ვარჯიში შეუწყვიტონ, თუ ჩათვლიან, რომ ეს უსაფრთხო არ არის.")),
+        ("f", [("Adult who brings and collects the child: name, phone", "ზრდასრული, რომელიც ბავშვს მოიყვანს და წაიყვანს: სახელი, ტელეფონი")])]),
+      ("Medical treatment", "სამედიცინო დახმარება", [("p", (
+        "If my child is injured or falls ill, I allow the organisers to give first aid, call emergency services and take my child to a doctor or hospital. If I cannot be reached in time, I allow the doctors to give the treatment they consider urgent and necessary. The organisers will contact me as soon as possible. Medical costs are my responsibility or that of my child's insurance.",
+        "თუ ჩემი შვილი ტრავმას მიიღებს ან ავად გახდება, ორგანიზატორებს ვაძლევ უფლებას, აღმოუჩინონ პირველადი დახმარება, გამოიძახონ სასწრაფო და წაიყვანონ ექიმთან ან საავადმყოფოში. თუ დროულად ვერ დამიკავშირდებიან, ექიმებს ვაძლევ უფლებას, ჩაატარონ ის მკურნალობა, რომელსაც სასწრაფოდ აუცილებლად მიიჩნევენ. ორგანიზატორები რაც შეიძლება მალე დამიკავშირდებიან. სამედიცინო ხარჯები ჩემი ან ჩემი შვილის დაზღვევის პასუხისმგებლობაა."))]),
+      ("Release of liability", "პასუხისმგებლობის მოხსნა", [("p", (SEM_RELEASE[0].format(who="my child's"), SEM_RELEASE[1].format(who_ka="ჩემი შვილის")))]),
+      ("Photos and video", "ფოტო და ვიდეო", [("p", SEM_PHOTO), ("tick", [("I agree that my child may appear in them", "თანახმა ვარ, ჩემი შვილი მათში გამოჩნდეს"), ("I do not agree", "არ ვარ თანახმა")])]),
+      ("Declaration", "განცხადება", [
+        ("p", ("I am the parent or legal guardian of the child named above. I have read and understood this form and I sign it voluntarily.",
+               "ვარ ზემოთ დასახელებული ბავშვის მშობელი ან კანონიერი მეურვე. წავიკითხე და გავიგე ეს ფორმა და ხელს ნებაყოფლობით ვაწერ.")),
+        ("f", [("Signature of parent or guardian", "მშობლის ან მეურვის ხელმოწერა"), ("Full name", "სახელი და გვარი"), ("Date", "თარიღი")])]),
+    ],
+  },
+}
+ALL = {**WAIVERS, **SEM_WAIVERS}
+
+
 def pairs():
     """Every English string with its Georgian translation, for the site translator."""
     out = {}
     def add(t):
         if isinstance(t, tuple) and len(t) == 2 and isinstance(t[0], str):
             out[t[0]] = t[1]
-    for t in CAMP_FIELDS: add(t)
-    add(CONTACT)
-    for w in WAIVERS.values():
+    for t in CAMP_FIELDS + SEM_FIELDS: add(t)
+    add(CONTACT); add(SEM_CONTACT)
+    for w in ALL.values():
         add(w["title"]); add(w["short"]); add(w["for"])
         for h_en, h_ka, items in w["sections"]:
             add((h_en, h_ka))
@@ -140,7 +221,7 @@ def doc_html(w, lang="en", sample=False):
     def t(pair): return pair[L]
     def fields(fs):
         return "".join(f'<div class="wv-f"><span>{t(f)}</span><i></i></div>' for f in fs)
-    body = f'<div class="wv-camp">{fields(CAMP_FIELDS)}</div>'
+    body = f'<div class="wv-camp">{fields(w.get("fields", CAMP_FIELDS))}</div>'
     for n, (h_en, h_ka, items) in enumerate(w["sections"], 1):
         inner = ""
         for kind, val in items:
@@ -151,4 +232,4 @@ def doc_html(w, lang="en", sample=False):
         body += f'<section class="wv-s"><h2><em>{n}</em>{(h_en, h_ka)[L]}</h2>{inner}</section>'
     return (f'<article class="wv-doc" id="wv-{w["slug"]}"><header class="wv-head"><div class="wv-brand">CHIDAOBA</div>'
             f'<h1>{t(w["title"])}</h1><p class="wv-for">{t(w["for"])}</p></header>{body}'
-            f'<footer class="wv-foot"><p>{t(CONTACT)}</p><p>CHIDAOBA · chidaoba.com · chidaobaculture@gmail.com · +995 595 606 670</p></footer></article>')
+            f'<footer class="wv-foot"><p>{t(w.get("contact", CONTACT))}</p><p>CHIDAOBA · chidaoba.com · chidaobaculture@gmail.com · +995 595 606 670</p></footer></article>')
