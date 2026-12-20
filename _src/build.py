@@ -62,7 +62,7 @@ BAG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 SITE = "https://chidaoba.com"
 
 def og_img(path):
-    k = {"/": "home.png", "/camps/": "camps.jpg", "/camps/camp/": "camps.jpg", "/camps/spring-2027/": "spring.jpg", "/camps/bakuriani-winter-2027/": "bakuriani.jpg",
+    k = {"/": "home.png", "/camps/": "camps.jpg", "/camps/camp/": "camps.jpg", "/camps/spring-2027/": "spring.jpg", "/camps/bakuriani-winter-2027/": "bakuriani.jpg", "/seminars/andre-galvao-tbilisi/": "galvao.jpg",
          "/camps/bjj-grappling-georgia/": "camps.jpg", "/camps/wrestling-georgia/": "camps.jpg", "/camps/judo-georgia/": "camps.jpg", "/camps/venue/": "camps.jpg",
          "/shop/": "shop.png", "/culture/": "culture.png", "/georgia/": "georgia.png", "/seminars/": "seminars.jpg", "/partners/": "partners.jpg", "/contact/": "contact.jpg"}.get(path)
     return f"og-{k}" if k else "og.png"
@@ -78,10 +78,12 @@ def org_ld():
 
 def supa_hint(path):
     # pages that read camps or products: open the connection to the database early, and start the venue cover at once
-    if path not in ("/", "/camps/", "/camps/camp/", "/camps/spring-2027/", "/camps/bakuriani-winter-2027/", "/camps/venue/", "/shop/"): return ""
+    if path not in ("/", "/camps/", "/camps/camp/", "/camps/spring-2027/", "/camps/bakuriani-winter-2027/", "/seminars/andre-galvao-tbilisi/", "/camps/venue/", "/shop/"): return ""
     out = '<link rel="preconnect" href="https://tptxyvslbdkyypkmemig.supabase.co" crossorigin>\n'
     if path in ("/camps/spring-2027/", "/camps/venue/"):
         out += '<link rel="preload" as="image" href="/assets/venues/mulakhi/summer-pitch.webp" fetchpriority="high">\n'
+    if path == "/seminars/andre-galvao-tbilisi/":
+        out += '<link rel="preload" as="image" href="/assets/img/seminars/galvao-2026/cover.jpg" fetchpriority="high">\n'
     if path == "/camps/bakuriani-winter-2027/":
         out += '<link rel="preload" as="image" href="/assets/img/camps/bakuriani/eurika-hotel-snow.jpg" fetchpriority="high">\n'
     return out
@@ -212,14 +214,14 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "158"
+ASSET_V = "159"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
 # Google Search Console: paste the code from the "HTML tag" method between the quotes (it is not a secret).
 GOOGLE_VERIFY = ""
 GOOGLE_TAG = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
-EXTRA_JS = {"/seminars/": ["config", "venues", "data", "camps"], "/": ["config", "venues", "data", "camps"], "/camps/": ["config", "venues", "data", "camps"], "/camps/camp/": ["config", "venues", "catalog", "data", "camps"], "/camps/spring-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/bakuriani-winter-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/venue/": ["config", "venues", "data", "camps"], "/camps/bjj-grappling-georgia/": ["config", "venues", "data", "camps"], "/camps/wrestling-georgia/": ["config", "venues", "data", "camps"], "/camps/judo-georgia/": ["config", "venues", "data", "camps"], "/admin/": ["config", "venues", "catalog", "data", "admin"], "/shop/": ["config", "catalog", "shop"]}
+EXTRA_JS = {"/seminars/": ["config", "venues", "data", "camps"], "/": ["config", "venues", "data", "camps"], "/camps/": ["config", "venues", "data", "camps"], "/camps/camp/": ["config", "venues", "catalog", "data", "camps"], "/camps/spring-2027/": ["config", "venues", "catalog", "data", "camps"], "/camps/bakuriani-winter-2027/": ["config", "venues", "catalog", "data", "camps"], "/seminars/andre-galvao-tbilisi/": ["config", "venues", "catalog", "data", "camps"], "/camps/venue/": ["config", "venues", "data", "camps"], "/camps/bjj-grappling-georgia/": ["config", "venues", "data", "camps"], "/camps/wrestling-georgia/": ["config", "venues", "data", "camps"], "/camps/judo-georgia/": ["config", "venues", "data", "camps"], "/admin/": ["config", "venues", "catalog", "data", "admin"], "/shop/": ["config", "catalog", "shop"]}
 
 def page(path, title, desc, main):
     names = EXTRA_JS.get(path, [])
@@ -702,7 +704,7 @@ def _camps():
         return json.load(open(p, encoding="utf-8"))
     except Exception:
         return []
-CAMP_URLS = {"bjj-grappling-spring-2027": "/camps/spring-2027/", "bakuriani-winter-2027": "/camps/bakuriani-winter-2027/"}
+CAMP_URLS = {"bjj-grappling-spring-2027": "/camps/spring-2027/", "bakuriani-winter-2027": "/camps/bakuriani-winter-2027/", "andre-galvao-seminar-tbilisi": "/seminars/andre-galvao-tbilisi/"}
 MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
           "ka": ["იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი", "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი"]}
 SL = {"en": {"all": "All camps", "dates": "Dates", "where": "Where", "level": "Level", "soon": "Dates coming soon", "inc": "Included", "exc": "Not included",
@@ -744,7 +746,8 @@ def camp_static(slug, lang):
     facts = f'<div class="facts-row"><div class="fact"><span class="label">{L["dates"]}</span><b>{_e(_dates(c, lang))}</b></div>' + \
             (f'<div class="fact"><span class="label">{L["where"]}</span><b>{_e(where)}</b></div>' if where else "") + \
             (f'<div class="fact"><span class="label">{L["level"]}</span><b>{_e(c.get("level"))}</b></div>' if c.get("level") else "") + "</div>"
-    out = f'<section class="camp-hero dark"><div class="wrap"><a class="back label muted" href="{"/ka" if lang == "ka" else ""}/camps/">← {L["all"]}</a><h1 class="display h-lg">{_e(c.get("title"))}</h1>{facts}</div></section>'
+    sem = (c.get("kind") or "camp") == "seminar"
+    out = f'<section class="camp-hero dark"><div class="wrap"><a class="back label muted" href="{"/ka" if lang == "ka" else ""}/{"seminars" if sem else "camps"}/">← {"All seminars" if sem and lang == "en" else L["all"]}</a><h1 class="display h-lg">{_e(c.get("title"))}</h1>{facts}</div></section>'
     body = ""
     if c.get("summary"): body += f'<p class="lead">{_e(c["summary"])}</p>'
     if c.get("description"): body += "".join(f"<p>{_e(p)}</p>" for p in str(c["description"]).split("\n") if p.strip())
@@ -763,6 +766,11 @@ def camp_static(slug, lang):
               "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
               "location": {"@type": "Place", "name": c.get("venue") or where, "address": where}, "description": c.get("summary") or "",
               "organizer": {"@type": "Organization", "name": "CHIDAOBA", "url": SITE}, "url": SITE + _url(c, lang)}
+        if c.get("cover_url"): ev["image"] = [c["cover_url"]]
+        pr = [p.get("price") for p in (c.get("packages") or []) if p.get("price") is not None]
+        if pr: ev["offers"] = {"@type": "Offer", "price": min(pr), "priceCurrency": c.get("currency") or "EUR", "availability": "https://schema.org/InStock", "url": SITE + _url(c, lang)}
+        co = [k.get("name") for k in (c.get("coaches") or []) if k.get("name")]
+        if co: ev["performer"] = [{"@type": "Person", "name": n} for n in co]
         out += '<script type="application/ld+json">' + json.dumps(ev, ensure_ascii=False) + "</script>"
     return out
 def camps_static_list(lang, disc=None, kind="camp"):
@@ -1630,6 +1638,9 @@ PAGES = [
     ("/camps/bakuriani-winter-2027/", "camps/bakuriani-winter-2027/index.html", "BJJ Winter Camp in Bakuriani, 19 to 24 January 2027 | CHIDAOBA",
      "Six-day Brazilian jiu-jitsu winter camp in Bakuriani, Georgia, run by Black Eagle BJJ. For kids from 7, teenagers and adults. Three sessions and three meals a day, 900 GEL.",
      lambda: '<script>window.CHD_CAMP_SLUG="bakuriani-winter-2027"</script>' + camp_detail()),
+    ("/seminars/andre-galvao-tbilisi/", "seminars/andre-galvao-tbilisi/index.html", "Andre Galvão No-Gi Seminar in Tbilisi, 26 December 2026 | CHIDAOBA",
+     "Two-hour no-gi seminar with Andre Galvão, 6x ADCC and 6x IBJJF world champion, at Grapple Street, Tbilisi. Saturday 26 December 2026, 9:00 to 11:00 AM. All levels, 100 USD.",
+     lambda: '<script>window.CHD_CAMP_SLUG="andre-galvao-seminar-tbilisi"</script>' + camp_detail()),
     ("/camps/bjj-grappling-georgia/", "camps/bjj-grappling-georgia/index.html", SPORT_PAGES["bjj"]["title"], SPORT_PAGES["bjj"]["desc"], lambda: sport_page("bjj")),
     ("/camps/wrestling-georgia/", "camps/wrestling-georgia/index.html", SPORT_PAGES["wrestling"]["title"], SPORT_PAGES["wrestling"]["desc"], lambda: sport_page("wrestling")),
     ("/camps/judo-georgia/", "camps/judo-georgia/index.html", SPORT_PAGES["judo"]["title"], SPORT_PAGES["judo"]["desc"], lambda: sport_page("judo")),

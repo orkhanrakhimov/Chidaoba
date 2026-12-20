@@ -18,7 +18,7 @@
   // On the Georgian site, use the Georgian text the admin entered (falls back to English).
   var KA = document.documentElement.lang === 'ka';
   // camps with a short address of their own (and their own link preview)
-  var NICE = { 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/' };
+  var NICE = { 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/', 'andre-galvao-seminar-tbilisi': '/seminars/andre-galvao-tbilisi/' };
   function campUrl(s) { return NICE[s] || '/camps/camp/?c=' + encodeURIComponent(s); }
   // an old link such as /camps/camp/?c=bakuriani-winter-2027 goes to the camp's own page
   (function () {
