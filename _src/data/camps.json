@@ -49,6 +49,7 @@
    }
   ],
   "country": "Georgia",
+  "cover_pos": "68% 20%",
   "cover_url": "https://chidaoba.com/assets/img/seminars/galvao-2026/cover.jpg",
   "currency": "USD",
   "dates_note": null,
@@ -142,7 +143,7 @@
      {
       "note": "Grapple Street, Tbilisi.",
       "note_ka": "Grapple Street, თბილისი.",
-      "time": "09:00-11:00",
+      "time": "9:00-11:00 AM",
       "title": "No-gi seminar with Andre Galvão",
       "title_ka": "No-gi სემინარი ანდრე გალვაოსთან"
      }
@@ -239,6 +240,7 @@
    }
   ],
   "country": "Georgia",
+  "cover_pos": null,
   "cover_url": "https://chidaoba.com/assets/img/camps/bakuriani/eurika-hotel-snow.jpg",
   "currency": "GEL",
   "dates_note": null,
@@ -529,6 +531,7 @@
   "city": "Mulakhi, Svaneti",
   "coaches": [],
   "country": "Georgia",
+  "cover_pos": null,
   "cover_url": null,
   "currency": "EUR",
   "dates_note": "Spring 2027",
