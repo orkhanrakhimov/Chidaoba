@@ -64,7 +64,7 @@ SITE = "https://chidaoba.com"
 def og_img(path):
     k = {"/": "home.png", "/camps/": "camps.jpg", "/camps/camp/": "camps.jpg", "/camps/spring-2027/": "spring.jpg", "/camps/bakuriani-winter-2027/": "bakuriani.jpg", "/seminars/andre-galvao-tbilisi/": "galvao.jpg",
          "/camps/bjj-grappling-georgia/": "camps.jpg", "/camps/wrestling-georgia/": "camps.jpg", "/camps/judo-georgia/": "camps.jpg", "/camps/venue/": "camps.jpg",
-         "/shop/": "shop.png", "/culture/": "culture.png", "/georgia/": "georgia.png", "/seminars/": "seminars.jpg", "/partners/": "partners.jpg", "/contact/": "contact.jpg"}.get(path)
+         "/shop/": "shop.png", "/culture/": "culture.png", "/georgia/": "georgia.png", "/seminars/": "seminars-2.jpg", "/partners/": "partners.jpg", "/contact/": "contact.jpg"}.get(path)
     return f"og-{k}" if k else "og.png"
 
 def org_ld():
