@@ -2586,3 +2586,24 @@ html.lb-open,html.lb-open body{overflow:hidden;overscroll-behavior:none}
 .ring-t,.pg-draw,.hero-draw{will-change:transform}
 .ring.paused .ring-t{animation-play-state:paused}
 .ring-t{backface-visibility:hidden}
+/* seminar: featured coach */
+.co-feat{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:center;background:#0A0A0A;color:#fff;border-radius:22px;padding:22px}
+.co-feat+.co-feat{margin-top:12px}
+.co-feat img{width:200px;height:200px;object-fit:cover;object-position:50% 15%;border-radius:16px;display:block}
+.cf-name{display:block;font-size:clamp(26px,2.6vw,36px);font-weight:800;text-transform:uppercase;font-variation-settings:'wdth' 120;line-height:1;letter-spacing:-.01em}
+.cf-role{display:block;margin:10px 0 16px;color:rgba(255,255,255,.7);font-size:16px}
+.cf-titles{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.cf-titles li{font-weight:700;font-size:18px;display:flex;align-items:center;gap:12px}
+.cf-titles li::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.cf-bio{margin:16px 0 0;color:rgba(255,255,255,.75);font-size:16px;line-height:1.5}
+@media (max-width:600px){.co-feat{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:16px;align-items:start}.co-feat img{width:104px;height:104px;border-radius:12px}.cf-name{font-size:22px}.cf-role{margin:6px 0 12px}.cf-titles li{font-size:15px;gap:9px}.cf-bio{grid-column:1/-1;font-size:15px}}
+.timeline time{white-space:nowrap}
+/* seminars list: a compact card, not a poster-sized one */
+.sem-sec .camp-card .cc-img img{object-position:50% 25%}
+@media (min-width:900px){
+  .sem-sec .camp-list>.camp-card:only-child{grid-template-columns:minmax(0,380px) minmax(0,1fr);max-width:980px}
+  .sem-sec .camp-list>.camp-card:only-child .cc-img{position:relative;height:auto;min-height:280px}
+  .sem-sec .camp-list>.camp-card:only-child .cc-img img{position:absolute;inset:0}
+  .sem-sec .camp-list>.camp-card:only-child .cc-body{padding:clamp(24px,2.6vw,36px)}
+}
+.day-line time .t-to{display:block;font-weight:500;color:#777;font-size:.86em;margin-top:2px}

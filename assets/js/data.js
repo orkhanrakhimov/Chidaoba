@@ -23,9 +23,11 @@
   };
 
   // ---------------- helpers ----------------
-  function money(n, cur) {
-    try { return new Intl.NumberFormat(LOC, { style: 'currency', currency: cur || 'EUR', maximumFractionDigits: (Math.round(n) === +n ? 0 : 2) }).format(+n || 0); }
-    catch (e) { return (cur || '') + ' ' + n; }
+  function money(n, cur) {   // $100, €100, 100 ₾
+    cur = cur || 'EUR'; var v = +n || 0, whole = Math.round(v) === v;
+    var s = v.toLocaleString(LOC, { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
+    if (cur === 'GEL') return s + ' ₾';
+    return ({ USD: '$', EUR: '€' })[cur] ? ({ USD: '$', EUR: '€' })[cur] + s : cur + ' ' + s;
   }
   function d(s) { return s ? new Date(s + 'T00:00:00') : null; }
   function dateRange(a, b) {
