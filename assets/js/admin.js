@@ -124,7 +124,7 @@
         '<td><span class="pill-s s-' + c.status + '">' + STATUS[c.status] + '</span></td>' +
         '<td data-l="Signed up"><b>' + s.people + (c.capacity ? ' / ' + c.capacity : '') + '</b>' + (c.capacity ? '<i class="bar"><b style="width:' + pct + '%"></b></i>' : '') + (s.wl ? '<span class="sub">+' + s.wl + ' waitlist</span>' : '') + '</td>' +
         '<td data-l="Value">' + money(s.booked, c.currency) + '</td><td data-l="Paid">' + money(s.received, c.currency) + (s.unpaid ? '<span class="sub warn">' + s.unpaid + ' new request' + (s.unpaid > 1 ? 's' : '') + '</span>' : '') + '</td>' +
-        '<td class="act"><a href="#regs/' + c.id + '">Requests</a><a href="#edit/' + c.id + '">Edit</a>' + (c.status !== 'draft' ? '<a href="' + ({ 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/', 'andre-galvao-seminar-tbilisi': '/seminars/andre-galvao-tbilisi/' }[c.slug] || '/camps/camp/?c=' + encodeURIComponent(c.slug)) + '" target="_blank">View ↗</a>' : '') + '</td></tr>';
+        '<td class="act"><a href="#regs/' + c.id + '">Requests</a><a href="#edit/' + c.id + '">Edit</a>' + (c.status !== 'draft' ? '<a href="' + ((window.CHD_URLS || {})[c.slug] || '/camps/camp/?c=' + encodeURIComponent(c.slug)) + '" target="_blank">View ↗</a>' : '') + '</td></tr>';
     };
     var isSemC = function (c) { return c.kind === 'seminar'; };
     var table = function (list, head) { return list.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + head + '</th><th>Status</th><th>Signed up</th><th>Value</th><th>Paid</th><th></th></tr></thead><tbody>' + list.map(row).join('') + '</tbody></table></div>' : ''; };
@@ -258,9 +258,9 @@
     var INT = { '': 'Not set', '1': '1 · Light', '2': '2 · Moderate', '3': '3 · Hard', '4': '4 · Very hard', '5': '5 · Competition level' };
     var s = id ? statsFor(c) : null;
     app.innerHTML = shell('<form id="ef" class="adm-edit' + (kaOn ? ' show-ka' : '') + '" novalidate>' +
-      '<div class="adm-top"><div><a class="sub" href="#dash">← Camps</a><h1 class="display h-md">' + (id ? e(c.title) : 'New camp') + '<span class="dot">.</span></h1>' +
+      '<div class="adm-top"><div><a class="sub" href="#dash">← Camps &amp; seminars</a><h1 class="display h-md">' + (id ? e(c.title) : 'New camp or seminar') + '<span class="dot">.</span></h1>' +
       (s ? '<span class="sub">' + s.people + (c.capacity ? '/' + c.capacity : '') + ' booked · ' + s.wl + ' waitlist · ' + money(s.received, c.currency) + ' received</span>' : '') + '</div>' +
-      '<div class="row-btns">' + (id ? '<button type="button" class="btn btn-ghost" id="dup">Duplicate</button>' : '') + '<button class="btn btn-primary" type="submit">Save camp</button></div></div>' +
+      '<div class="row-btns">' + (id ? '<button type="button" class="btn btn-ghost" id="dup">Duplicate</button>' : '') + '<button class="btn btn-primary" type="submit">Save</button></div></div>' +
       '<label class="ka-toggle"><input type="checkbox" id="ka-on"' + (kaOn ? ' checked' : '') + '> Show Georgian fields <span>ქართული ვერსია</span></label>' +
 
       sec('Basics', '<div class="g2">' + inp('title', 'Title', c.title, 'text', ' required') + inp('slug', 'Web address (auto)', c.slug, 'text', ' pattern="[a-z0-9-]{3,80}"') +
@@ -268,7 +268,7 @@
         inp('start_date', 'Start date', c.start_date, 'date') + inp('end_date', 'End date', c.end_date, 'date') +
         inp('dates_note', 'Dates text until exact dates are set (e.g. Spring 2027)', c.dates_note || '') +
         inp('city', 'City', c.city) + inp('country', 'Country', c.country) + inp('venue', 'Venue', c.venue) + inp('level', 'Level', c.level) +
-        '<label class="chk"><input type="checkbox" name="featured"' + (c.featured ? ' checked' : '') + '> Feature this camp</label></div>' +
+        '<label class="chk"><input type="checkbox" name="featured"' + (c.featured ? ' checked' : '') + '> Feature it on the site</label></div>' +
         '<div class="g2 ka-g">' + kaInp('title', 'Title', K.title) + kaInp('level', 'Level', K.level) + kaInp('dates_note', 'Dates text', K.dates_note) + kaInp('city', 'City', K.city) + kaInp('country', 'Country', K.country) + kaInp('venue', 'Venue', K.venue) + '</div>' +
         area('summary', 'Card summary (1–2 sentences)', c.summary) + kaInp('summary', 'Card summary', K.summary, true) +
         area('description', 'Full description (blank line = new paragraph)', c.description) + kaInp('description', 'Full description', K.description, true)) +
@@ -279,10 +279,11 @@
         '<label class="chk"><input type="checkbox" name="show_urgency"' + (c.show_urgency === false ? '' : ' checked') + '> Show “Early-bird ends in X days” and “Only X spots left”</label>') +
 
       sec('Photos & location', photosHtml(c) +
+        '<div class="g2">' + sel('cover_pos', 'Cover photo: which part stays in view', c.cover_pos || '', (function () { var o = { '': 'Middle', '50% 20%': 'Top (keeps faces in view)', '50% 80%': 'Bottom', '25% 35%': 'Left', '75% 35%': 'Right' }; if (c.cover_pos && !o[c.cover_pos]) o[c.cover_pos] = 'Custom (' + c.cover_pos + ')'; return o; })()) + '</div>' +
         '<div class="g2">' + sel('venue_key', 'Venue', c.venue_key || '', venueOpts()) + inp('address', 'Address (for the map)', c.address) + kaInp('address', 'Address', K.address) +
-        inp('map_url', 'Google Maps link (optional)', c.map_url, 'url', ' placeholder="https://maps.app.goo.gl/…"') + '</div>' +
+        inp('map_url', 'Map link: Google Maps or Apple Maps (optional)', c.map_url, 'url', ' placeholder="https://maps.app.goo.gl/…"') + '</div>' +
         area('venue_info', 'Venue notes (extra details for this camp)', c.venue_info, 'Rooms, transfers…') + kaInp('venue_info', 'Venue notes', K.venue_info, true) +
-        '<p class="note">Choosing a venue adds its photos, facilities, meals and map to the camp page. Your own photos above appear first.</p>') +
+        '<p class="note">Choosing a venue adds its photos, facilities, meals and map to a camp page. Seminars show a short location row with the first photo. Your own photos above appear first.</p>') +
 
       sec('Spots & pricing', '<div class="g3">' + inp('capacity', 'Capacity (people)', c.capacity, 'number', ' min="1"') +
         sel('currency', 'Currency', c.currency, { EUR: 'EUR €', GEL: 'GEL ₾', USD: 'USD $' }) +
@@ -298,10 +299,10 @@
         '<h3 class="sub-h">FAQ</h3>' + rep('faq', c.faq || [], F.faq, 'Add question +')) +
 
       sec('Coaches', rep('coaches', c.coaches || [], F.coaches, 'Add coach +')) +
-      sec('What to bring', '<p class="note">Link an item to a shop product and the camp page shows “Get it in our shop”.</p>' + rep('bring', c.bring || [], F.bring, 'Add item +')) +
-      sec('Reviews', '<p class="note">Add reviews from past camps. They appear under “What people say”.</p>' + rep('reviews', c.reviews || [], F.reviews, 'Add review +')) +
+      sec('What to bring', '<p class="note">Link an item to a shop product and the page shows “Get it in our shop”.</p>' + rep('bring', c.bring || [], F.bring, 'Add item +')) +
+      sec('Reviews', '<p class="note">Add reviews from past events. They appear under “What people say”.</p>' + rep('reviews', c.reviews || [], F.reviews, 'Add review +')) +
 
-      '<div class="adm-foot"><button class="btn btn-primary" type="submit">Save camp</button>' + (id ? '<button type="button" class="btn btn-ghost danger" id="del">Delete camp</button>' : '') + '<p class="form-msg"></p></div></form>', 'dash');
+      '<div class="adm-foot"><button class="btn btn-primary" type="submit">Save</button>' + (id ? '<button type="button" class="btn btn-ghost danger" id="del">Delete</button>' : '') + '<p class="form-msg"></p></div></form>', 'dash');
 
     var form = $('#ef');
     setDirty(false); lastHash = location.hash; autoGrow(form);
@@ -409,7 +410,7 @@
     var o = { id: c.id };
     ['title', 'slug', 'kind', 'discipline', 'status', 'city', 'country', 'venue', 'level', 'summary', 'description', 'currency', 'address', 'map_url', 'venue_info'].forEach(function (k) { o[k] = E[k].value.trim(); });
     o.dates_note = E.dates_note.value.trim() || null;
-    o.venue_key = E.venue_key.value || null; o.cover_url = c.cover_url || null; o.gallery = c.gallery || [];
+    o.venue_key = E.venue_key.value || null; o.cover_pos = E.cover_pos.value || null; o.cover_url = c.cover_url || null; o.gallery = c.gallery || [];
     ['start_date', 'end_date', 'early_bird_deadline', 'registration_deadline'].forEach(function (k) { o[k] = E[k].value || null; });
     o.capacity = num(E.capacity.value); o.deposit_pct = 0;
     o.group_min = num(E.group_min.value); o.group_discount_pct = num(E.group_discount_pct.value) || 0; o.featured = E.featured.checked;
@@ -453,7 +454,7 @@
     if (errs.length) { msg.className = 'form-msg err'; msg.textContent = errs.join(' '); toast(errs[0], true); return; }
     msg.className = 'form-msg'; msg.textContent = 'Saving…';
     H.api.saveCamp(o).then(function (saved) {
-      setDirty(false); toast('Camp saved'); return load().then(function () { location.hash = 'edit/' + saved.id; route(); });
+      setDirty(false); toast(o.status === 'published' ? 'Saved. It is live now; its own web address and link preview follow within 2 hours.' : 'Saved'); return load().then(function () { location.hash = 'edit/' + saved.id; route(); });
     }).catch(function (err) {
       var m = /duplicate|unique/i.test(err.message) ? 'That web address is already used by another camp.' : err.message;
       msg.className = 'form-msg err'; msg.textContent = m; toast(m, true);

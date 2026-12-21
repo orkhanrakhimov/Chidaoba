@@ -18,7 +18,8 @@
   // On the Georgian site, use the Georgian text the admin entered (falls back to English).
   var KA = document.documentElement.lang === 'ka';
   // camps with a short address of their own (and their own link preview)
-  var NICE = { 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/', 'andre-galvao-seminar-tbilisi': '/seminars/andre-galvao-tbilisi/' };
+  // every event's own address, written into the page when the site is built (new events get one on the next rebuild)
+  var NICE = window.CHD_URLS || { 'bjj-grappling-spring-2027': '/camps/spring-2027/', 'bakuriani-winter-2027': '/camps/bakuriani-winter-2027/', 'andre-galvao-seminar-tbilisi': '/seminars/andre-galvao-tbilisi/' };
   function campUrl(s) { return NICE[s] || '/camps/camp/?c=' + encodeURIComponent(s); }
   // an old link such as /camps/camp/?c=bakuriani-winter-2027 goes to the camp's own page
   (function () {
@@ -200,9 +201,9 @@
   function coachFeature(k) {
     var t = coachTitles(k);
     return '<div class="co-feat">' + (k.photo ? '<img src="' + e(k.photo) + '" alt="' + e(k.name) + '" loading="lazy">' : '') +
-      '<div><b class="cf-name">' + e(k.name) + '</b>' + (k.role ? '<span class="cf-role">' + e(k.role) + '</span>' : '') +
-      (t.length ? '<ul class="cf-titles">' + t.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' : '') +
-      (k.bio ? '<p class="cf-bio">' + e(k.bio) + '</p>' : '') + '</div></div>';
+      '<div class="cf-head"><b class="cf-name">' + e(k.name) + '</b>' + (k.role ? '<span class="cf-role">' + e(k.role) + '</span>' : '') + '</div>' +
+      (t.length || k.bio ? '<div class="cf-more">' + (t.length ? '<ul class="cf-titles">' + t.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (k.bio ? '<p class="cf-bio">' + e(k.bio) + '</p>' : '') + '</div>' : '') + '</div>';
   }
   function coachCard(k, i) {
     return '<button type="button" class="co-card" data-co="' + i + '">' +
@@ -348,7 +349,7 @@
     if (c.summary) html += '<p class="lead">' + e(c.summary) + '</p>';
     if (c.description) html += '<div class="prose camp-desc">' + paras(c.description) + '</div>';
     var isSem = c.kind === 'seminar', coItems = (c.coaches || []).filter(function (k) { return k.name; });
-    if (isSem && coItems.length) html += block(coItems.length > 1 ? 'Your coaches' : 'Your coach', coItems.map(coachFeature).join(''));
+    if (coItems.length) html += block(coItems.length > 1 ? 'Your coaches' : 'Your coach', '<div class="co-feats' + (coItems.length > 1 ? ' many' : '') + '">' + coItems.map(coachFeature).join('') + '</div>');
     html += fitHtml(c);
     var gal = (c.gallery || []).map(function (g) { return { url: g.url, thumb: g.url, alt: g.alt || c.title }; }).concat(V ? V.gallery : []);
     if (isSem && (c.venue || c.city)) {
@@ -360,7 +361,7 @@
       html += block('Where you’ll train &amp; stay', venueHtml(V, c, gal));
       galleryData = gal;
     }
-    if ((c.packages || []).length && !(isSem && c.packages.length === 1)) {
+    if ((c.packages || []).length > 1) {
       var feats = [];
       c.packages.forEach(function (p) { (p.features || []).forEach(function (f) { if (feats.indexOf(f) < 0) feats.push(f); }); });
       var price = function (p) { var ep = early && p.early_price !== '' && p.early_price != null; return (ep ? '<s>' + H.money(p.price, c.currency) + '</s>' : '') + '<b>' + H.money(ep ? p.early_price : p.price, c.currency) + '</b>'; };
@@ -378,7 +379,7 @@
             return '<div class="pkg-row"><div><b>' + e(p.name) + '</b>' + (p.description ? '<span>' + e(p.description) + '</span>' : '') + '</div><div class="pkg-p">' + price(p) + '</div></div>';
           }).join('') + '</div>';
       html += block('Packages', body + (early ? '<p class="note">Early-bird prices until ' + e(H.dateRange(c.early_bird_deadline)) + '.</p>' : '') +
-        (c.group_min && c.group_discount_pct ? '<p class="note">Groups of ' + c.group_min + '+ save ' + c.group_discount_pct + '%.</p>' : ''));
+        (c.group_min && c.group_discount_pct ? '<p class="note">Coming as a group of ' + c.group_min + ' or more? <a href="/contact/?about=club">Contact us</a> for ' + c.group_discount_pct + '% off.</p>' : ''));
     }
     if (isSem && sched.length === 1 && c.start_date) {   // one session: a plain date card, not a timeline
       var sd = H.d(c.start_date), its = sched[0].items || [];
@@ -402,17 +403,15 @@
       html += block('What’s included', '<div class="incl"><div><h3>Included</h3><ul>' + (c.included || []).map(function (t) { return '<li class="yes"><i>✓</i>' + e(t) + '</li>'; }).join('') + '</ul></div>' +
         ((c.excluded || []).length ? '<div><h3>Not included</h3><ul>' + c.excluded.map(function (t) { return '<li><i>×</i>' + e(t) + '</li>'; }).join('') + '</ul></div>' : '') + '</div>');
     }
-    if (isSem) { /* coach shown near the top */ } else if (coItems.length) {
-      html += block('Coaches', '<div class="co-grid">' + coItems.map(coachCard).join('') + '</div>');
-    } else if (c.status !== 'completed') {
+    if (!coItems.length && c.status !== 'completed') {
       html += block('Coaches', '<div class="co-empty"><span class="co-ph co-ini" aria-hidden="true">?</span><div><b>Coaches will be announced soon</b><p>We are confirming the coaches for this camp. Their profiles will appear here.</p></div></div>');
     }
     var tailStart = html.length;   // seminars: what to bring and questions go under the booking box
     if ((c.bring || []).length) {
       var SHOP = window.CHD_SHOP || {};
-      html += block('What to bring', '<ul class="bring">' + c.bring.map(function (b) {
+      html += block('What to bring', '<ul class="bring2">' + c.bring.map(function (b) {
         var sp = b.shop && SHOP[b.shop];
-        return '<li><i aria-hidden="true"></i><span>' + e(b.item) + '</span>' + (sp ? '<a href="/shop/#' + e(b.shop) + '">Get it in our shop <span class="arr">→</span></a>' : '') + '</li>';
+        return sp ? '<li><a href="/shop/#' + e(b.shop) + '">' + e(b.item) + '<em>Shop</em></a></li>' : '<li><span>' + e(b.item) + '</span></li>';
       }).join('') + '</ul>');
     }
     if ((c.reviews || []).length) {
@@ -425,14 +424,14 @@
     if (c.status !== 'completed' && !isSem) html += block('Before you go', '<a class="prep-card prep-card-s" href="' + (KA ? '/ka' : '') + '/camps/prepare/"><div><p class="body">The waiver to sign, what to expect after you request, and what to bring.</p></div><span class="btn btn-primary">See the steps</span></a>');
     if ((c.faq || []).length) html += block('Questions', '<div class="faq">' + c.faq.map(function (f) { return '<details><summary>' + e(f.q) + '</summary><p>' + e(f.a) + '</p></details>'; }).join('') + '</div>');
     var tail = '';
-    if (isSem) { tail = html.slice(tailStart); html = html.slice(0, tailStart); }
+    tail = html.slice(tailStart); html = html.slice(0, tailStart);   // what to bring and questions sit under the booking box on phones
     html += '</div>';
 
     // booking panel
     html += '<aside class="book" id="book"><div class="book-in dark">';
     if (canBook && (c.packages || []).length) {
       html += '<h3 class="book-h">' + (st.key === 'full' ? 'Join the waitlist' : 'Request a spot') + '</h3>' +
-        '<fieldset class="b-pk"' + (isSem && c.packages.length === 1 ? ' hidden' : '') + '><legend>Package</legend>' + c.packages.map(function (p, i) {
+        '<fieldset class="b-pk"' + (c.packages.length === 1 ? ' hidden' : '') + '><legend>Package</legend>' + c.packages.map(function (p, i) {
           var ep = early && p.early_price !== '' && p.early_price != null;
           return '<label class="b-opt"><input type="radio" name="package" value="' + e(p.id) + '"' + (i === 0 ? ' checked' : '') + '>' +
             '<span><b>' + e(p.name) + '</b><em>' + H.money(ep ? p.early_price : p.price, c.currency) + (ep ? ' <s>' + H.money(p.price, c.currency) + '</s>' : '') + '</em></span></label>';
@@ -440,8 +439,8 @@
         ((c.addons || []).length ? '<fieldset class="b-ad"><legend>Add-ons</legend>' + c.addons.map(function (a) {
           return '<label class="b-chk"><input type="checkbox" name="addon" value="' + e(a.id) + '"><span>' + e(a.name) + '</span><em>+' + H.money(a.price, c.currency) + '</em></label>';
         }).join('') + '</fieldset>' : '') +
-        '<div class="b-people"' + (isSem ? ' hidden' : '') + '><span>People</span><div class="stepper"><button type="button" data-d="-1" aria-label="Fewer people">−</button><output id="b-n">1</output><button type="button" data-d="1" aria-label="More people">+</button></div></div>' +
-        (c.group_min && c.group_discount_pct ? '<p class="note">' + c.group_min + '+ people: −' + c.group_discount_pct + '% group discount</p>' : '') +
+        '<div class="b-people" hidden><span>People</span><div class="stepper"><button type="button" data-d="-1" aria-label="Fewer people">−</button><output id="b-n">1</output><button type="button" data-d="1" aria-label="More people">+</button></div></div>' +
+        (c.group_min && c.group_discount_pct ? '<p class="note">Coming as a group of ' + c.group_min + ' or more? <a href="/contact/?about=club">Contact us</a> for ' + c.group_discount_pct + '% off.</p>' : '') +
         urgency(c, s) +
         '<div class="b-sum" id="b-sum"></div>' +
         '<button class="btn btn-primary b-go" type="button" id="b-go">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + ' <span class="arr">→</span></button>' +

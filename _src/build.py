@@ -67,6 +67,10 @@ def og_img(path):
          "/shop/": "shop.png", "/culture/": "culture.png", "/georgia/": "georgia.png", "/seminars/": "seminars-2.jpg", "/partners/": "partners.jpg", "/contact/": "contact.jpg"}.get(path)
     return f"og-{k}" if k else "og.png"
 
+OG_ABS = {}   # event pages made from the data: their cover photo is the link preview
+def og_url(path):
+    return OG_ABS.get(path) or f"https://chidaoba.com/assets/img/{og_img(path)}"
+
 def org_ld():
     d = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": "https://chidaoba.com/#org", "name": "CHIDAOBA", "url": "https://chidaoba.com/",
@@ -78,10 +82,12 @@ def org_ld():
 
 def supa_hint(path):
     # pages that read camps or products: open the connection to the database early, and start the venue cover at once
-    if path not in ("/", "/camps/", "/camps/camp/", "/camps/spring-2027/", "/camps/bakuriani-winter-2027/", "/seminars/andre-galvao-tbilisi/", "/camps/venue/", "/shop/"): return ""
+    if path not in ("/", "/camps/", "/camps/camp/", "/camps/spring-2027/", "/camps/bakuriani-winter-2027/", "/seminars/andre-galvao-tbilisi/", "/camps/venue/", "/shop/") and path not in OG_ABS: return ""
     out = '<link rel="preconnect" href="https://tptxyvslbdkyypkmemig.supabase.co" crossorigin>\n'
     if path in ("/camps/spring-2027/", "/camps/venue/"):
         out += '<link rel="preload" as="image" href="/assets/venues/mulakhi/summer-pitch.webp" fetchpriority="high">\n'
+    if path in OG_ABS and OG_ABS[path].startswith("https://chidaoba.com/"):
+        out += f'<link rel="preload" as="image" href="{OG_ABS[path][len("https://chidaoba.com"):]}" fetchpriority="high">\n'
     if path == "/seminars/andre-galvao-tbilisi/":
         out += '<link rel="preload" as="image" href="/assets/img/seminars/galvao-2026/cover.jpg" fetchpriority="high">\n'
     if path == "/camps/bakuriani-winter-2027/":
@@ -103,7 +109,7 @@ def head(title, desc, path):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="https://chidaoba.com/assets/img/{og_img(path)}">
+<meta property="og:image" content="{og_url(path)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{title}">
@@ -111,7 +117,7 @@ def head(title, desc, path):
 {'<meta property="og:locale:alternate" content="ka_GE">' + chr(10) if KA_ON else ""}{GOOGLE_TAG}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="https://chidaoba.com/assets/img/{og_img(path)}">{org_ld() if path == "/" else ""}
+<meta name="twitter:image" content="{og_url(path)}">{org_ld() if path == "/" else ""}
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -214,7 +220,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "165"
+ASSET_V = "168"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -228,6 +234,7 @@ def page(path, title, desc, main):
     names = names if "config" in names else ["config"] + names
     names = ["config", "guard"] + [n for n in names if n != "config"]  # guard: bot check for the forms, right after the settings
     js = "".join(f'<script src="/assets/js/{n}.js?v={ASSET_V}" defer></script>' for n in names)
+    if "camps" in names or path == "/admin/": js = '<script>window.CHD_URLS=' + json.dumps(CAMP_URLS) + '</script>' + js
     out = head(title, desc, path) + header(path) + f'<main id="main">{main}</main>\n' + footer(path)
     if path == "/admin/":
         out = head(title, desc, path).replace('<meta name="viewport"', '<meta name="robots" content="noindex,nofollow">\n<meta name="viewport"') + f'<main id="admin" class="adm"></main>' + f'<script src="/assets/js/site.js?v={ASSET_V}" defer></script></body></html>'
@@ -1667,6 +1674,25 @@ PAGES = [
     ("/unsubscribe/", "unsubscribe/index.html", "Unsubscribe | CHIDAOBA", "Unsubscribe from CHIDAOBA emails.", unsubscribe),
     ("/404.html", "404.html", "Not found | CHIDAOBA", "Page not found.", notfound),
 ]
+
+# Every camp or seminar in the data gets its own page, address and link preview, with no code per event.
+# Camps: /camps/<web address>/, seminars: /seminars/<web address>/. The three pages above keep their addresses.
+RESERVED = {"camp", "venue", "prepare", "waivers", "bjj-grappling-georgia", "wrestling-georgia", "judo-georgia", "spring-2027", "bakuriani-winter-2027"}
+for _c in _camps():
+    _s = _c.get("slug") or ""
+    if not re.fullmatch(r"[a-z0-9-]{3,80}", _s) or _s in CAMP_URLS or _s in RESERVED: continue
+    _sem = (_c.get("kind") or "camp") == "seminar"
+    _p = ("/seminars/" if _sem else "/camps/") + _s + "/"
+    CAMP_URLS[_s] = _p
+    _where = ", ".join(x for x in (_c.get("city"), _c.get("country")) if x)
+    _when = _dates(_c, "en")
+    _title = f'{_c.get("title") or _s}{", " + _when if _c.get("start_date") else ""} | CHIDAOBA'
+    _desc = (_c.get("summary") or f'{_c.get("title")}, {_when}{", " + _where if _where else ""}.').replace('"', "'")
+    _desc = _desc if len(_desc) <= 160 else _desc[:157].rsplit(" ", 1)[0] + "..."
+    if _c.get("cover_url"): OG_ABS[_p] = _c["cover_url"]
+    EXTRA_JS[_p] = ["config", "venues", "catalog", "data", "camps"]
+    PAGES.append((_p, _p.strip("/") + "/index.html", html.escape(_title), html.escape(_desc),
+                  (lambda s=_s: f'<script>window.CHD_CAMP_SLUG="{s}"</script>' + camp_detail())))
 
 if __name__ == "__main__":
     import i18n
