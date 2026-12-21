@@ -127,7 +127,7 @@
   var liveApi = {
     listCamps: function () {
       return Promise.all([
-        req('/rest/v1/camps?select=*&status=in.(published,sold_out,completed)&order=start_date.asc.nullslast'),
+        req('/rest/v1/camps?select=*&status=in.(published,sold_out,completed,cancelled)&order=start_date.asc.nullslast'),
         req('/rest/v1/rpc/camp_counts', { method: 'POST', body: {} })
       ]).then(function (r) { return attach(r[0], r[1]); });
     },
@@ -249,7 +249,7 @@
   }
   var wait = function (v) { return new Promise(function (r) { setTimeout(function () { r(v); }, 250); }); };
   var demoApi = {
-    listCamps: function () { var x = db(); return wait(x.camps.filter(function (c) { return ['published', 'sold_out', 'completed'].indexOf(c.status) >= 0; }).map(function (c) { return counts(x, c); })); },
+    listCamps: function () { var x = db(); return wait(x.camps.filter(function (c) { return ['published', 'sold_out', 'completed', 'cancelled'].indexOf(c.status) >= 0; }).map(function (c) { return counts(x, c); })); },
     getCamp: function (slug) { var x = db(); var c = x.camps.filter(function (c) { return c.slug === slug; })[0]; return wait(c ? counts(x, c) : null); },
     register: function (p) {
       var x = db(); var c = x.camps.filter(function (c) { return c.slug === p.camp && c.status === 'published'; })[0];

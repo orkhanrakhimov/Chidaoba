@@ -220,7 +220,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "169"
+ASSET_V = "170"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -771,7 +771,7 @@ def camp_static(slug, lang):
     out += f'<section class="section light camp-body"><div class="wrap"><div class="camp-main">{body}</div></div></section>'
     if c.get("start_date"):
         ev = {"@context": "https://schema.org", "@type": "Event", "name": c.get("title"), "startDate": c["start_date"][:10], "endDate": (c.get("end_date") or c["start_date"])[:10],
-              "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "eventStatus": "https://schema.org/EventCancelled" if c.get("status") == "cancelled" else "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
               "location": {"@type": "Place", "name": c.get("venue") or where, "address": where}, "description": c.get("summary") or "",
               "organizer": {"@type": "Organization", "name": "CHIDAOBA", "url": SITE}, "url": SITE + _url(c, lang)}
         if c.get("cover_url"): ev["image"] = [c["cover_url"]]

@@ -269,6 +269,7 @@
         inp('dates_note', 'Dates text until exact dates are set (e.g. Spring 2027)', c.dates_note || '') +
         inp('city', 'City', c.city) + inp('country', 'Country', c.country) + inp('venue', 'Venue', c.venue) + inp('level', 'Level', c.level) +
         '<label class="chk"><input type="checkbox" name="featured"' + (c.featured ? ' checked' : '') + '> Feature it on the site</label></div>' +
+        '<p class="note">Status Cancelled: the page stays up with a red Cancelled notice and the booking is closed. It drops off the lists after its date. Requests are kept, so you can contact people. Delete removes the event and its requests for good.</p>' +
         '<div class="g2 ka-g">' + kaInp('title', 'Title', K.title) + kaInp('level', 'Level', K.level) + kaInp('dates_note', 'Dates text', K.dates_note) + kaInp('city', 'City', K.city) + kaInp('country', 'Country', K.country) + kaInp('venue', 'Venue', K.venue) + '</div>' +
         area('summary', 'Card summary (1–2 sentences)', c.summary) + kaInp('summary', 'Card summary', K.summary, true) +
         area('description', 'Full description (blank line = new paragraph)', c.description) + kaInp('description', 'Full description', K.description, true)) +
@@ -338,7 +339,7 @@
       $('#del').addEventListener('click', function () {
         var n = statsFor(c).count;
         if (!confirm('Delete “' + c.title + '”' + (n ? ' and its ' + n + ' registrations' : '') + '? This cannot be undone. (Tip: set status to Cancelled or Completed instead.)')) return;
-        H.api.deleteCamp(c.id).then(function () { setDirty(false); toast('Camp deleted'); location.hash = 'dash'; return load(); }).catch(function (err) { toast(err.message, true); });
+        H.api.deleteCamp(c.id).then(function () { setDirty(false); toast('Deleted'); location.hash = 'dash'; return load(); }).catch(function (err) { toast(err.message, true); });
       });
       $('#dup').addEventListener('click', function () {
         var copy = JSON.parse(JSON.stringify(c)); delete copy.id; copy.title += ' (copy)'; copy.slug = (c.slug + '-copy').slice(0, 80); copy.status = 'draft';

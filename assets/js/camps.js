@@ -2,7 +2,8 @@
 (function () {
   var H = window.CHD; if (!H) return;
   // camps and seminars share one table: camp lists show camps, the seminars page shows seminars
-  var allEv = H.api.listCamps.bind(H.api);
+  var allEv0 = H.api.listCamps.bind(H.api);
+  var allEv = function () { return allEv0().then(function (c) { return (c || []).filter(function (x) { return x.status !== 'cancelled' || (x.end_date || x.start_date) && H.d(x.end_date || x.start_date) >= H.today(); }); }); };
   H.api.listSeminars = function () { return allEv().then(function (c) { return (c || []).filter(function (x) { return x.kind === 'seminar'; }); }); };
   H.api.listCamps = function () { return allEv().then(function (c) { return (c || []).filter(function (x) { return x.kind !== 'seminar'; }); }); };
   var e = H.esc, $ = function (s, r) { return (r || document).querySelector(s); };
@@ -50,6 +51,7 @@
   }
   function state(c) {
     if (c.status === 'completed') return { key: 'done', label: 'Completed' };
+    if (c.status === 'cancelled') return { key: 'cancelled', label: 'Cancelled' };
     if (c.status === 'sold_out') return { key: 'full', label: 'Sold out, join waitlist' };
     if (!(c.packages || []).length) return { key: 'soon', label: 'Dates coming soon' };
     if (c.registration_deadline && H.today() > H.d(c.registration_deadline)) return { key: 'closed', label: 'Registration closed' };
@@ -346,6 +348,7 @@
       '</div><div class="hero-row">' + (canBook && (c.packages || []).length ? '<a class="btn btn-primary hero-book" href="#book">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + ' <span class="arr">→</span></a>' : '<span class="hero-status-text">' + e(st.label) + '</span>') + shareHtml() + '</div>' + (canBook ? urgency(c, s) : '') + '</div></section>';
 
     html += '<section class="section light camp-body"><div class="wrap camp-grid"><div class="camp-main">';
+    if (c.status === 'cancelled') html += '<div class="cx-note" role="status"><b>Cancelled</b><span>This ' + (c.kind === 'seminar' ? 'seminar' : 'camp') + ' will not take place. If you sent a request, we will contact you about it.</span></div>';
     if (c.summary) html += '<p class="lead">' + e(c.summary) + '</p>';
     if (c.description) html += '<div class="prose camp-desc">' + paras(c.description) + '</div>';
     var isSem = c.kind === 'seminar', coItems = (c.coaches || []).filter(function (k) { return k.name; });
@@ -387,7 +390,7 @@
         '<b>' + e(sd.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + '</b>' +
         its.map(function (it) { return '<span><em>' + e(String(it.time || '').replace(/\s*[-–]\s*/, ' to ')) + '</em>' + e(it.title) + '</span>'; }).join('') + '</div></div>');
     }
-    if (isSem && c.status !== 'completed') {   // waiver: one compact row
+    if (isSem && c.status !== 'completed' && c.status !== 'cancelled') {   // waiver: one compact row
       html += block('Waiver', '<div class="wv-mini"><p>Everyone signs a short waiver before training. Under 18: a parent or guardian signs it. Print it and bring it, or sign it at the door.</p>' +
         '<div class="wv-mini-b"><a class="btn btn-ghost" href="/assets/docs/chidaoba-waiver-sem-adult.pdf" target="_blank" rel="noopener">Adult PDF</a>' +
         '<a class="btn btn-ghost" href="/assets/docs/chidaoba-waiver-sem-minor.pdf" target="_blank" rel="noopener">Under 18 PDF</a>' +
@@ -450,12 +453,13 @@
         html += '<h3 class="book-h">Dates and prices coming soon</h3><p class="body">Leave your email and we will tell you first when registration opens.</p>' +
           '<a class="btn btn-primary" href="#notify">Notify me</a><a class="btn btn-ghost book-int-b" href="/camps/?camp=' + encodeURIComponent(c.slug) + '#interest">I am interested</a>';
       } else {
+      var kw0 = c.kind === 'seminar' ? 'seminar' : 'camp';
       html += '<h3 class="book-h">' + e(st.label) + '</h3><p class="body">' +
-        (c.status === 'completed' ? 'This camp has finished. See upcoming camps.' : 'Registration is not open for this camp right now.') + '</p>' +
-        '<a class="btn btn-primary" href="/camps/">Upcoming camps <span class="arr">→</span></a>';
+        (c.status === 'cancelled' ? 'This ' + kw0 + ' is cancelled. If you sent a request, we will contact you about it.' : c.status === 'completed' ? 'This ' + kw0 + ' has finished.' : 'Registration is not open for this ' + kw0 + ' right now.') + '</p>' +
+        '<a class="btn btn-primary" href="/' + kw0 + 's/">Upcoming ' + kw0 + 's <span class="arr">→</span></a>' + (c.status === 'cancelled' ? '<a class="btn btn-ghost" href="/contact/">Contact us</a>' : '');
       }
     }
-    if (c.start_date && c.status !== 'completed') html += calHtml(c);
+    if (c.start_date && c.status !== 'completed' && c.status !== 'cancelled') html += calHtml(c);
     if (canBook && !isSem && (c.packages || []).length) html += '<a class="book-wa book-int" href="/camps/?camp=' + encodeURIComponent(c.slug) + '#interest">Not ready to request? Tell us you are interested</a>';
     html += '<a class="book-wa" href="/contact/?about=' + encodeURIComponent(c.title) + '#ask">Questions? Contact us</a></div></aside>';
     if (tail) html += '<div class="camp-main camp-tail">' + tail + '</div>';
