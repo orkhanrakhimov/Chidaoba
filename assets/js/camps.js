@@ -209,7 +209,7 @@
     return '<button type="button" class="co-card" data-co="' + i + '">' +
       (k.photo ? '<img class="co-ph" src="' + e(k.photo) + '" alt="" loading="lazy">' : '<span class="co-ph co-ini" aria-hidden="true">' + e(coachIni(k)) + '</span>') +
       '<span class="co-txt"><b>' + e(k.name) + '</b>' + (k.role ? '<span>' + e(k.role) + '</span>' : '') +
-      (k.sport ? '<em>' + e(k.sport) + '</em>' : '') + '</span><span class="co-more" aria-hidden="true">+</span></button>';
+      ((coachTitles(k)[0] || k.sport) ? '<em>' + e(coachTitles(k)[0] || k.sport) + '</em>' : '') + '</span><span class="co-more" aria-hidden="true">+</span></button>';
   }
   var coDlg = null;
   function openCoach(k) {
@@ -349,7 +349,7 @@
     if (c.summary) html += '<p class="lead">' + e(c.summary) + '</p>';
     if (c.description) html += '<div class="prose camp-desc">' + paras(c.description) + '</div>';
     var isSem = c.kind === 'seminar', coItems = (c.coaches || []).filter(function (k) { return k.name; });
-    if (coItems.length) html += block(coItems.length > 1 ? 'Your coaches' : 'Your coach', '<div class="co-feats' + (coItems.length > 1 ? ' many' : '') + '">' + coItems.map(coachFeature).join('') + '</div>');
+    if (coItems.length) html += block(coItems.length > 1 ? 'Your coaches' : 'Your coach', '<div class="co-grid">' + coItems.map(coachCard).join('') + '</div>');
     html += fitHtml(c);
     var gal = (c.gallery || []).map(function (g) { return { url: g.url, thumb: g.url, alt: g.alt || c.title }; }).concat(V ? V.gallery : []);
     if (isSem && (c.venue || c.city)) {
