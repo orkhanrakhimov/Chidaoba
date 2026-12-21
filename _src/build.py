@@ -1694,6 +1694,25 @@ for _c in _camps():
     PAGES.append((_p, _p.strip("/") + "/index.html", html.escape(_title), html.escape(_desc),
                   (lambda s=_s: f'<script>window.CHD_CAMP_SLUG="{s}"</script>' + camp_detail())))
 
+# An event deleted in the admin page: its address forwards to the list, so posters and shared links still work.
+_have = {c.get("slug") for c in _camps()}
+GONE = {}
+if _have:   # only when the data copy loaded
+    for _slug, _path in list(CAMP_URLS.items()):
+        if _slug not in _have:
+            GONE[_path] = "/seminars/" if _path.startswith("/seminars/") else "/camps/"
+            CAMP_URLS.pop(_slug)
+    PAGES = [p for p in PAGES if p[0] not in GONE]
+    # event pages made earlier whose event has since been deleted
+    _live = {p[0] for p in PAGES}
+    for _top in ("camps", "seminars"):
+        _d = os.path.join(ROOT, _top)
+        for _n in (os.listdir(_d) if os.path.isdir(_d) else []):
+            _f = os.path.join(_d, _n, "index.html")
+            _path = f"/{_top}/{_n}/"
+            if _path not in _live and os.path.isfile(_f) and "CHD_CAMP_SLUG" in open(_f, encoding="utf-8").read():
+                GONE[_path] = f"/{_top}/"
+
 if __name__ == "__main__":
     import i18n
     trs = {l: i18n.Tr(l) for l in i18n.LANGS}
@@ -1780,6 +1799,13 @@ if __name__ == "__main__":
     today = datetime.date.today().isoformat()
     urls = [pre + p for p in multi if p not in ("/camps/camp/", "/unsubscribe/", "/ig/") for pre in (("", "/ka") if KA_ON else ("",))]
     sm = "".join(f"<url><loc>https://chidaoba.com{html.escape(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
+    for _path, _to in GONE.items():
+        for _pre in ("", "ka"):
+            _f = os.path.join(ROOT, _pre, _path.strip("/"), "index.html")
+            os.makedirs(os.path.dirname(_f), exist_ok=True)
+            open(_f, "w", encoding="utf-8").write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CHIDAOBA</title><meta name="robots" content="noindex">'
+                f'<link rel="canonical" href="https://chidaoba.com{_to}"><meta http-equiv="refresh" content="0;url={_to}">'
+                f'<script>location.replace("{_to}")</script></head><body><a href="{_to}">CHIDAOBA</a></body></html>')
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot"]
