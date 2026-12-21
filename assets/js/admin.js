@@ -260,7 +260,7 @@
     app.innerHTML = shell('<form id="ef" class="adm-edit' + (kaOn ? ' show-ka' : '') + '" novalidate>' +
       '<div class="adm-top"><div><a class="sub" href="#dash">← Camps &amp; seminars</a><h1 class="display h-md">' + (id ? e(c.title) : 'New camp or seminar') + '<span class="dot">.</span></h1>' +
       (s ? '<span class="sub">' + s.people + (c.capacity ? '/' + c.capacity : '') + ' booked · ' + s.wl + ' waitlist · ' + money(s.received, c.currency) + ' received</span>' : '') + '</div>' +
-      '<div class="row-btns">' + (id ? '<button type="button" class="btn btn-ghost" id="dup">Duplicate</button>' : '') + '<button class="btn btn-primary" type="submit">Save</button></div></div>' +
+      '<div class="row-btns">' + (id ? (c.status === 'cancelled' ? '<button type="button" class="btn btn-ghost" id="uncancel">Undo cancel</button>' : '<button type="button" class="btn btn-ghost danger" id="cancel-ev">Cancel event</button>') + '<button type="button" class="btn btn-ghost" id="dup">Duplicate</button>' : '') + '<button class="btn btn-primary" type="submit">Save</button></div></div>' +
       '<label class="ka-toggle"><input type="checkbox" id="ka-on"' + (kaOn ? ' checked' : '') + '> Show Georgian fields <span>ქართული ვერსია</span></label>' +
 
       sec('Basics', '<div class="g2">' + inp('title', 'Title', c.title, 'text', ' required') + inp('slug', 'Web address (auto)', c.slug, 'text', ' pattern="[a-z0-9-]{3,80}"') +
@@ -336,6 +336,14 @@
     });
     form.addEventListener('submit', function (ev) { ev.preventDefault(); save(c, form); });
     if (id) {
+      var cx = $('#cancel-ev'), ux = $('#uncancel');
+      if (cx) cx.addEventListener('click', function () {
+        if (!confirm('Cancel “' + c.title + '”?\n\nThe page stays up with a red Cancelled notice and nobody can book. Requests are kept so you can contact people.')) return;
+        form.elements.status.value = 'cancelled'; form.requestSubmit ? form.requestSubmit() : form.querySelector('[type=submit]').click();
+      });
+      if (ux) ux.addEventListener('click', function () {
+        form.elements.status.value = 'published'; form.requestSubmit ? form.requestSubmit() : form.querySelector('[type=submit]').click();
+      });
       $('#del').addEventListener('click', function () {
         var n = statsFor(c).count;
         if (!confirm('Delete “' + c.title + '”' + (n ? ' and its ' + n + ' registrations' : '') + '? This cannot be undone. (Tip: set status to Cancelled or Completed instead.)')) return;
