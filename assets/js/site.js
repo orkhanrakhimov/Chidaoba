@@ -232,7 +232,7 @@ try { (function () {
   send({ kind: 'view', path: location.pathname, lang: lang, ref: first ? ref : '', device: device, new_visit: first });
   window.CHD_TRACK = function (kind, item) { send({ kind: kind, item: item || '', path: location.pathname, lang: lang, device: device }); };
   document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[href*="wa.me/"]');
+    var a = ev.target.closest && ev.target.closest('a[href*="wa.me/"], a[href^="/wa/"]');
     if (a && a.id !== 'bag-send' && a.id !== 'pv-wa') window.CHD_TRACK('wa');
   }, true);
 })(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
@@ -246,7 +246,7 @@ try { (function () {
     f.classList.toggle('wa-away', seen.length > 0);
   }, { rootMargin: '0px 0px -40px 0px' });
   function watch() {
-    [].forEach.call(document.querySelectorAll('.site-foot, main form, .foot-cta, a.btn[href*="wa.me/"], .btn-wa, .feature-body .row-btns, .book'), function (el) {
+    [].forEach.call(document.querySelectorAll('.site-foot, main form, .foot-cta, a.btn[href*="wa.me/"], a.btn[href^="/wa/"], .btn-wa, .feature-body .row-btns, .book'), function (el) {
       if (el !== f && !el._waW) { el._waW = 1; io.observe(el); }
     });
   }

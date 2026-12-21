@@ -232,4 +232,4 @@ def doc_html(w, lang="en", sample=False):
         body += f'<section class="wv-s"><h2><em>{n}</em>{(h_en, h_ka)[L]}</h2>{inner}</section>'
     return (f'<article class="wv-doc" id="wv-{w["slug"]}"><header class="wv-head"><div class="wv-brand">CHIDAOBA</div>'
             f'<h1>{t(w["title"])}</h1><p class="wv-for">{t(w["for"])}</p></header>{body}'
-            f'<footer class="wv-foot"><p>{t(w.get("contact", CONTACT))}</p><p>CHIDAOBA · chidaoba.com · chidaobaculture@gmail.com · +995 595 606 670</p></footer></article>')
+            f'<footer class="wv-foot"><p>{t(w.get("contact", CONTACT))}</p><p>CHIDAOBA · chidaoba.com · chidaobaculture@gmail.com</p></footer></article>')

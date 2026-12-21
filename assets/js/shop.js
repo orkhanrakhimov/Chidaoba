@@ -3,7 +3,7 @@
   var dataEl = document.getElementById('shop-data'); if (!dataEl) return;
   var P = JSON.parse(dataEl.textContent);
   var META = window.CHD_SHOP_META || {};
-  var WA = 'https://wa.me/995595606670';
+  var WA = '/wa/';
   var KEY = 'chd_bag';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };

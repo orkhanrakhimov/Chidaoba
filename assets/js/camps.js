@@ -7,7 +7,7 @@
   H.api.listSeminars = function () { return allEv().then(function (c) { return (c || []).filter(function (x) { return x.kind === 'seminar'; }); }); };
   H.api.listCamps = function () { return allEv().then(function (c) { return (c || []).filter(function (x) { return x.kind !== 'seminar'; }); }); };
   var e = H.esc, $ = function (s, r) { return (r || document).querySelector(s); };
-  var WA = 'https://wa.me/' + ((window.CHD_CONFIG || {}).WHATSAPP || '');
+  var WA = '/wa/';
 
   if (H.mode === 'demo') {
     var b = document.createElement('div');

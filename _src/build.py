@@ -15,7 +15,7 @@ FB = "https://www.facebook.com/chidaoba"
 EMAIL = "chidaobaculture@gmail.com"
 WA_NUM = "995595606670"
 WA_SHOW = "+995 595 606 670"
-WA = "https://wa.me/" + WA_NUM + "?text=" + "Hi%20CHIDAOBA%2C%20"
+WA = "/wa/?text=" + "Hi%20CHIDAOBA%2C%20"
 UNESCO = "https://ich.unesco.org/en/RL/chidaoba-wrestling-in-georgia-01371"
 
 NAV = [("/", "Home"), ("/culture/", "Our story"), ("/georgia/", "Why Georgia"), ("/camps/", "Camps"), ("/seminars/", "Seminars"),
@@ -74,7 +74,7 @@ def og_url(path):
 def org_ld():
     d = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": "https://chidaoba.com/#org", "name": "CHIDAOBA", "url": "https://chidaoba.com/",
-         "logo": "https://chidaoba.com/assets/img/icon-512.png", "email": EMAIL, "telephone": WA_SHOW.replace(" ", ""),
+         "logo": "https://chidaoba.com/assets/img/icon-512.png", "email": EMAIL,
          "sameAs": [IG, FB], "address": {"@type": "PostalAddress", "addressCountry": "GE"}},
         {"@type": "WebSite", "@id": "https://chidaoba.com/#site", "name": "CHIDAOBA", "url": "https://chidaoba.com/",
          "inLanguage": "en", "publisher": {"@id": "https://chidaoba.com/#org"}}]}
@@ -220,7 +220,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "172"
+ASSET_V = "173"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -1280,7 +1280,7 @@ def prepare_page():
     fq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in CAMP_FAQS)
     faq_ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in CAMP_FAQS]}, ensure_ascii=False) + '</script>'
-    ask = "https://wa.me/" + WA_NUM + "?text=" + urllib.parse.quote("Hi CHIDAOBA! I have a question about the camps:")
+    ask = "/wa/?text=" + urllib.parse.quote("Hi CHIDAOBA! I have a question about the camps:")
     return f"""
 <section class="page-hero dark">{hero_draw("hero-draw pg-draw")}<div class="wrap" style="position:relative">
 <a class="back label muted" href="/camps/">← All camps</a>
@@ -1380,7 +1380,7 @@ def notfound():
 <div style="margin-top:36px"><a class="btn btn-primary" href="/">Back to home {arrow()}</a></div></div></section>"""
 
 def ig_links():
-    WAL = f"https://wa.me/{WA_NUM}?text=Hi%20CHIDAOBA%2C%20"
+    WAL = f"/wa/?text=Hi%20CHIDAOBA%2C%20"
     def camp(h, img, t, d, tag, main=False):
         return (f'<a class="ig-camp{" ig-main" if main else ""}" href="{h}"><img src="{img}" alt="" width="72" height="72" loading="eager">'
                 f'<span><em class="ig-tag">{tag}</em><b>{t}</b><small>{d}</small></span><i aria-hidden="true">→</i></a>')
@@ -1558,7 +1558,7 @@ def contact():
     <div class="ct-grid">
       <a class="ct-way" href="#ask">{Q_ICON}<b>Send a question</b><span>Fill in the form below. We reply by email or WhatsApp.</span><em class="btn btn-primary">Write a question</em></a>
       <a class="ct-way" href="mailto:{EMAIL}">{MAIL_ICON}<b>Email us</b><span>{EMAIL}</span><em class="btn btn-ghost">Open email</em></a>
-      <a class="ct-way" href="{WA}" rel="noopener">{WA_ICON}<b>WhatsApp us</b><span>{WA_SHOW}. We usually reply the same day.</span><em class="btn btn-ghost">Open WhatsApp</em></a>
+      <a class="ct-way" href="{WA}" rel="noopener">{WA_ICON}<b>WhatsApp us</b><span>Send us a message. We usually reply the same day.</span><em class="btn btn-ghost">Open WhatsApp</em></a>
     </div>
   </div>
 </section>
@@ -1625,7 +1625,7 @@ LLMS = """# CHIDAOBA
 
 ## Contact
 - Email: chidaobaculture@gmail.com
-- WhatsApp: +995 595 606 670
+- WhatsApp: the WhatsApp button on https://chidaoba.com/contact/
 - Instagram: https://www.instagram.com/chidaobaculture/
 - Georgian version of the site: https://chidaoba.com/ka/
 """
@@ -1668,7 +1668,7 @@ PAGES = [
     ("/camps/waivers/", "camps/waivers/index.html", "Camp waivers for adults and under 18s | CHIDAOBA",
      "Download and print the CHIDAOBA camp waivers: the participant waiver for adults and the parent or guardian consent and waiver for participants under 18.", waivers_page),
     ("/contact/", "contact/index.html", "Contact | CHIDAOBA",
-     "Contact CHIDAOBA: email chidaobaculture@gmail.com, WhatsApp +995 595 606 670 or Instagram @chidaobaculture.", contact),
+     "Contact CHIDAOBA: email chidaobaculture@gmail.com, WhatsApp or Instagram @chidaobaculture.", contact),
     ("/privacy/", "privacy/index.html", "Privacy | CHIDAOBA", "Privacy information for chidaoba.com.", privacy),
     ("/ig/", "ig/index.html", "CHIDAOBA | Camps, shop and contact", "Training camps in Georgia for BJJ, grappling, wrestling and judo. Camps, shop and contact in one place.", ig_links),
     ("/unsubscribe/", "unsubscribe/index.html", "Unsubscribe | CHIDAOBA", "Unsubscribe from CHIDAOBA emails.", unsubscribe),
@@ -1799,6 +1799,12 @@ if __name__ == "__main__":
     today = datetime.date.today().isoformat()
     urls = [pre + p for p in multi if p not in ("/camps/camp/", "/unsubscribe/", "/ig/") for pre in (("", "/ka") if KA_ON else ("",))]
     sm = "".join(f"<url><loc>https://chidaoba.com{html.escape(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
+    _n = WA_NUM[::-1]
+    os.makedirs(os.path.join(ROOT, "wa"), exist_ok=True)
+    open(os.path.join(ROOT, "wa", "index.html"), "w", encoding="utf-8").write(
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CHIDAOBA</title><meta name="robots" content="noindex,nofollow">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:sans-serif;background:#0A0A0A;color:#fff;text-align:center;padding:40px 20px">'
+        '<p>Opening WhatsApp…</p><script>var n="' + _n[:6] + '"+"' + _n[6:] + '";location.replace("https://wa.me/"+n.split("").reverse().join("")+location.search)</script></body></html>')
     for _path, _to in GONE.items():
         for _pre in ("", "ka"):
             _f = os.path.join(ROOT, _pre, _path.strip("/"), "index.html")
