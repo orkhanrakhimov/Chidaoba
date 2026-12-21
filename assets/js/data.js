@@ -275,7 +275,7 @@
       if (o.id) { x.camps = x.camps.map(function (k) { return k.id === o.id ? o : k; }); } else { o.id = uid(); x.camps.unshift(o); }
       save(x); return wait(o);
     },
-    deleteCamp: function (id) { var x = db(); x.camps = x.camps.filter(function (c) { return c.id !== id; }); x.regs = x.regs.filter(function (r) { return r.camp_id !== id; }); save(x); return wait(true); },
+    deleteCamp: function (id) { var x = db(), c = x.camps.filter(function (k) { return k.id === id; })[0]; x.camps = x.camps.filter(function (k) { return k.id !== id; }); x.regs.forEach(function (r) { if (r.camp_id === id) { r.camp_title = c && c.title; r.camp_kind = c && c.kind || 'camp'; r.camp_currency = c && c.currency; r.camp_id = null; } }); save(x); return wait(true); },
     regs: function (campId) { var x = db(); return wait(x.regs.filter(function (r) { return !campId || r.camp_id === campId; })); },
     updateReg: function (id, patch) { var x = db(); if (patch.delete) x.regs = x.regs.filter(function (r) { return r.id !== id; }); else x.regs.forEach(function (r) { if (r.id === id) Object.assign(r, patch); }); save(x); return wait(true); },
     changePassword: function () { return Promise.reject(new Error('Not available in the demo.')); },

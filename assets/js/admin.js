@@ -144,23 +144,24 @@
   // ---------------- registrations ----------------
   function regsView(campId) {
     var camps = state.camps, camp = camps.filter(function (c) { return c.id === campId; })[0];
-    var name = function (id) { var c = camps.filter(function (k) { return k.id === id; })[0]; return c ? c.title : '-'; };
-    var cur = function (id) { var c = camps.filter(function (k) { return k.id === id; })[0]; return c ? c.currency : 'EUR'; };
-    var kindOf = function (id) { var c = camps.filter(function (k) { return k.id === id; })[0]; return c && c.kind === 'seminar' ? 'seminar' : 'camp'; };
-    var list = state.regs.filter(function (r) { return (camp ? r.camp_id === campId : campId === 'camps' ? kindOf(r.camp_id) === 'camp' : campId === 'seminars' ? kindOf(r.camp_id) === 'seminar' : true) && (state.filter === 'all' || r.status === state.filter); })
+    var name = function (id, r) { var c = id && camps.filter(function (k) { return k.id === id; })[0]; return c ? c.title : (r && r.camp_title ? r.camp_title + ' (deleted)' : 'Deleted event'); };
+    var cur = function (id, r) { var c = id && camps.filter(function (k) { return k.id === id; })[0]; return c ? c.currency : (r && r.camp_currency) || 'EUR'; };
+    var kindOf = function (id, r) { var c = id && camps.filter(function (k) { return k.id === id; })[0]; return (c ? c.kind : r && r.camp_kind) === 'seminar' ? 'seminar' : 'camp'; };
+    var gone = function (r) { return !r.camp_id || !camps.some(function (k) { return k.id === r.camp_id; }); };
+    var list = state.regs.filter(function (r) { return (camp ? r.camp_id === campId : campId === 'camps' ? kindOf(r.camp_id, r) === 'camp' : campId === 'seminars' ? kindOf(r.camp_id, r) === 'seminar' : campId === 'deleted' ? gone(r) : true) && (state.filter === 'all' || r.status === state.filter); })
       .filter(function (r) { var q = state.q.toLowerCase(); return !q || [r.full_name, r.email, r.ref, r.phone, r.country, r.club].join(' ').toLowerCase().indexOf(q) >= 0; });
     var optOf = function (c) { return '<option value="' + c.id + '"' + (c.id === campId ? ' selected' : '') + '>' + e(c.title) + '</option>'; };
-    var opts = '<option value="all">All requests</option><option value="camps"' + (campId === 'camps' ? ' selected' : '') + '>All camp requests</option><option value="seminars"' + (campId === 'seminars' ? ' selected' : '') + '>All seminar requests</option>' +
+    var opts = '<option value="all">All requests</option><option value="camps"' + (campId === 'camps' ? ' selected' : '') + '>All camp requests</option><option value="seminars"' + (campId === 'seminars' ? ' selected' : '') + '>All seminar requests</option>' + (state.regs.some(gone) ? '<option value="deleted"' + (campId === 'deleted' ? ' selected' : '') + '>Requests for deleted events</option>' : '') +
       '<optgroup label="Camps">' + camps.filter(function (c) { return c.kind !== 'seminar'; }).map(optOf).join('') + '</optgroup>' +
       '<optgroup label="Seminars">' + camps.filter(function (c) { return c.kind === 'seminar'; }).map(optOf).join('') + '</optgroup>';
     var fopts = '<option value="all">Any status</option>' + Object.keys(RSTATUS).map(function (k) { return '<option value="' + k + '"' + (state.filter === k ? ' selected' : '') + '>' + RSTATUS[k] + '</option>'; }).join('');
     var rows = list.map(function (r) {
-      var kw = kindOf(r.camp_id), age = +r.age || 0;
+      var kw = kindOf(r.camp_id, r), age = +r.age || 0;
       var wa = r.phone ? 'https://wa.me/' + r.phone.replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent('Hi ' + (r.full_name || '').split(' ')[0] + ', this is CHIDAOBA about your ' + kw + ' request ' + r.ref + '.') : null;
-      return '<tr data-id="' + r.id + '"><td><b>' + e(r.full_name) + '</b><span class="sub">' + e(r.ref) + ' · ' + new Date(r.created_at).toLocaleDateString('en-GB') + '</span>' + (age ? '<span class="sub' + (age < 18 ? ' warn' : '') + '">Age ' + age + (age < 18 ? ' · under 18: parent form needed' : '') + '</span>' : '') + (camp ? '' : '<span class="sub"><i class="kind-t k-' + kw + '">' + (kw === 'seminar' ? 'Seminar' : 'Camp') + '</i> ' + e(name(r.camp_id)) + '</span>') + '</td>' +
+      return '<tr data-id="' + r.id + '"><td><b>' + e(r.full_name) + '</b><span class="sub">' + e(r.ref) + ' · ' + new Date(r.created_at).toLocaleDateString('en-GB') + '</span>' + (age ? '<span class="sub' + (age < 18 ? ' warn' : '') + '">Age ' + age + (age < 18 ? ' · under 18: parent form needed' : '') + '</span>' : '') + (camp ? '' : '<span class="sub"><i class="kind-t k-' + kw + '">' + (kw === 'seminar' ? 'Seminar' : 'Camp') + '</i> ' + e(name(r.camp_id, r)) + '</span>') + '</td>' +
         '<td><a href="mailto:' + e(r.email) + '?subject=' + encodeURIComponent('Your ' + kw + ' request ' + r.ref) + '">' + e(r.email) + '</a>' + (wa ? '<span class="sub"><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp ' + e(r.phone) + '</a></span>' : '') + '<span class="sub">' + e([r.country, r.age ? r.age + ' y' : '', r.experience, r.level, r.club].filter(Boolean).join(' · ')) + '</span></td>' +
         '<td>' + e(r.package_name) + (r.addons && r.addons.length ? '<span class="sub">+ ' + r.addons.map(function (a) { return e(a.name); }).join(', ') + '</span>' : '') + '<span class="sub">' + r.people + ' ' + (r.people > 1 ? 'people' : 'person') + '</span></td>' +
-        '<td data-l="Amount"><b>' + money(r.total, cur(r.camp_id)) + '</b></td>' +
+        '<td data-l="Amount"><b>' + money(r.total, cur(r.camp_id, r)) + '</b></td>' +
         '<td><select class="rs s-' + r.status + '">' + Object.keys(RSTATUS).map(function (k) { return '<option value="' + k + '"' + (r.status === k ? ' selected' : '') + '>' + RSTATUS[k] + '</option>'; }).join('') + '</select>' +
         '<input class="rn" placeholder="Note…" value="' + e(r.admin_note || '') + '">' + (r.notes ? '<span class="sub">“' + e(r.notes) + '”</span>' : '') + '<button type="button" class="lnk danger rdel">Delete</button></td></tr>';
     }).join('');
@@ -196,7 +197,7 @@
     var cols = ['ref', 'created_at', 'camp', 'status', 'full_name', 'email', 'phone', 'country', 'age', 'experience', 'level', 'club', 'package_name', 'addons', 'people', 'total', 'notes', 'admin_note'];
     var q = function (v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var out = [cols.join(',')].concat(list.map(function (r) {
-      return cols.map(function (k) { return q(k === 'camp' ? name(r.camp_id) : k === 'addons' ? (r.addons || []).map(function (a) { return a.name; }).join('; ') : r[k]); }).join(',');
+      return cols.map(function (k) { return q(k === 'camp' ? name(r.camp_id, r) : k === 'addons' ? (r.addons || []).map(function (a) { return a.name; }).join('; ') : r[k]); }).join(',');
     })).join('\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + out], { type: 'text/csv' }));
     a.download = 'chidaoba-registrations-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
@@ -346,7 +347,7 @@
       });
       $('#del').addEventListener('click', function () {
         var n = statsFor(c).count;
-        if (!confirm('Delete “' + c.title + '”' + (n ? ' and its ' + n + ' registrations' : '') + '? This cannot be undone. (Tip: set status to Cancelled or Completed instead.)')) return;
+        if (!confirm('Delete “' + c.title + '”? This cannot be undone.' + (n ? '\n\nIts ' + n + ' request' + (n === 1 ? ' is' : 's are') + ' kept under Requests → Requests for deleted events.' : '') + '\n\nTip: Cancel event keeps the page up with a Cancelled notice.')) return;
         H.api.deleteCamp(c.id).then(function () { setDirty(false); toast('Deleted'); location.hash = 'dash'; return load(); }).catch(function (err) { toast(err.message, true); });
       });
       $('#dup').addEventListener('click', function () {
