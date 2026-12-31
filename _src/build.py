@@ -1828,7 +1828,21 @@ if __name__ == "__main__":
     import datetime
     today = datetime.date.today().isoformat()
     urls = [pre + p for p in multi if p not in ("/camps/camp/", "/unsubscribe/", "/ig/") for pre in (("", "/ka") if KA_ON else ("",))]
-    sm = "".join(f"<url><loc>https://chidaoba.com{html.escape(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
+    # each page keeps the date its content last changed (asset version numbers ignored), so Google can trust the dates
+    import hashlib
+    _lm_path = os.path.join(ROOT, "_src", "data", "lastmod.json")
+    try: _lm = json.load(open(_lm_path, encoding="utf-8"))
+    except Exception: _lm = {}
+    def _page_date(u):
+        f = os.path.join(ROOT, u.strip("/"), "index.html")
+        try: body = re.sub(r"\?v=[0-9a-z]+", "", open(f, encoding="utf-8").read())
+        except Exception: return today
+        h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:16]
+        old = _lm.get(u)
+        if not old or old.get("h") != h: _lm[u] = {"h": h, "d": str(today)}
+        return _lm[u]["d"]
+    sm = "".join(f"<url><loc>https://chidaoba.com{html.escape(u)}</loc><lastmod>{_page_date(u)}</lastmod></url>" for u in urls)
+    json.dump(_lm, open(_lm_path, "w", encoding="utf-8"), indent=1, sort_keys=True)
     _n = WA_NUM[::-1]
     os.makedirs(os.path.join(ROOT, "wa"), exist_ok=True)
     open(os.path.join(ROOT, "wa", "index.html"), "w", encoding="utf-8").write(
