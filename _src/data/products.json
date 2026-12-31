@@ -1,6 +1,7 @@
 [
  {
   "audience": "men",
+  "brand": "chidaoba",
   "category": "gis",
   "colours": [
    "White",
@@ -27,6 +28,7 @@
  },
  {
   "audience": "women",
+  "brand": "chidaoba",
   "category": "gis",
   "colours": [
    "White",
@@ -51,6 +53,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "gis",
   "colours": [
    "White",
@@ -77,6 +80,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "belts",
   "colours": [
    "White",
@@ -103,6 +107,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "belts",
   "colours": [
    "White",
@@ -130,6 +135,7 @@
  },
  {
   "audience": "men",
+  "brand": "chidaoba",
   "category": "rash",
   "colours": [
    "Black",
@@ -156,6 +162,7 @@
  },
  {
   "audience": "men",
+  "brand": "chidaoba",
   "category": "rash",
   "colours": [
    "Black",
@@ -182,6 +189,7 @@
  },
  {
   "audience": "women",
+  "brand": "chidaoba",
   "category": "rash",
   "colours": [
    "Black",
@@ -207,6 +215,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "rash",
   "colours": [
    "Black",
@@ -231,6 +240,7 @@
  },
  {
   "audience": "men",
+  "brand": "chidaoba",
   "category": "shorts",
   "colours": [
    "Black",
@@ -256,6 +266,7 @@
  },
  {
   "audience": "men",
+  "brand": "chidaoba",
   "category": "compress",
   "colours": [
    "Black"
@@ -280,6 +291,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "compress",
   "colours": [
    "Black"
@@ -304,6 +316,7 @@
  },
  {
   "audience": "women",
+  "brand": "chidaoba",
   "category": "shorts",
   "colours": [
    "Black"
@@ -327,6 +340,7 @@
  },
  {
   "audience": "women",
+  "brand": "chidaoba",
   "category": "compress",
   "colours": [
    "Black"
@@ -350,6 +364,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "shorts",
   "colours": [
    "Black"
@@ -373,6 +388,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "singlets",
   "colours": [
    "Red",
@@ -399,6 +415,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "singlets",
   "colours": [
    "Red",
@@ -423,6 +440,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "shoes",
   "colours": [
    "Black",
@@ -452,6 +470,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "shoes",
   "colours": [
    "Black",
@@ -479,6 +498,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "protect",
   "colours": [
    "Black",
@@ -500,6 +520,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "protect",
   "colours": [
    "Black"
@@ -522,6 +543,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "judogi",
   "colours": [
    "White",
@@ -546,6 +568,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "judogi",
   "colours": [
    "White"
@@ -569,6 +592,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "jbelts",
   "colours": [
    "White",
@@ -597,6 +621,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "jbelts",
   "colours": [
    "White",
@@ -622,6 +647,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "bags",
   "colours": [
    "Black"
@@ -641,6 +667,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "bags",
   "colours": [
    "Black"
@@ -660,6 +687,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "protection",
   "colours": [
    "Black",
@@ -681,6 +709,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "training",
   "colours": [
    "White"
@@ -702,6 +731,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "training",
   "colours": [
    "Black",
@@ -722,6 +752,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "training",
   "colours": [
    "Black"
@@ -745,6 +776,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "training",
   "colours": [
    "Black",
@@ -765,6 +797,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "tops",
   "colours": [
    "Black",
@@ -791,6 +824,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "tops",
   "colours": [
    "Black",
@@ -817,6 +851,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "tops",
   "colours": [
    "Black",
@@ -842,6 +877,7 @@
  },
  {
   "audience": "women",
+  "brand": "chidaoba",
   "category": "tops",
   "colours": [
    "Black",
@@ -866,6 +902,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "tops",
   "colours": [
    "Black",
@@ -890,6 +927,7 @@
  },
  {
   "audience": "kids",
+  "brand": "chidaoba",
   "category": "tops",
   "colours": [
    "Black",
@@ -914,6 +952,7 @@
  },
  {
   "audience": "adult",
+  "brand": "chidaoba",
   "category": "bottoms",
   "colours": [
    "Black",
@@ -939,6 +978,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "acc",
   "colours": [
    "Black",
@@ -959,6 +999,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "acc",
   "colours": [
    "Black",
@@ -979,6 +1020,7 @@
  },
  {
   "audience": "all",
+  "brand": "chidaoba",
   "category": "acc",
   "colours": [
    "Natural",
@@ -995,6 +1037,185 @@
    "One size"
   ],
   "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "brand": "abjari",
+  "category": "tops",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "T-shirts, hoodies and training wear by ABJARI. Ask us what is in stock.",
+  "drawing": "tshirt",
+  "id": "abjari-sportswear",
+  "name": "ABJARI sportswear",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "lifestyle",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "brand": "abjari",
+  "category": "gis",
+  "colours": [
+   "White",
+   "Blue",
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Jiu-jitsu gi by ABJARI, the Georgian gear brand.",
+  "drawing": "gi",
+  "id": "abjari-bjj-gi",
+  "name": "ABJARI BJJ gi",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "A0",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5"
+  ],
+  "sport": "bjj",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "brand": "abjari",
+  "category": "judogi",
+  "colours": [
+   "White",
+   "Blue"
+  ],
+  "currency": "GEL",
+  "description": "Judo gi by ABJARI for training and competition.",
+  "drawing": "gi",
+  "id": "abjari-judogi",
+  "name": "ABJARI judogi",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "160 cm",
+   "170 cm",
+   "180 cm",
+   "190 cm",
+   "200 cm"
+  ],
+  "sport": "judo",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "brand": "abjari",
+  "category": "rash",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Long sleeve rashguard by ABJARI.",
+  "drawing": "rash",
+  "id": "abjari-rashguard",
+  "name": "ABJARI rashguard",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "brand": "abjari",
+  "category": "compress",
+  "colours": [
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Compression spats by ABJARI for no-gi and wrestling.",
+  "drawing": "spats",
+  "id": "abjari-spats",
+  "name": "ABJARI spats",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "sport": "train",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "brand": "sakura",
+  "category": "judogi",
+  "colours": [
+   "White",
+   "Blue"
+  ],
+  "currency": "GEL",
+  "description": "Made to order through ABJARI, official partner of Sakura. Tell us your size, colour and embroidery.",
+  "drawing": "gi",
+  "id": "custom-sakura-judogi",
+  "name": "Custom Sakura judogi",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "160 cm",
+   "170 cm",
+   "180 cm",
+   "190 cm",
+   "200 cm"
+  ],
+  "sport": "judo",
+  "status": "active"
+ },
+ {
+  "audience": "adult",
+  "brand": "sakura",
+  "category": "gis",
+  "colours": [
+   "White",
+   "Blue",
+   "Black"
+  ],
+  "currency": "GEL",
+  "description": "Made to order through ABJARI, official partner of Sakura. Tell us your size, colour and embroidery.",
+  "drawing": "gi",
+  "id": "custom-sakura-bjj-gi",
+  "name": "Custom Sakura BJJ gi",
+  "photo_url": null,
+  "price": null,
+  "sizes": [
+   "A0",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5"
+  ],
+  "sport": "bjj",
   "status": "active"
  }
 ]
