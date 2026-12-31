@@ -1,22 +1,41 @@
 # CHIDAOBA
 
-> CHIDAOBA is a sports brand from Georgia (the country), named after chidaoba, the traditional Georgian wrestling listed by UNESCO in 2018. It runs BJJ, grappling, wrestling and judo training camps in Georgia and sells BJJ gis, judogi, wrestling singlets and shoes, rashguards, fight shorts and training gear, ordered on WhatsApp. The site is in English and Georgian.
+> CHIDAOBA runs BJJ, grappling, wrestling and judo training camps and seminars in Georgia (the country), with local coaches, accommodation and meals, and sells gear from its partners ABJARI and Sakura. It is named after chidaoba, the traditional Georgian wrestling listed by UNESCO. Website: https://chidaoba.com. Based in Tbilisi. Bookings and orders are made on WhatsApp or by email, with no online payment and no deposit for camps.
+
+## Quick facts
+- What: training camps and seminars for Brazilian jiu-jitsu (BJJ), no-gi grappling, freestyle and Greco-Roman wrestling, and judo, in Georgia.
+- Who for: athletes from abroad and from Georgia, adults, teenagers and kids (age depends on the camp), all levels unless a camp says otherwise.
+- Camps include: training with local coaches, accommodation and meals. Each camp page lists dates, place, price, what is included and answers to common questions.
+- Gear: the shop sells gear from partner brands ABJARI (Georgian combat sports gear: judo and jiu-jitsu gis, rashguards, spats, sportswear) and Sakura (custom judo and BJJ sets, made to order through ABJARI). A size finder gives sizes from height and weight. Orders are sent on WhatsApp.
+- Partners: ADCC Georgia (submission grappling events, home of the Caucasus Championship) and ABJARI.
+- Name: chidaoba (ჭიდაობა) is Georgian folk wrestling, listed by UNESCO as Intangible Cultural Heritage in 2018.
 
 ## Camps
-- [Training camps in Georgia](https://chidaoba.com/camps/): BJJ and grappling, freestyle and Greco-Roman wrestling, and judo camps with local coaches, accommodation and meals. Requests are free, with no deposit.
-- [Black Eagle BJJ Winter Camp, Bakuriani 2027](https://chidaoba.com/camps/bakuriani-winter-2027/): 19 to 24 January 2027 at Hotel Eurika, Bakuriani, Georgia. Brazilian jiu-jitsu for kids from 7, teenagers and adults, run by Black Eagle BJJ from Rustavi. Three sessions and three meals a day, 900 GEL including the bus from Rustavi.
-- [BJJ and Grappling Camp, Spring 2027](https://chidaoba.com/camps/spring-2027/): in Svaneti, Georgia, at a mountain sports complex with an 800 m2 training hall, limited to 40 people. Dates and prices to be announced.
-- [Venue: Ilia Gabliani Sports Complex](https://chidaoba.com/camps/venue/?v=mulakhi): Mulakhi, Upper Svaneti. Training hall with tatami, 11 rooms for 40 people, three to four meals a day.
+- [All training camps in Georgia](https://chidaoba.com/camps/): BJJ and grappling, wrestling and judo camps.
+- [BJJ and grappling camps in Georgia](https://chidaoba.com/camps/bjj-grappling-georgia/)
+- [Wrestling camps in Georgia](https://chidaoba.com/camps/wrestling-georgia/)
+- [Judo camps in Georgia](https://chidaoba.com/camps/judo-georgia/)
+- [Black Eagle BJJ Winter Camp, Bakuriani 2027](https://chidaoba.com/camps/bakuriani-winter-2027/): 19 January 2027 to 24 January 2027, Hotel Eurika, Bakuriani, Georgia, from 900 GEL. Six days of Brazilian jiu-jitsu in the snow, run by Black Eagle BJJ from Rustavi. Three sessions and three meals a day, with the tatami hall inside the hotel. For kids from 7, teenagers and adults.
+- [BJJ and Grappling Camp, Spring 2027](https://chidaoba.com/camps/spring-2027/): Spring 2027, Ilia Gabliani Sports Complex, Mulakhi, Svaneti, Georgia. BJJ and no-gi grappling in the mountains of Svaneti, with training, accommodation and meals at the Ilia Gabliani Sports Complex.
+- [How to prepare for a camp](https://chidaoba.com/camps/prepare/): what to bring, travel and arrival.
+
+## Seminars
+- [Seminars](https://chidaoba.com/seminars/): one-day and weekend BJJ, wrestling and judo seminars with top coaches in Tbilisi and around Georgia. Clubs can host one and coaches can teach one with CHIDAOBA.
+- No seminar is announced right now. New ones appear on https://chidaoba.com/seminars/
+Past seminars:
+- Leg locks with Muhammad Kurbanov: Five-time world champion and black belt under Rousimar Palhares (Toquinho).
+- Wrestling fundamentals for grapplers with Oto Adeishvili: U20 European champion, with many Georgian and international titles.
 
 ## Shop
-- [Shop](https://chidaoba.com/shop/): BJJ gis and belts (men, women, kids), judogi and judo belts, wrestling singlets, shoes, headgear and knee pads, rashguards, fight shorts, spats and compression wear, bags and training gear, hoodies and T-shirts. Ordered on WhatsApp.
+- [Shop](https://chidaoba.com/shop/): judo and BJJ gis, belts, rashguards, spats, singlets, shorts, gear and clothing for men, women and kids. Filter by Men, Women or Kids, by sport and by brand (ABJARI, Sakura). Prices on request; orders on WhatsApp.
 
 ## Georgia and the sport
-- [Why train in Georgia](https://chidaoba.com/georgia/): Georgia's Olympic, world and European champions in judo and wrestling, the growing BJJ scene, mountains, sea, food and practical travel information.
-- [About Chidaoba](https://chidaoba.com/culture/): the history and rules of chidaoba, Georgian folk wrestling, and why the brand carries its name.
+- [Why train in Georgia](https://chidaoba.com/georgia/): Georgia's Olympic, world and European champions in judo and wrestling, the growing BJJ scene, mountains, sea, food and practical travel information (visas, safety, flights).
+- [About chidaoba](https://chidaoba.com/culture/): the history and rules of Georgian folk wrestling, and why CHIDAOBA carries its name.
+- [Partners](https://chidaoba.com/partners/): organisations CHIDAOBA works with, and how clubs, brands, events and venues can partner.
 
 ## Contact
+- [Contact page](https://chidaoba.com/contact/): message form, WhatsApp button and email.
 - Email: chidaobaculture@gmail.com
-- WhatsApp: the WhatsApp button on https://chidaoba.com/contact/
 - Instagram: https://www.instagram.com/chidaobaculture/
-- Georgian version of the site: https://chidaoba.com/ka/
+- Facebook: https://www.facebook.com/chidaoba

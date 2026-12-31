@@ -1,0 +1,31 @@
+# Tells Bing (which ChatGPT and Copilot search use), Yandex and other IndexNow engines when pages change.
+# Runs after each push to main, once GitHub Pages has had time to publish. Only pages whose sitemap date is today are sent.
+name: Tell search engines about changed pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for the site to publish
+        run: sleep 150
+      - name: Send changed pages to IndexNow
+        run: |
+          KEY=$(tr -d '\n' < _src/indexnow_key.txt)
+          TODAY=$(date -u +%F)
+          URLS=$(python3 - "$TODAY" <<'PY'
+          import re, sys, json
+          s = open("sitemap.xml").read()
+          urls = [u for u, d in re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", s) if d == sys.argv[1] or "manual" in sys.argv]
+          print(json.dumps(urls))
+          PY
+          )
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then URLS=$(python3 -c "import re,json;print(json.dumps(re.findall(r'<loc>([^<]+)</loc>',open('sitemap.xml').read())))"); fi
+          echo "Pages: $URLS"
+          if [ "$URLS" = "[]" ]; then echo "Nothing changed today."; exit 0; fi
+          curl -s -o /dev/null -w "IndexNow answered %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"chidaoba.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://chidaoba.com/$KEY.txt\",\"urlList\":$URLS}"

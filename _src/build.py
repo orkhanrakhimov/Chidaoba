@@ -75,11 +75,20 @@ def og_url(path):
     u = OG_ABS.get(path) or f"https://chidaoba.com/assets/img/{og_img(path)}"
     return u + ("&" if "?" in u else "?") + "v=" + OG_V if u.startswith("https://chidaoba.com/") else u
 
+ORG_DESC = ("CHIDAOBA runs BJJ, grappling, wrestling and judo training camps and seminars in Georgia (the country), "
+            "with local coaches, accommodation and meals, and sells gear from its partners ABJARI and Sakura. "
+            "It is named after chidaoba, the traditional Georgian wrestling listed by UNESCO.")
+SAME_AS = [IG, FB]  # add YouTube, X and TikTok addresses here when known
+
 def org_ld():
     d = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "@id": "https://chidaoba.com/#org", "name": "CHIDAOBA", "url": "https://chidaoba.com/",
-         "logo": "https://chidaoba.com/assets/img/icon-512.png", "email": EMAIL,
-         "sameAs": [IG, FB], "address": {"@type": "PostalAddress", "addressCountry": "GE"}},
+        {"@type": "SportsOrganization", "@id": "https://chidaoba.com/#org", "name": "CHIDAOBA", "url": "https://chidaoba.com/",
+         "logo": "https://chidaoba.com/assets/img/icon-512.png", "image": "https://chidaoba.com/assets/img/og-home.png", "email": EMAIL,
+         "description": ORG_DESC, "foundingLocation": {"@type": "Place", "name": "Tbilisi, Georgia"},
+         "areaServed": {"@type": "Country", "name": "Georgia"}, "sport": ["Brazilian jiu-jitsu", "Grappling", "Wrestling", "Judo"],
+         "knowsAbout": ["Brazilian jiu-jitsu", "No-gi grappling", "Freestyle wrestling", "Greco-Roman wrestling", "Judo", "Chidaoba, Georgian folk wrestling", "Training camps in Georgia"],
+         "sameAs": SAME_AS, "address": {"@type": "PostalAddress", "addressLocality": "Tbilisi", "addressCountry": "GE"},
+         "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL, "availableLanguage": ["English", "Georgian", "Russian"]}},
         {"@type": "WebSite", "@id": "https://chidaoba.com/#site", "name": "CHIDAOBA", "url": "https://chidaoba.com/",
          "inLanguage": "en", "publisher": {"@id": "https://chidaoba.com/#org"}}]}
     return '\n<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
@@ -749,6 +758,15 @@ def _url(c, lang):
     u = CAMP_URLS.get(c["slug"], "/camps/camp/?c=" + c["slug"])
     return ("/ka" + u) if lang == "ka" else u
 def _e(s): return html.escape(str(s or ""))
+DISC_LD = {"bjj": "Brazilian jiu-jitsu", "grappling": "Grappling", "wrestling": "Wrestling", "judo": "Judo"}
+def event_ld(slug):
+    """A camp's or seminar's own questions and answers as structured data, read by Google and AI assistants."""
+    c = next((x for x in _camps() if x.get("slug") == slug), None)
+    if not c or c.get("status") != "published": return ""
+    qa = [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in (c.get("faq") or []) if f.get("q") and f.get("a")]
+    if not qa: return ""
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa}, ensure_ascii=False) + '</script>'
+
 def camp_static(slug, lang):
     """The main facts of one camp as plain HTML. The camp script replaces it with the full page."""
     c = next((x for x in _camps() if x.get("slug") == slug), None)
@@ -776,11 +794,15 @@ def camp_static(slug, lang):
     if c.get("start_date"):
         ev = {"@context": "https://schema.org", "@type": "Event", "name": c.get("title"), "startDate": c["start_date"][:10], "endDate": (c.get("end_date") or c["start_date"])[:10],
               "eventStatus": "https://schema.org/EventCancelled" if c.get("status") == "cancelled" else "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-              "location": {"@type": "Place", "name": c.get("venue") or where, "address": where}, "description": c.get("summary") or "",
-              "organizer": {"@type": "Organization", "name": "CHIDAOBA", "url": SITE}, "url": SITE + _url(c, lang)}
+              "location": {"@type": "Place", "name": c.get("venue") or where, "address": {"@type": "PostalAddress", "addressLocality": c.get("city") or where, "addressCountry": "GE",
+                           **({"streetAddress": c["address"]} if c.get("address") else {})}}, "description": c.get("summary") or "",
+              "sport": DISC_LD.get(c.get("discipline"), "Martial arts"),
+              "organizer": {"@type": "SportsOrganization", "@id": SITE + "/#org", "name": "CHIDAOBA", "url": SITE}, "url": SITE + _url(c, lang)}
+        if c.get("age_min"): ev["typicalAgeRange"] = str(c["age_min"]) + "-"
         if c.get("cover_url"): ev["image"] = [c["cover_url"]]
         pr = [p.get("price") for p in (c.get("packages") or []) if p.get("price") is not None]
-        if pr: ev["offers"] = {"@type": "Offer", "price": min(pr), "priceCurrency": c.get("currency") or "EUR", "availability": "https://schema.org/InStock", "url": SITE + _url(c, lang)}
+        if pr: ev["offers"] = [{"@type": "Offer", "name": p.get("name"), "price": p["price"], "priceCurrency": c.get("currency") or "EUR", "availability": "https://schema.org/InStock", "url": SITE + _url(c, lang)}
+                               for p in (c.get("packages") or []) if p.get("price") is not None]
         co = [k.get("name") for k in (c.get("coaches") or []) if k.get("name")]
         if co: ev["performer"] = [{"@type": "Person", "name": n} for n in co]
         out += '<script type="application/ld+json">' + json.dumps(ev, ensure_ascii=False) + "</script>"
@@ -1636,33 +1658,63 @@ def contact():
 }})();
 </script>"""
 
-LLMS = """# CHIDAOBA
+def llms_txt():
+    """The site summary AI assistants read first (llms.txt). Camps and seminars come from the data, so new events appear by themselves."""
+    def ev_line(c):
+        where = ", ".join(x for x in (c.get("venue"), c.get("city"), c.get("country")) if x)
+        when = _dates(c, "en") if c.get("start_date") else (c.get("dates_note") or "dates to be announced")
+        pr = [p["price"] for p in (c.get("packages") or []) if p.get("price") not in (None, "")]
+        price = f', from {min(pr)} {c.get("currency") or "GEL"}' if pr else ""
+        when = when.replace(" – ", " to ").replace("–", " to ")
+        return f'- [{c.get("title")}]({SITE}{CAMP_URLS.get(c.get("slug"), "/camps/")}): {when}{", " + where if where else ""}{price}. {c.get("summary") or ""}'.rstrip()
+    live = [c for c in _camps() if c.get("status") == "published"]
+    camps_l = "\n".join(ev_line(c) for c in live if (c.get("kind") or "camp") == "camp") or "- New camps are announced on https://chidaoba.com/camps/"
+    sems_l = "\n".join(ev_line(c) for c in live if c.get("kind") == "seminar") or "- No seminar is announced right now. New ones appear on https://chidaoba.com/seminars/"
+    past = "\n".join(f'- {x["title"]} with {x["coach"]}: {x["bio"]}' for x in PAST_SEMINARS)
+    return f"""# CHIDAOBA
 
-> CHIDAOBA is a sports brand from Georgia (the country), named after chidaoba, the traditional Georgian wrestling listed by UNESCO in 2018. It runs BJJ, grappling, wrestling and judo training camps in Georgia and sells BJJ gis, judogi, wrestling singlets and shoes, rashguards, fight shorts and training gear, ordered on WhatsApp. The site is in English and Georgian.
+> {ORG_DESC} Website: https://chidaoba.com. Based in Tbilisi. Bookings and orders are made on WhatsApp or by email, with no online payment and no deposit for camps.
+
+## Quick facts
+- What: training camps and seminars for Brazilian jiu-jitsu (BJJ), no-gi grappling, freestyle and Greco-Roman wrestling, and judo, in Georgia.
+- Who for: athletes from abroad and from Georgia, adults, teenagers and kids (age depends on the camp), all levels unless a camp says otherwise.
+- Camps include: training with local coaches, accommodation and meals. Each camp page lists dates, place, price, what is included and answers to common questions.
+- Gear: the shop sells gear from partner brands ABJARI (Georgian combat sports gear: judo and jiu-jitsu gis, rashguards, spats, sportswear) and Sakura (custom judo and BJJ sets, made to order through ABJARI). A size finder gives sizes from height and weight. Orders are sent on WhatsApp.
+- Partners: ADCC Georgia (submission grappling events, home of the Caucasus Championship) and ABJARI.
+- Name: chidaoba (ჭიდაობა) is Georgian folk wrestling, listed by UNESCO as Intangible Cultural Heritage in 2018.
 
 ## Camps
-- [Training camps in Georgia](https://chidaoba.com/camps/): BJJ and grappling, freestyle and Greco-Roman wrestling, and judo camps with local coaches, accommodation and meals. Requests are free, with no deposit.
-- [Black Eagle BJJ Winter Camp, Bakuriani 2027](https://chidaoba.com/camps/bakuriani-winter-2027/): 19 to 24 January 2027 at Hotel Eurika, Bakuriani, Georgia. Brazilian jiu-jitsu for kids from 7, teenagers and adults, run by Black Eagle BJJ from Rustavi. Three sessions and three meals a day, 900 GEL including the bus from Rustavi.
-- [BJJ and Grappling Camp, Spring 2027](https://chidaoba.com/camps/spring-2027/): in Svaneti, Georgia, at a mountain sports complex with an 800 m2 training hall, limited to 40 people. Dates and prices to be announced.
-- [Venue: Ilia Gabliani Sports Complex](https://chidaoba.com/camps/venue/?v=mulakhi): Mulakhi, Upper Svaneti. Training hall with tatami, 11 rooms for 40 people, three to four meals a day.
+- [All training camps in Georgia](https://chidaoba.com/camps/): BJJ and grappling, wrestling and judo camps.
+- [BJJ and grappling camps in Georgia](https://chidaoba.com/camps/bjj-grappling-georgia/)
+- [Wrestling camps in Georgia](https://chidaoba.com/camps/wrestling-georgia/)
+- [Judo camps in Georgia](https://chidaoba.com/camps/judo-georgia/)
+{camps_l}
+- [How to prepare for a camp](https://chidaoba.com/camps/prepare/): what to bring, travel and arrival.
+
+## Seminars
+- [Seminars](https://chidaoba.com/seminars/): one-day and weekend BJJ, wrestling and judo seminars with top coaches in Tbilisi and around Georgia. Clubs can host one and coaches can teach one with CHIDAOBA.
+{sems_l}
+Past seminars:
+{past}
 
 ## Shop
-- [Shop](https://chidaoba.com/shop/): BJJ gis and belts (men, women, kids), judogi and judo belts, wrestling singlets, shoes, headgear and knee pads, rashguards, fight shorts, spats and compression wear, bags and training gear, hoodies and T-shirts. Ordered on WhatsApp.
+- [Shop](https://chidaoba.com/shop/): judo and BJJ gis, belts, rashguards, spats, singlets, shorts, gear and clothing for men, women and kids. Filter by Men, Women or Kids, by sport and by brand (ABJARI, Sakura). Prices on request; orders on WhatsApp.
 
 ## Georgia and the sport
-- [Why train in Georgia](https://chidaoba.com/georgia/): Georgia's Olympic, world and European champions in judo and wrestling, the growing BJJ scene, mountains, sea, food and practical travel information.
-- [About Chidaoba](https://chidaoba.com/culture/): the history and rules of chidaoba, Georgian folk wrestling, and why the brand carries its name.
+- [Why train in Georgia](https://chidaoba.com/georgia/): Georgia's Olympic, world and European champions in judo and wrestling, the growing BJJ scene, mountains, sea, food and practical travel information (visas, safety, flights).
+- [About chidaoba](https://chidaoba.com/culture/): the history and rules of Georgian folk wrestling, and why CHIDAOBA carries its name.
+- [Partners](https://chidaoba.com/partners/): organisations CHIDAOBA works with, and how clubs, brands, events and venues can partner.
 
 ## Contact
-- Email: chidaobaculture@gmail.com
-- WhatsApp: the WhatsApp button on https://chidaoba.com/contact/
-- Instagram: https://www.instagram.com/chidaobaculture/
-- Georgian version of the site: https://chidaoba.com/ka/
+- [Contact page](https://chidaoba.com/contact/): message form, WhatsApp button and email.
+- Email: {EMAIL}
+- Instagram: {IG}
+- Facebook: {FB}
 """
 
 PAGES = [
     ("/", "index.html", "CHIDAOBA | BJJ, Wrestling and Judo Camps in Georgia",
-     "Born in Georgia, CHIDAOBA brings wrestling heritage into modern grappling culture through training camps, apparel and a growing community of athletes.", home),
+     "BJJ, grappling, wrestling and judo training camps and seminars in Georgia, with coaches, rooms and meals. Gear from ABJARI and Sakura. Book on WhatsApp.", home),
     ("/georgia/", "georgia/index.html", "Why Train in Georgia: Judo, Wrestling and BJJ | CHIDAOBA",
      "Why train in Georgia: a wrestling culture centuries old, Olympic and world champions, booming BJJ, the Caucasus mountains, the Black Sea and the Georgian table.", georgia),
     ("/culture/", "culture/index.html", "Our story | Chidaoba and the CHIDAOBA brand",
@@ -1777,6 +1829,7 @@ if __name__ == "__main__":
             # camp details from the database copy, in the page's language (placed after translation)
             slug = re.search(r'CHD_CAMP_SLUG="([^"]+)"', d)
             d = d.replace("<!--CAMPSTATIC-->", camp_static(slug.group(1), lang) if slug else "")
+            if slug and lang == "en": d = d.replace("</body>", event_ld(slug.group(1)) + "</body>", 1)
             d = re.sub(r"<!--CAMPLIST:(\w+)-->", lambda m: camps_static_list(lang, None if m.group(1) == "all" else m.group(1)), d)
             sem = camps_static_list(lang, kind="seminar")
             d = d.replace("<!--SEMLIST-->", sem).replace("<!--SEMEMPTY-->", " hidden" if sem else "").replace("<!--SEMHID-->", "" if sem else " hidden")
@@ -1858,8 +1911,9 @@ if __name__ == "__main__":
                 f'<script>location.replace("{_to}")</script></head><body><a href="{_to}">CHIDAOBA</a></body></html>')
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
-    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot"]
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+            "Google-Extended", "Applebot", "Applebot-Extended", "DuckAssistBot", "Meta-ExternalAgent", "MistralAI-User", "CCBot", "*"]
     open(os.path.join(ROOT, "robots.txt"), "w").write("".join(f"User-agent: {b}\nAllow: /\nDisallow: /admin/\n\n" for b in bots) +
         "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: https://chidaoba.com/sitemap.xml\n")
-    open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(LLMS)
+    open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(llms_txt())
     print("built", len(PAGES), "pages x", 1 + len(trs), "languages")

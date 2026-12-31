@@ -26,7 +26,15 @@ User-agent: Claude-SearchBot
 Allow: /
 Disallow: /admin/
 
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+
 User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Perplexity-User
 Allow: /
 Disallow: /admin/
 
@@ -35,6 +43,30 @@ Allow: /
 Disallow: /admin/
 
 User-agent: Applebot
+Allow: /
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /admin/
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+
+User-agent: *
 Allow: /
 Disallow: /admin/
 
