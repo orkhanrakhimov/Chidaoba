@@ -224,7 +224,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "178"
+ASSET_V = "179"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -1151,8 +1151,9 @@ def shop():
           <div class="prow">{"".join(tile(p) for p in items)}</div></div>'''
         nav = '<div class="prow-nav"><button type="button" class="prow-btn" data-dir="-1" aria-label="Scroll left">‹</button><button type="button" class="prow-btn" data-dir="1" aria-label="Scroll right">›</button></div>'
         depts += f'<section class="dept" id="{k}" data-sport="{k}"><div class="dept-head"><h2 class="display h-md">{n}</h2><p class="lead">{line}</p><button type="button" class="dept-all" data-go="{k}">See all <span class="dept-n"></span></button>{nav}</div><div class="dept-rows">{blocks}</div></section>'
-    who = "".join(f'<button type="button" class="who-btn" data-who="{a}"><b>{t}</b><span>{s}</span></button>' for a, t, s in
-                  [("men", "Men", "Gis, rashguards, shorts and more"), ("women", "Women", "Cut and sized for women"), ("kids", "Kids", "Ages 4 to 13, kids' sizes")])
+    who = "".join(f'<button type="button" class="who-btn" data-who="{a}" aria-pressed="{"true" if a == "all" else "false"}">{t}</button>' for a, t in
+                  [("all", "Everyone"), ("men", "Men"), ("women", "Women"), ("kids", "Kids")])
+    RULER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/></svg>'
     tabs = '<button type="button" data-sport="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" data-sport="{k}" aria-pressed="false">{n}</button>' for k, n, _ in SPORTS)
     SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
     return f"""
@@ -1161,23 +1162,24 @@ def shop():
   <div class="wrap" style="position:relative">
     <h1 class="display h-xl"><span class="ln"><span>Shop</span></span></h1>
     <p class="lead soft fade-load">Gis, fight wear, gear and clothing for BJJ, wrestling and judo. Choose your size, add to your bag and send the order on WhatsApp. No online payment.</p>
-    <p class="shop-q-l fade-load">Who are you shopping for? <button type="button" class="shop-fit-link" data-open-fit>Find my gi size</button></p>
-    <div class="who fade-load">{who}</div>
+    <p class="shop-hero-act fade-load"><button type="button" class="btn btn-primary" data-open-fit>{RULER}<span>Find my size</span></button></p>
   </div>
 </section>
 <div class="shop-bar" id="shop-bar"><div class="wrap sbar">
-  <div class="shop-tabs" role="group" aria-label="Sport">{tabs}</div>
-  <div class="sbar-tools">
-    <label class="who-sel brand-sel"><span class="sr-only">Brand</span><select id="shop-brand"><option value="all">Brands</option>{"".join(f'<option value="{k}">{n}</option>' for k, n in BRANDS)}</select></label>
-    <label class="who-sel"><span class="sr-only">Who for</span><select id="shop-who"><option value="all">Everyone</option><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option></select></label>
-    <button type="button" class="sbar-fit" data-open-fit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/></svg><span>My size</span></button>
-    <button type="button" class="sbar-ic" id="search-open" aria-label="Search">{SEARCH}</button>
+  <div class="sbar-top">
+    <div class="seg-who" role="group" aria-label="Who is it for">{who}</div>
+    <div class="sbar-tools">
+      <button type="button" class="sbar-fit" data-open-fit>{RULER}<span>Find my size</span></button>
+      <button type="button" class="sbar-ic" id="search-open" aria-label="Search">{SEARCH}</button>
+    </div>
   </div>
+  <div class="shop-tabs" role="group" aria-label="Section">{tabs}</div>
   <div class="sbar-search" id="sbar-search" hidden>{SEARCH}<input type="search" id="shop-q" placeholder="Search the shop" aria-label="Search the shop"><button type="button" class="sbar-x" id="search-close" aria-label="Close search">×</button></div>
 </div></div>
 <section class="section light shop-main all-view" id="shop-main"><div class="wrap">
-  <div class="shop-status"><p class="shop-count" id="shop-count" aria-live="polite"></p><button type="button" class="shop-reset" id="shop-reset" hidden>Clear filters</button>
-    <p class="shop-how-s">Choose items and sizes, send your bag on WhatsApp, and we confirm price, stock and delivery.</p></div>
+  <div class="shop-status"><p class="shop-count" id="shop-count" aria-live="polite"></p>
+    <div class="shop-applied" id="shop-applied"></div>
+    <label class="brand-pick"><span>Brand</span><select id="shop-brand"><option value="all">All brands</option>{"".join(f'<option value="{k}">{n}</option>' for k, n in BRANDS)}</select></label></div>
   {depts}
   <div class="shop-empty" id="shop-empty" hidden><h3>No items found</h3><p>Try another category, sport or search.</p></div>
   <div class="shop-note shop-partner" id="abjari"><img src="/assets/img/partners/abjari.webp" alt="ABJARI" width="360" height="260" loading="lazy" decoding="async">
@@ -1206,8 +1208,8 @@ def shop():
 <div class="fitd" id="fitd" hidden role="dialog" aria-modal="true" aria-labelledby="fit-title"><div class="fitd-box">
   <button type="button" class="pv-x fitd-x" id="fitd-x" aria-label="Close">×</button>
   <div class="fitter">
-    <div class="fitter-head"><h2 class="display h-md" id="fit-title">Find my gi size</h2>
-      <p class="body">Enter your height and weight. We show your size for a BJJ gi, a judogi, a belt and tops, and you can open the product with that size already chosen.</p></div>
+    <div class="fitter-head"><h2 class="display h-md" id="fit-title">Find my size</h2>
+      <p class="body">Enter your height and weight to see your size for every item in the shop.</p></div>
     <form class="fitter-form" id="fitter" novalidate>
       <div class="fitter-who" role="group" aria-label="Who is it for">
         <button type="button" data-fw="men" aria-pressed="true">Men</button><button type="button" data-fw="women" aria-pressed="false">Women</button><button type="button" data-fw="kids" aria-pressed="false">Kids</button>
@@ -1218,7 +1220,8 @@ def shop():
       </div>
       <p class="note" id="ff-hint">Height 90 to 220 cm, weight 12 to 160 kg. Sizes are approximate; between two sizes, take the larger one.</p>
     </form>
-    <div class="fitter-out" id="fitter-out" aria-live="polite"><p class="fitter-empty">Your sizes will appear here.</p></div>
+    <div class="fitter-res"><div class="fitter-out" id="fitter-out" aria-live="polite"><p class="fitter-empty">Your sizes will appear here.</p></div>
+      <button type="button" class="btn btn-primary fitter-go" id="fitter-go" hidden>Continue shopping {arrow()}</button></div>
   </div>
 </div></div>
 <aside class="bagd" id="bagd" hidden aria-label="Bag"><div class="bagd-box">

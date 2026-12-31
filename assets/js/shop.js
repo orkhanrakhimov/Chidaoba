@@ -68,11 +68,9 @@
     });
     $('#shop-empty').hidden = shown > 0;
     $('#shop-count').textContent = shown === 1 ? T('1 item', '1 ნივთი') : shown + T(' items', ' ნივთი');
-    $('#shop-reset').hidden = state.sport === 'all' && state.aud === 'all' && state.brand === 'all' && !state.q;
+    applied();
     var bs = $('#shop-brand'); if (bs) { bs.value = state.brand; bs.parentNode.classList.toggle('on', state.brand !== 'all'); }
     $$('.shop-tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sport === state.sport ? 'true' : 'false'); });
-    $('#shop-who').value = state.aud;
-    $('#shop-who').parentNode.classList.toggle('on', state.aud !== 'all');
     $$('.who-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.who === state.aud ? 'true' : 'false'); });
     navs();
     try {
@@ -86,11 +84,29 @@
     if (window.scrollY > y + 40 || window.scrollY < y - 40) window.scrollTo({ top: y, behavior: 'smooth' });
   }
   $$('.shop-tabs button').forEach(function (b) { b.addEventListener('click', function () { state.sport = b.dataset.sport; apply(); toTop(); }); });
-  $('#shop-who').addEventListener('change', function (ev) { state.aud = ev.target.value; apply(); toTop(); });
   if ($('#shop-brand')) $('#shop-brand').addEventListener('change', function (ev) { state.brand = ev.target.value; apply(); toTop(); });
-  $$('.who-btn').forEach(function (b) { b.addEventListener('click', function () { state.aud = b.dataset.who; state.sport = 'all'; apply(); toTop(); }); });
+  $$('.who-btn').forEach(function (b) { b.addEventListener('click', function () { state.aud = b.dataset.who; apply(); toTop(); }); });
   $('#shop-q').addEventListener('input', function (ev) { state.q = ev.target.value.trim(); if (state.q) state.sport = 'all'; apply(); });
-  $('#shop-reset').addEventListener('click', function () { state = { sport: 'all', aud: 'all', brand: 'all', q: '' }; $('#shop-q').value = ''; closeSearch(); apply(); });
+  // the filters in use, shown together above the products; each one can be removed
+  var WHO_NAME = { men: T('Men', 'მამაკაცები'), women: T('Women', 'ქალები'), kids: T('Kids', 'ბავშვები') };
+  function applied() {
+    var box = $('#shop-applied'); if (!box) return;
+    var chips = [];
+    if (state.aud !== 'all') chips.push(['aud', WHO_NAME[state.aud]]);
+    if (state.sport !== 'all') { var tb = $('.shop-tabs [data-sport="' + state.sport + '"]'); chips.push(['sport', tb ? tb.textContent : state.sport]); }
+    if (state.brand !== 'all') { var bo = $('#shop-brand option[value="' + state.brand + '"]'); chips.push(['brand', bo ? bo.textContent : state.brand]); }
+    if (state.q) chips.push(['q', '“' + state.q + '”']);
+    box.innerHTML = chips.map(function (c) { return '<button type="button" class="chip" data-x="' + c[0] + '" aria-label="' + T('Remove filter: ', 'ფილტრის მოხსნა: ') + esc(c[1]) + '">' + esc(c[1]) + '<i aria-hidden="true">×</i></button>'; }).join('') +
+      (chips.length > 1 ? '<button type="button" class="chip-clear" data-x="all">' + T('Clear all', 'ყველას გასუფთავება') + '</button>' : '');
+  }
+  $('#shop-applied').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-x]'); if (!b) return; var x = b.dataset.x;
+    if (x === 'aud' || x === 'all') state.aud = 'all';
+    if (x === 'sport' || x === 'all') state.sport = 'all';
+    if (x === 'brand' || x === 'all') state.brand = 'all';
+    if (x === 'q' || x === 'all') { state.q = ''; $('#shop-q').value = ''; closeSearch(); }
+    apply();
+  });
 
   // search opens over the bar
   var sb = $('#sbar-search');
@@ -171,10 +187,12 @@
     var g = GUIDES[p.guide] || null;
     $('#pv-guide').hidden = !g; $('#pv-sg').hidden = true;
     $('#pv-sg').innerHTML = g ? '<table>' + g.map(function (r, i) { return '<tr>' + r.map(function (c) { return i ? '<td>' + esc(c) + '</td>' : '<th>' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</table><p class="note">' + T('Approximate sizes. Between two sizes? Take the larger one or message us.', 'მიახლოებითი ზომებია. ორ ზომას შორის ხართ? აიღეთ უფრო დიდი ან მოგვწერეთ.') + '</p>' : '';
-    var canFit = g && col(g, H) > 0;
-    $('#pv-fit').hidden = !canFit; $('#fit-w-l').hidden = !(g && col(g, W) > 0);
+    var canFit = !!(p.guide && sizeForGuide(p.guide, { fw: fwOf(p), h: 170, w: 70 }));
+    $('#pv-fit').hidden = !canFit; $('#fit-w-l').hidden = !/^(gi|gi_w|gi_k|belt|belt_k|top|top_w|shorts)$/.test(p.guide || '');
     $('#fit-h').value = ''; $('#fit-w').value = ''; $('#fit-out').textContent = '';
     $('#pv-q').textContent = '1'; $('#pv-msg').textContent = '';
+    var sf = getFit();
+    if (!presize && sf && p.guide) { var zz = sizeForGuide(p.guide, sf); if (zz && p.sizes.indexOf(zz) >= 0) { presize = zz; $('#fit-h').value = sf.h; $('#fit-w').value = sf.w || ''; } }
     if (presize && p.sizes.indexOf(presize) >= 0) { sel.size = presize; $('#fit-out').textContent = T('Size ' + presize + ' chosen from your height and weight.', 'ზომა ' + presize + ' შეირჩა თქვენი სიმაღლისა და წონის მიხედვით.'); }
     draw();
     pv.hidden = false; document.body.classList.add('modal-open');
@@ -227,11 +245,12 @@
     return true;
   }
   function fit() {
-    var p = P[cur], g = GUIDES[p.guide], h = +$('#fit-h').value, w = +$('#fit-w').value;
-    if (!g || (!h && !w)) { $('#fit-out').textContent = ''; return; }
-    var z = findSize(g, h, w);
-    if (z && p.sizes.indexOf(z) < 0) z = h < rng(g[1][col(g, H)])[0] ? p.sizes[0] : p.sizes[p.sizes.length - 1];
+    var p = P[cur], h = +$('#fit-h').value, w = +$('#fit-w').value;
+    if (!p.guide || !h || h < 90 || h > 220) { $('#fit-out').textContent = ''; return; }
+    var f = { fw: fwOf(p), h: h, w: (w >= 12 && w <= 160) ? w : 0 }, z = sizeForGuide(p.guide, f);
+    if (z && p.sizes.indexOf(z) < 0) z = null;
     if (!z) return;
+    putFit(f);
     sel.size = z; draw();
     $('#fit-out').textContent = T('We suggest size ' + z + '. Between sizes? Take the larger one or message us.', 'გირჩევთ ზომას ' + z + '. ორ ზომას შორის ხართ? აიღეთ უფრო დიდი ან მოგვწერეთ.');
   }
@@ -339,55 +358,85 @@
       .catch(function (err) { if (window.console) console.warn('shop: using built-in catalogue', err && err.message); });
   }
 
-  // ---------- size finder section: one height and weight, sizes for every gi and top ----------
-  var FIT = {
-    men:   [['gi', 'bjj-gi', T('BJJ gi', 'BJJ კიმონო')], ['judogi', 'judogi', T('Judogi', 'ძიუდოს კიმონო')], ['beltFromGi', 'bjj-belt', T('BJJ belt', 'BJJ ქამარი')], ['top', 'rashguard-long-sleeve', T('Rashguard and tops', 'რაშგარდი და მაისურები')]],
-    women: [['gi_w', 'women-s-bjj-gi', T("Women's BJJ gi", 'ქალის BJJ კიმონო')], ['judogi', 'judogi', T('Judogi', 'ძიუდოს კიმონო')], ['beltFromGi', 'bjj-belt', T('BJJ belt', 'BJJ ქამარი')], ['top_w', 'women-s-rashguard', T('Rashguard and tops', 'რაშგარდი და მაისურები')]],
-    kids:  [['gi_k', 'kids-bjj-gi', T('Kids BJJ gi', 'საბავშვო BJJ კიმონო')], ['judogi', 'kids-judogi', T('Kids judogi', 'საბავშვო ძიუდოს კიმონო')], ['beltK', 'kids-bjj-belt', T('Kids BJJ belt', 'საბავშვო BJJ ქამარი')], ['kids', 'kids-rashguard', T('Rashguard and tops', 'რაშგარდი და მაისურები')]]
-  };
-  var fw = 'men';
-  function giToBelt(z) { return { A0: 'A1', A1: 'A1', A2: 'A2', A3: 'A3', A4: 'A4', A5: 'A4' }[z] || null; }
-  function giToKidBelt(z) { return { M000: 'M0', M00: 'M0', M0: 'M0', M1: 'M1', M2: 'M2', M3: 'M3', M4: 'M4' }[z] || null; }
+  // ---------- size finder: one height and weight, a size for every kind of item ----------
+  var fw = 'men', FKEY = 'chd_fit';
+  function fwOf(p) { return p.aud === 'women' ? 'women' : p.aud === 'kids' ? 'kids' : 'men'; }
+  function getFit() { try { var f = JSON.parse(localStorage.getItem(FKEY) || 'null'); return f && f.h ? f : null; } catch (e) { return null; } }
+  function putFit(f) { try { localStorage.setItem(FKEY, JSON.stringify(f)); } catch (e) { } }
+  var LETTERS = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  function byLimits(v, lim, sizes) { for (var i = 0; i < lim.length; i++) if (v < lim[i]) return sizes[i]; return sizes[sizes.length - 1]; }
+  function bigger(a, b, order) { return order.indexOf(a) >= order.indexOf(b) ? a : b; }
   function clampSize(g, ci, v) { var first = rng(g[1][ci]), lastR = rng(g[g.length - 1][ci]); return v < first[0] ? g[1][0] : (v > lastR[1] ? g[g.length - 1][0] : null); }
+  function giSize(key, h, w) { var g = GUIDES[key]; return g ? (findSize(g, h, w) || clampSize(g, col(g, H), h)) : null; }
+  // tops, rashguards, spats, singlets: height gives a size, a heavier build moves it up
+  function topSize(women, h, w) {
+    var byH = women ? byLimits(h, [158, 164, 169, 174], LETTERS.slice(0, 5)) : byLimits(h, [166, 171, 176, 181, 186], LETTERS);
+    if (!w) return byH;
+    var byW = women ? byLimits(w, [52, 58, 65, 73], LETTERS.slice(0, 5)) : byLimits(w, [60, 68, 77, 87, 98], LETTERS);
+    return bigger(byH, byW, LETTERS);
+  }
+  function kidsSize(h) { return byLimits(h, [116, 128, 140, 152], ['4-5 y', '6-7 y', '8-9 y', '10-11 y', '12-13 y']); }
+  function judogiCm(h, kids) { var c = Math.round(h / 10) * 10; return Math.max(kids ? 110 : 150, Math.min(kids ? 160 : 200, c)) + ' cm'; }
+  function judoBelt(j) { var c = parseInt(j); return c <= 120 ? '180 cm' : c <= 140 ? '200 cm' : c <= 150 ? '220 cm' : c <= 160 ? '240 cm' : c <= 180 ? '260 cm' : c <= 190 ? '280 cm' : '300 cm'; }
+  function bjjBelt(gi) { return { A0: 'A1', A1: 'A1', A2: 'A2', A3: 'A3', A4: 'A4', A5: 'A4', F1: 'A1', F2: 'A1', F3: 'A2', F4: 'A2', M000: 'M0', M00: 'M0', M0: 'M0', M1: 'M1', M2: 'M2', M3: 'M3', M4: 'M4' }[gi] || null; }
+  function shortsSize(top) { return { XS: '28', S: '30', M: '32', L: '34', XL: '36', XXL: '38' }[top] || null; }
+  // the size of one product's size guide for a saved height and weight
+  function sizeForGuide(guide, f) {
+    var h = f.h, w = f.w, kids = f.fw === 'kids';
+    switch (guide) {
+      case 'gi': return giSize('gi', h, w);
+      case 'gi_w': return giSize('gi_w', h, w);
+      case 'gi_k': return giSize('gi_k', h, w);
+      case 'belt': return bjjBelt(giSize(f.fw === 'women' ? 'gi_w' : 'gi', h, w));
+      case 'belt_k': return bjjBelt(giSize('gi_k', h, w));
+      case 'judogi': return judogiCm(h, kids || h < 150);
+      case 'jbelt': return judoBelt(judogiCm(h, kids || h < 150));
+      case 'top': return topSize(false, h, w);
+      case 'top_w': return topSize(true, h, w);
+      case 'kids': return kidsSize(h);
+      case 'shorts': return shortsSize(topSize(false, h, w));
+    }
+    return null;
+  }
+  var FIT_ROWS = {
+    men: [['gi', T('BJJ gi', 'BJJ კიმონო')], ['belt', T('BJJ belt', 'BJJ ქამარი')], ['judogi', T('Judogi', 'ძიუდოს კიმონო')], ['jbelt', T('Judo belt', 'ძიუდოს ქამარი')],
+          ['top', T('Rashguards, spats, singlets and tops', 'რაშგარდები, სპატსები, ტრიკოები და ზედები')], ['shorts', T('Fight shorts (waist)', 'შორტები (წელი)')]],
+    women: [['gi_w', T('BJJ gi', 'BJJ კიმონო')], ['belt', T('BJJ belt', 'BJJ ქამარი')], ['judogi', T('Judogi', 'ძიუდოს კიმონო')], ['jbelt', T('Judo belt', 'ძიუდოს ქამარი')],
+            ['top_w', T('Rashguards, leggings, shorts and tops', 'რაშგარდები, ლეგინსები, შორტები და ზედები')]],
+    kids: [['gi_k', T('BJJ gi', 'BJJ კიმონო')], ['belt_k', T('BJJ belt', 'BJJ ქამარი')], ['judogi', T('Judogi', 'ძიუდოს კიმონო')], ['jbelt', T('Judo belt', 'ძიუდოს ქამარი')],
+           ['kids', T('Rashguards, singlets, shorts and clothing', 'რაშგარდები, ტრიკოები, შორტები და ტანსაცმელი')]]
+  };
   function runFit() {
     var out = $('#fitter-out'); if (!out) return;
-    var h = +$('#ff-h').value, w = +$('#ff-w').value;
-    if (!h || h < 90 || h > 220) { out.innerHTML = '<p class="fitter-empty">' + (h ? T('Enter a height between 90 and 220 cm.', 'შეიყვანეთ სიმაღლე 90-დან 220 სმ-მდე.') : T('Your sizes will appear here.', 'თქვენი ზომები აქ გამოჩნდება.')) + '</p>'; return; }
+    var h = +$('#ff-h').value, w = +$('#ff-w').value, go = $('#fitter-go');
+    if (!h || h < 90 || h > 220) { out.innerHTML = '<p class="fitter-empty">' + (h ? T('Enter a height between 90 and 220 cm.', 'შეიყვანეთ სიმაღლე 90-დან 220 სმ-მდე.') : T('Your sizes will appear here.', 'თქვენი ზომები აქ გამოჩნდება.')) + '</p>'; if (go) go.hidden = true; return; }
     if (w && (w < 12 || w > 160)) w = 0;
-    var giSize = null, rows = [];
-    FIT[fw].forEach(function (f) {
-      var key = f[0], pid = f[1], label = f[2], z = null;
-      if (key === 'beltFromGi') z = giToBelt(giSize);
-      else if (key === 'beltK') z = giToKidBelt(giSize);
-      else {
-        var g = GUIDES[key]; if (!g) return;
-        z = findSize(g, h, w) || clampSize(g, col(g, H), h);
-        if (key === 'judogi') { var hc = Math.round(h / 10) * 10; z = Math.max(110, Math.min(200, hc)) + ' cm'; }
-        if (key.indexOf('gi') === 0) giSize = z;
-      }
-      var p = P[pid];
-      if (!z || !p) return;
-      if (p.sizes.indexOf(z) < 0) z = p.sizes.reduce(function (best, s) { return Math.abs(parseInt(s) - parseInt(z)) < Math.abs(parseInt(best) - parseInt(z)) ? s : best; }, p.sizes[0]);
-      rows.push('<div class="fit-row"><span class="fit-what">' + esc(label) + '</span><b class="fit-size">' + esc(z) + '</b>' +
-        '<button type="button" class="fit-go" data-pid="' + esc(pid) + '" data-size="' + esc(z) + '">' + T('Choose colour', 'ფერის არჩევა') + '</button></div>');
-    });
-    out.innerHTML = rows.length ? rows.join('') + '<p class="note">' + (w ? '' : T('Add your weight for a more accurate gi size. ', 'დაამატეთ წონა კიმონოს უფრო ზუსტი ზომისთვის. ')) + T('Not sure? Send your height and weight with your order and we will check.', 'არ ხართ დარწმუნებული? შეკვეთასთან ერთად მოგვწერეთ სიმაღლე და წონა და გადავამოწმებთ.') + '</p>' : '';
+    var f = { fw: fw, h: h, w: w };
+    var rows = FIT_ROWS[fw].map(function (r) { var z = sizeForGuide(r[0], f); return z ? '<div class="fit-row"><span class="fit-what">' + esc(r[1]) + '</span><b class="fit-size">' + esc(z) + '</b></div>' : ''; }).join('');
+    out.innerHTML = '<p class="fitter-h">' + T('Your sizes', 'თქვენი ზომები') + '</p>' + rows +
+      '<p class="note">' + (w ? '' : T('Add your weight for a more accurate size. ', 'დაამატეთ წონა უფრო ზუსტი ზომისთვის. ')) + T('Shoes: your usual EU shoe size. Between two sizes, take the larger one.', 'ფეხსაცმელი: თქვენი ჩვეული EU ზომა. ორ ზომას შორის აიღეთ უფრო დიდი.') + '</p>';
+    if (go) go.hidden = false;
+    putFit(f);
     if (window.CHD_TRACK && !runFit._t) { runFit._t = 1; window.CHD_TRACK('size_finder', fw); }
+  }
+  function setFw(v) {
+    fw = v; $$('.fitter-who button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.fw === fw ? 'true' : 'false'); });
+    $('#ff-h').placeholder = fw === 'kids' ? '130' : (fw === 'women' ? '165' : '175'); $('#ff-w').placeholder = fw === 'kids' ? '28' : (fw === 'women' ? '60' : '75');
   }
   if ($('#fitter')) {
     $('#fitter').addEventListener('submit', function (ev) { ev.preventDefault(); runFit(); });
     $('#ff-h').addEventListener('input', runFit); $('#ff-w').addEventListener('input', runFit);
-    $$('.fitter-who button').forEach(function (b) { b.addEventListener('click', function () {
-      fw = b.dataset.fw; $$('.fitter-who button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      $('#ff-h').placeholder = fw === 'kids' ? '130' : (fw === 'women' ? '165' : '175'); $('#ff-w').placeholder = fw === 'kids' ? '28' : (fw === 'women' ? '60' : '75');
-      runFit();
-    }); });
-    $('#fitter-out').addEventListener('click', function (ev) { var b = ev.target.closest('.fit-go'); if (b) { closeFit(true); open(b.dataset.pid, b.dataset.size); } });
+    $$('.fitter-who button').forEach(function (b) { b.addEventListener('click', function () { setFw(b.dataset.fw); runFit(); }); });
+    // continue shopping: the shop shows this person's items, and products open with their size chosen
+    $('#fitter-go').addEventListener('click', function () { state.aud = fw; closeFit(true); apply(); toTop(); });
   }
   // the size finder opens as a window from the "Find my gi size" and "My size" buttons
   var fitd = $('#fitd'), fitLast = null;
   function openFit() {
     if (!fitd) return; fitLast = document.activeElement;
+    var sf = getFit(); setFw(state.aud !== 'all' ? state.aud : (sf ? sf.fw : 'men'));
+    if (sf && !$('#ff-h').value) { $('#ff-h').value = sf.h; $('#ff-w').value = sf.w || ''; }
+    runFit();
     fitd.hidden = false; document.body.classList.add('modal-open');
     try { history.replaceState(null, '', location.pathname + location.search + '#fit'); } catch (e) { }
     setTimeout(function () { $('#ff-h').focus(); }, 30);
