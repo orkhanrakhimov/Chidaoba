@@ -546,7 +546,8 @@
       '<div class="prod-ed"><div>' +
       sec('Product', '<div class="g2">' + inp('name', 'Name', p.name, 'text', ' required') + inp('name_ka', 'Name in Georgian', p.name_ka) + '</div>' +
         area('description', 'Short description', p.description) + area('description_ka', 'Short description in Georgian', p.description_ka) +
-        '<div class="g3">' + sel('sport', 'Section', p.sport, so) + '<div class="field"><label for="e-category">Category</label><select id="e-category" name="category"></select></div>' + sel('audience', 'For', p.audience, META.audience) + '</div>') +
+        '<div class="g3">' + sel('sport', 'Section', p.sport, so) + '<div class="field"><label for="e-category">Category</label><select id="e-category" name="category"></select></div>' + sel('audience', 'For', p.audience, META.audience) + '</div>' +
+        '<div class="g3">' + sel('brand', 'Brand', p.brand || 'chidaoba', META.brands || { chidaoba: 'CHIDAOBA' }) + '</div>') +
       sec('Sizes & colours', inp('sizes', 'Sizes (comma separated)', (p.sizes || []).join(', '), 'text', ' placeholder="XS, S, M, L, XL"') + '<div class="sz-sets">' + sets + '</div>' +
         '<div class="g2">' + sel('size_guide', 'Size guide shown to buyers', p.size_guide || '', META.guides) + '</div>' +
         '<div class="field full"><label>Colours (first one is shown on the card)</label><div class="sw-picks">' + swatches + '</div></div>') +
@@ -568,7 +569,7 @@
         sizes: E.sizes.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean),
         colours: $$('input[name="colour"]:checked', form).map(function (c) { return c.value; }),
         size_guide: E.size_guide.value, drawing: E.drawing.value, price: E.price.value === '' ? null : +E.price.value, currency: E.currency.value,
-        status: E.status.value, sort: +E.sort.value || 0, photo_url: p.photo_url || null };
+        status: E.status.value, sort: +E.sort.value || 0, photo_url: p.photo_url || null, brand: E.brand.value };
     }
     function preview() {
       var o = cur();

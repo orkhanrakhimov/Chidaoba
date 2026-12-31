@@ -2712,3 +2712,5 @@ ul.bring2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 .shop-partner+.shop-note{margin-top:16px}
 @media (max-width:700px){.shop-note.shop-partner{grid-template-columns:1fr;gap:18px;padding:20px}.shop-partner img{max-width:200px}}
 .shop-partner{scroll-margin-top:170px}
+.sp-btns{display:flex;flex-wrap:wrap;gap:10px}
+.shop-partner .sp-btns .btn{grid-row:auto;grid-column:auto}

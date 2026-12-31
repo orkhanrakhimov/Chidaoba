@@ -224,7 +224,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "177"
+ASSET_V = "178"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -1091,7 +1091,20 @@ PRODUCTS = [
     ("Cap", "Cotton cap with embroidered logo.", "lifestyle", "acc", "all", ONE, ["Black", "White"], "", "cap"),
     ("Beanie", "Knitted beanie with embroidered logo.", "lifestyle", "acc", "all", ONE, ["Black", "Red"], "", "beanie"),
     ("Tote bag", "Heavy canvas tote bag.", "lifestyle", "acc", "all", ONE, ["Natural", "Black"], "", "tote"),
+    # partner brands (see BRAND_OF)
+    ("ABJARI BJJ gi", "Jiu-jitsu gi by ABJARI, the Georgian gear brand.", "bjj", "gis", "adult", ["A0", "A1", "A2", "A3", "A4", "A5"], ["White", "Blue", "Black"], "gi", "gi"),
+    ("Custom Sakura BJJ gi", "Made to order through ABJARI, official partner of Sakura. Tell us your size, colour and embroidery.", "bjj", "gis", "adult", ["A0", "A1", "A2", "A3", "A4", "A5"], ["White", "Blue", "Black"], "gi", "gi"),
+    ("ABJARI judogi", "Judo gi by ABJARI for training and competition.", "judo", "judogi", "adult", ["160 cm", "170 cm", "180 cm", "190 cm", "200 cm"], ["White", "Blue"], "judogi", "gi"),
+    ("Custom Sakura judogi", "Made to order through ABJARI, official partner of Sakura. Tell us your size, colour and embroidery.", "judo", "judogi", "adult", ["160 cm", "170 cm", "180 cm", "190 cm", "200 cm"], ["White", "Blue"], "judogi", "gi"),
+    ("ABJARI rashguard", "Long sleeve rashguard by ABJARI.", "train", "rash", "adult", APPAREL, ["Black"], "top", "rash"),
+    ("ABJARI spats", "Compression spats by ABJARI for no-gi and wrestling.", "train", "compress", "adult", APPAREL, ["Black"], "top", "spats"),
+    ("ABJARI sportswear", "T-shirts, hoodies and training wear by ABJARI. Ask us what is in stock.", "lifestyle", "tops", "adult", APPAREL, ["Black"], "top", "tshirt"),
 ]
+# brand of each product (by its web address); everything else is CHIDAOBA
+BRANDS = [("chidaoba", "CHIDAOBA"), ("abjari", "ABJARI"), ("sakura", "Sakura")]
+BRAND_NAME = dict(BRANDS)
+BRAND_OF = {"abjari-bjj-gi": "abjari", "abjari-judogi": "abjari", "abjari-rashguard": "abjari", "abjari-spats": "abjari",
+            "abjari-sportswear": "abjari", "custom-sakura-bjj-gi": "sakura", "custom-sakura-judogi": "sakura"}
 AUD_ORDER = ["men", "women", "adult", "kids", "all"]
 GROUP = {"men": "Men", "women": "Women", "adult": "Adults, unisex", "kids": "Kids", "all": ""}
 BADGE = {"men": "Men", "women": "Women", "adult": "Unisex", "kids": "Kids", "all": ""}
@@ -1114,12 +1127,13 @@ def shop():
     def tile(p):
         n, d, sp, cat, aud, sizes, cols, guide, kind = p
         pid = slugify(n)
-        data[pid] = {"name": n.replace("&amp;", "&"), "desc": d, "sport": sp, "cat": cat, "catName": cat_name[cat].replace("&amp;", "&"),
+        br = BRAND_OF.get(pid, "chidaoba")
+        data[pid] = {"brand": br, "name": n.replace("&amp;", "&"), "desc": d, "sport": sp, "cat": cat, "catName": cat_name[cat].replace("&amp;", "&"),
                      "sportName": sport_name[sp].replace("&amp;", "&"), "aud": aud, "sizes": sizes, "colours": cols, "guide": guide, "art": kind,
                      "hex": [__import__("shop_art").COLOURS.get(c, "#1E1E1E") for c in cols], "dk": [1 if c in __import__("shop_art").DARK else 0 for c in cols], "one": sizes == ONE}
         dots = "".join(f'<i class="sw sw-{c.lower()}" title="{c}"></i>' for c in cols)
         badge = f'<span class="ptile-aud a-{aud}">{BADGE[aud]}</span>' if BADGE[aud] else ""
-        return f"""<article class="ptile" id="{pid}" data-id="{pid}" data-sport="{sp}" data-cat="{cat}" data-aud="{aud}">
+        return f"""<article class="ptile" id="{pid}" data-id="{pid}" data-sport="{sp}" data-cat="{cat}" data-aud="{aud}" data-brand="{br}">
           <button type="button" class="ptile-open" aria-label="Choose size and colour: {n}">
             <div class="ptile-art">{art(kind, cols[0])}{badge}</div>
             <div class="ptile-body"><p class="ptile-cat">{cat_name[cat]}</p><h3>{n}</h3><p>{d}</p>
@@ -1154,6 +1168,7 @@ def shop():
 <div class="shop-bar" id="shop-bar"><div class="wrap sbar">
   <div class="shop-tabs" role="group" aria-label="Sport">{tabs}</div>
   <div class="sbar-tools">
+    <label class="who-sel brand-sel"><span class="sr-only">Brand</span><select id="shop-brand"><option value="all">Brands</option>{"".join(f'<option value="{k}">{n}</option>' for k, n in BRANDS)}</select></label>
     <label class="who-sel"><span class="sr-only">Who for</span><select id="shop-who"><option value="all">Everyone</option><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option></select></label>
     <button type="button" class="sbar-fit" data-open-fit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/></svg><span>My size</span></button>
     <button type="button" class="sbar-ic" id="search-open" aria-label="Search">{SEARCH}</button>
@@ -1167,7 +1182,8 @@ def shop():
   <div class="shop-empty" id="shop-empty" hidden><h3>No items found</h3><p>Try another category, sport or search.</p></div>
   <div class="shop-note shop-partner" id="abjari"><img src="/assets/img/partners/abjari.webp" alt="ABJARI" width="360" height="260" loading="lazy" decoding="async">
     <div><h3>ABJARI gear and custom Sakura sets</h3><p>We are an official partner of ABJARI, the Georgian gear brand. Order their judo and jiu-jitsu gis, rashguards, spats and sportswear through us. ABJARI is an official partner of Sakura, so you can also order a custom Sakura set for judo or BJJ.</p>
-    <a class="btn btn-primary" href="/wa/?text={quote('Hi CHIDAOBA, I would like to order ABJARI gear or a custom Sakura set.')}" rel="noopener">Order on WhatsApp {arrow()}</a></div></div>
+    <div class="sp-btns"><a class="btn btn-primary" href="/shop/?brand=abjari">See ABJARI gear {arrow()}</a>
+    <a class="btn btn-ghost" href="/wa/?text={quote('Hi CHIDAOBA, I would like to order ABJARI gear or a custom Sakura set.')}" rel="noopener">Ask on WhatsApp</a></div></div></div>
   <div class="shop-note"><h3>Need something else?</h3><p>Team orders, custom prints for your club or a product we do not list yet. Contact us and we will help.</p>
     <a class="btn btn-primary" href="/contact/?about=Shop#ask">Contact us {arrow()}</a></div>
 </div></section>
@@ -1228,7 +1244,7 @@ def shop_ld(data):
     if os.path.exists(live_path):
         try:
             for r in json.load(open(live_path, encoding="utf-8")):
-                rows.append({"id": r["id"], "name": r["name"], "desc": r.get("description") or "", "colours": r.get("colours") or [],
+                rows.append({"id": r["id"], "brand": r.get("brand"), "name": r["name"], "desc": r.get("description") or "", "colours": r.get("colours") or [],
                              "aud": r.get("audience") or "adult", "price": r.get("price"), "currency": r.get("currency") or "GEL",
                              "photo": r.get("photo_url"), "sold": r.get("status") == "sold_out",
                              "cat": (data.get(r["id"]) or {}).get("catName", "")})
@@ -1241,7 +1257,7 @@ def shop_ld(data):
     for i, r in enumerate(rows, 1):
         img = r["photo"] or (f"{SITE}/assets/img/products/{r['id']}.png" if os.path.exists(os.path.join(ROOT, "assets", "img", "products", r["id"] + ".png")) else None)
         prod = {"@type": "Product", "name": r["name"], "description": r["desc"], "sku": r["id"], "url": f"{SITE}/shop/#{r['id']}",
-                "brand": {"@type": "Brand", "name": "CHIDAOBA"}}
+                "brand": {"@type": "Brand", "name": BRAND_NAME.get(r.get("brand") or BRAND_OF.get(r["id"], "chidaoba"), "CHIDAOBA")}}
         if img: prod["image"] = [img]
         if r["cat"]: prod["category"] = r["cat"]
         if r["colours"]: prod["color"] = ", ".join(r["colours"])
@@ -1449,7 +1465,7 @@ PARTNER_FIT = [
 ]
 PARTNERS = [("ADCC Georgia", "/assets/img/partners/adcc-georgia.webp", "https://www.adcc.ge/", "adcc.ge",
              "Submission grappling events in Georgia under ADCC rules. Home of the Caucasus Championship."),
-            ("ABJARI", "/assets/img/partners/abjari.webp", "/shop/#abjari", "See it in our shop",
+            ("ABJARI", "/assets/img/partners/abjari.webp", "/shop/", "See it in our shop",
              "Georgian combat sports gear: judo and jiu-jitsu gis, rashguards, spats and sportswear. Official partner of Sakura, so custom Sakura judo and BJJ sets can be ordered too.")]
 PAST_SEMINARS = [
     {"title": "Leg locks", "coach": "Muhammad Kurbanov", "ig": "kurbanovmuhammad92", "dir": "kurbanov-leg-locks",
@@ -1732,7 +1748,7 @@ if __name__ == "__main__":
     _ka = json.load(open(os.path.join(ROOT, "_src", "i18n", "ka.json"), encoding="utf-8"))
     seed = [{"id": slugify(p[0]), "name": p[0], "name_ka": _ka.get(p[0]), "description": p[1], "description_ka": _ka.get(p[1]), "sport": p[2], "category": p[3],
              "audience": p[4], "sizes": p[5], "colours": p[6], "size_guide": p[7] or None, "drawing": p[8], "price": None, "currency": "GEL",
-             "photo_url": None, "status": "active", "sort": i * 10} for i, p in enumerate(PRODUCTS)]
+             "photo_url": None, "status": "active", "sort": i * 10, "brand": BRAND_OF.get(slugify(p[0]), "chidaoba")} for i, p in enumerate(PRODUCTS)]
     meta = {"sports": [[k, n.replace("&amp;", "&")] for k, n, _ in SPORTS],
             "cats": {k: [[c, n.replace("&amp;", "&")] for c, n in v] for k, v in CATS.items()},
             "audience": {"men": "Men", "women": "Women", "adult": "Adults, unisex", "kids": "Kids", "all": "Everyone (one size / any age)"},
@@ -1740,7 +1756,7 @@ if __name__ == "__main__":
                        "judogi": "Judogi (by height)", "jbelt": "Judo belt", "top": "Tops (XS to XXL)", "top_w": "Women's tops (XS to XL)", "kids": "Kids clothing (by age)",
                        "shorts": "Shorts (waist in inches)", "shoes": "Shoes (EU sizes)"},
             "drawings": sorted(shop_art.ART.keys()), "art": shop_art.ART, "colours": shop_art.COLOURS, "dark": sorted(shop_art.DARK),
-            "sizesets": {"Adult XS to XXL": APPAREL, "Women XS to XL": WOMEN, "Kids by age": KIDS_AGE, "One size": ONE}}
+            "brands": dict(BRANDS), "sizesets": {"Adult XS to XXL": APPAREL, "Women XS to XL": WOMEN, "Kids by age": KIDS_AGE, "One size": ONE}}
     open(os.path.join(ROOT, "assets", "js", "catalog.js"), "w", encoding="utf-8").write(
         "// Generated by _src/build.py: shop catalogue. The live shop reads products from the database;\n"
         "// this copy is the fallback and the starting set.\nwindow.CHD_SHOP=" + json.dumps(cat, ensure_ascii=False) + ";\n"

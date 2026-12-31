@@ -38,7 +38,9 @@
   }
 
   // ---------- filters: sport, who for, search ----------
-  var state = { sport: 'all', aud: 'all', q: '' };
+  var state = { sport: 'all', aud: 'all', brand: 'all', q: '' };
+  var BRAND_IN = { sakura: 'abjari' }; // Sakura sets come through ABJARI, so they show under ABJARI too
+  function brandOk(b) { b = b || 'chidaoba'; return state.brand === 'all' || b === state.brand || BRAND_IN[b] === state.brand; }
   var tiles = $$('.ptile'), depts = $$('.dept'), pcats = $$('.pcat');
   // men: men's and unisex adult items; women: women's and unisex adult items; kids: kids' items. One size / any age gear shows for all.
   var AUD = { all: null, men: { men: 1, adult: 1, all: 1 }, women: { women: 1, adult: 1, all: 1 }, kids: { kids: 1, all: 1 } };
@@ -48,7 +50,7 @@
     tiles = $$('.ptile');
     tiles.forEach(function (t) {
       var p = P[t.dataset.id];
-      var ok = (state.sport === 'all' || t.dataset.sport === state.sport) && audOk(t.dataset.aud) &&
+      var ok = (state.sport === 'all' || t.dataset.sport === state.sport) && audOk(t.dataset.aud) && brandOk(t.dataset.brand) &&
         (!q || (p.name + ' ' + p.desc + ' ' + p.catName + ' ' + p.sportName + ' ' + t.textContent).toLowerCase().indexOf(q) >= 0);
       t.hidden = !ok; if (ok) shown++;
     });
@@ -66,14 +68,15 @@
     });
     $('#shop-empty').hidden = shown > 0;
     $('#shop-count').textContent = shown === 1 ? T('1 item', '1 ნივთი') : shown + T(' items', ' ნივთი');
-    $('#shop-reset').hidden = state.sport === 'all' && state.aud === 'all' && !state.q;
+    $('#shop-reset').hidden = state.sport === 'all' && state.aud === 'all' && state.brand === 'all' && !state.q;
+    var bs = $('#shop-brand'); if (bs) { bs.value = state.brand; bs.parentNode.classList.toggle('on', state.brand !== 'all'); }
     $$('.shop-tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sport === state.sport ? 'true' : 'false'); });
     $('#shop-who').value = state.aud;
     $('#shop-who').parentNode.classList.toggle('on', state.aud !== 'all');
     $$('.who-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.who === state.aud ? 'true' : 'false'); });
     navs();
     try {
-      var u = new URLSearchParams(); if (state.sport !== 'all') u.set('sport', state.sport); if (state.aud !== 'all') u.set('for', state.aud);
+      var u = new URLSearchParams(); if (state.sport !== 'all') u.set('sport', state.sport); if (state.aud !== 'all') u.set('for', state.aud); if (state.brand !== 'all') u.set('brand', state.brand);
       var qs = u.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
     } catch (e) { }
   }
@@ -84,9 +87,10 @@
   }
   $$('.shop-tabs button').forEach(function (b) { b.addEventListener('click', function () { state.sport = b.dataset.sport; apply(); toTop(); }); });
   $('#shop-who').addEventListener('change', function (ev) { state.aud = ev.target.value; apply(); toTop(); });
+  if ($('#shop-brand')) $('#shop-brand').addEventListener('change', function (ev) { state.brand = ev.target.value; apply(); toTop(); });
   $$('.who-btn').forEach(function (b) { b.addEventListener('click', function () { state.aud = b.dataset.who; state.sport = 'all'; apply(); toTop(); }); });
   $('#shop-q').addEventListener('input', function (ev) { state.q = ev.target.value.trim(); if (state.q) state.sport = 'all'; apply(); });
-  $('#shop-reset').addEventListener('click', function () { state = { sport: 'all', aud: 'all', q: '' }; $('#shop-q').value = ''; closeSearch(); apply(); });
+  $('#shop-reset').addEventListener('click', function () { state = { sport: 'all', aud: 'all', brand: 'all', q: '' }; $('#shop-q').value = ''; closeSearch(); apply(); });
 
   // search opens over the bar
   var sb = $('#sbar-search');
@@ -299,7 +303,7 @@
     var dots = p.colours.map(function (c) { return '<i class="sw sw-' + c.toLowerCase() + '" title="' + esc(c) + '"></i>'; }).join('');
     var badge = BADGE[p.aud] ? '<span class="ptile-aud a-' + p.aud + '">' + BADGE[p.aud] + '</span>' : '';
     var art = p.photo ? '<img class="ptile-ph" src="' + esc(p.photo) + '" alt="" loading="lazy">' : artSvg(p, p.colours[0]);
-    return '<article class="ptile' + (p.soldOut ? ' sold' : '') + '" id="' + id + '" data-id="' + id + '" data-sport="' + p.sport + '" data-cat="' + p.cat + '" data-aud="' + p.aud + '">' +
+    return '<article class="ptile' + (p.soldOut ? ' sold' : '') + '" id="' + id + '" data-id="' + id + '" data-sport="' + p.sport + '" data-cat="' + p.cat + '" data-aud="' + p.aud + '" data-brand="' + (p.brand || 'chidaoba') + '">' +
       '<button type="button" class="ptile-open" aria-label="' + esc(p.name) + '"><div class="ptile-art">' + art + badge + (p.soldOut ? '<span class="ptile-sold">' + T('Sold out', 'გაყიდულია') + '</span>' : '') + '</div>' +
       '<div class="ptile-body"><p class="ptile-cat">' + esc(p.catName) + '</p><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
       '<div class="ptile-meta"><span>' + (p.price != null ? '<b class="ptile-price">' + fmt(p.price, p.currency) + '</b>' : '') + '<span class="ptile-sz">' + esc(szSum(p.sizes)) + '</span></span><span class="dots">' + dots + '</span></div></div></button></article>';
@@ -314,7 +318,7 @@
         sizes: r.sizes && r.sizes.length ? r.sizes : ['One size'], colours: cols, guide: r.size_guide || '', art: r.drawing || 'tshirt',
         hex: cols.map(function (c) { return (META.colours || {})[c] || '#1E1E1E'; }), dk: cols.map(function (c) { return (META.dark || []).indexOf(c) >= 0 ? 1 : 0; }),
         one: !r.sizes || !r.sizes.length || (r.sizes.length === 1 && r.sizes[0] === 'One size'), price: r.price == null || r.price === '' ? null : +r.price, currency: r.currency || 'GEL',
-        photo: r.photo_url || null, soldOut: r.status === 'sold_out', sort: r.sort || 0 };
+        photo: r.photo_url || null, soldOut: r.status === 'sold_out', sort: r.sort || 0, brand: r.brand || 'chidaoba' };
       (by[r.sport + '/' + r.category] = by[r.sport + '/' + r.category] || []).push(r.id);
     });
     if (!Object.keys(NP).length) return;
@@ -409,8 +413,8 @@
   if (sp && $('.shop-tabs [data-sport="' + sp + '"]')) state.sport = sp;
   if (au === 'adult') au = 'men';
   if (au && AUD.hasOwnProperty(au)) state.aud = au;
+  var brq = params.get('brand'); if (brq && $('#shop-brand option[value="' + brq + '"]')) state.brand = brq;
   var h = location.hash.slice(1);
   apply(); count();
   loadLive().then(function () { if (h === 'bag') openBag(); else if (h === 'fit') openFit(); else if (P[h]) open(h); });
-  if (h === 'abjari') { var ab = document.getElementById('abjari'); if (ab) setTimeout(function () { ab.scrollIntoView({ block: 'center' }); try { history.replaceState(null, '', location.pathname + location.search + '#abjari'); } catch (e) { } }, 60); }
 })();

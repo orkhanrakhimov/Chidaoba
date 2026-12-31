@@ -26,7 +26,7 @@ else:
 
 # products: what the shop shows (hidden ones excluded), for Google product data on /shop/
 try:
-    req = urllib.request.Request(url + "/rest/v1/products?select=id,name,description,sizes,colours,price,currency,photo_url,status,sport,category,audience,drawing&status=neq.hidden&order=sort.asc",
+    req = urllib.request.Request(url + "/rest/v1/products?select=id,name,description,sizes,colours,price,currency,photo_url,status,sport,category,audience,drawing,brand&status=neq.hidden&order=sort.asc",
                                  headers={"apikey": key, "Authorization": "Bearer " + key})
     prods = json.load(urllib.request.urlopen(req, timeout=30))
     ppath = os.path.join(ROOT, "_src", "data", "products.json")
