@@ -22,13 +22,14 @@ NAV = [("/", "Home"), ("/culture/", "Our story"), ("/georgia/", "Why Georgia"), 
        ("/shop/", "Shop"), ("/partners/", "Partners"), ("/contact/", "Contact")]
 
 def hero_draw(cls="hero-sym hero-draw"):
-    # two pen strokes under a mask of the exact symbol: the letter is written, then the real shape takes over
-    s1 = "M760,208 L344,208 C250,208 200,262 200,330 C200,405 275,460 375,460 C450,460 525,425 560,345"
-    s2 = "M556,0 L556,300 C556,350 585,395 620,442 L662,498 C700,550 724,600 724,664 C724,790 630,875 489,875 C340,875 240,800 240,720 L240,600"
+    # three pen strokes (bar and curve, tail and bowl, then the head) under a mask of the exact symbol: the letter is written, then the real shape takes over
+    s1 = "M760,232 L344,232 C250,232 209,290 209,340 C209,415 285,459 375,459 C430,459 470,445 500,425"
+    s2 = "M546,300 L546,330 C546,390 585,430 625,485 C680,560 705,610 705,680 C705,800 600,862 470,862 C330,862 246,790 246,720 L246,600"
+    s3 = "M545,10 L545,170"
     return (f'<svg class="{cls}" viewBox="130 10 670 940" aria-hidden="true" focusable="false">'
             f'<defs><mask id="hs-m" maskUnits="userSpaceOnUse" x="130" y="10" width="670" height="940"><path d="{SYM}" fill="#fff" fill-rule="evenodd"/></mask></defs>'
             f'<g mask="url(#hs-m)"><path class="hs-s hs-1" pathLength="1" d="{s1}"/><path class="hs-s hs-2" pathLength="1" d="{s2}"/>'
-            f'<path class="hs-p hs-1" pathLength="1" d="{s1}"/><path class="hs-p hs-2" pathLength="1" d="{s2}"/></g>'
+            f'<path class="hs-s hs-3" pathLength="1" d="{s3}"/><path class="hs-p hs-1" pathLength="1" d="{s1}"/><path class="hs-p hs-2" pathLength="1" d="{s2}"/></g>'
             f'<path class="hs-full" d="{SYM}" fill-rule="evenodd"/></svg>')
 
 def sym_svg(cls, extra=""):
@@ -220,7 +221,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "173"
+ASSET_V = "174"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False

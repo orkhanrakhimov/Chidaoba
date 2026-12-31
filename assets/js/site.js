@@ -322,7 +322,7 @@ try { (function () {
     setTimeout(function () { s.classList.add('drawn'); s.classList.remove('go'); root.classList.remove('op-out'); watch(); lean(); }, 900);
   }
   play();
-  setTimeout(finish, 1450);
+  setTimeout(finish, 1650);
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, finish, { once: true, passive: true }); });
 })(); } catch (e) { if (window.console) console.error('CHIDAOBA: a script part failed', e); }
 
