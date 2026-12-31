@@ -491,22 +491,25 @@
   function csvLine(vals) { return vals.map(function (v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }
 
   // ================= shop =================
-  state.shop = { sport: 'all', q: '' };
+  state.shop = { sport: 'all', brand: 'all', aud: 'any', q: '' };
+  var DRAW_NAMES = { gi: 'Gi or judogi', belt: 'Belt', rash: 'Rashguard, long sleeve', rash_ss: 'Rashguard, short sleeve', tshirt: 'T-shirt', hoodie: 'Hoodie', sweat: 'Sweatshirt', shorts: 'Fight shorts', cshorts: 'Compression shorts', spats: 'Spats or leggings', pants: 'Track pants', singlet: 'Singlet', shoe: 'Shoes', headgear: 'Headgear', knee: 'Knee pads', bag: 'Gear bag', backpack: 'Backpack', mouth: 'Mouthguard', tape: 'Tape', towel: 'Towel', slides: 'Slides', bottle: 'Water bottle', cap: 'Cap', beanie: 'Beanie', tote: 'Tote bag' };
+  function brandName(b) { return (META.brands || {})[b || 'chidaoba'] || 'No brand'; }
+  function hint(t) { return '<p class="fhint">' + t + '</p>'; }
   function shopView() {
     app.innerHTML = shell('<p class="adm-loading">Loading products…</p>', 'shop');
     H.api.adminProducts().then(function (list) { state.products = list || []; drawShop(); }).catch(fail('Shop'));
   }
   function drawShop() {
     var f = state.shop, q = f.q.toLowerCase();
-    var list = state.products.filter(function (p) { return (f.sport === 'all' || p.sport === f.sport) && (!q || (p.name + ' ' + (p.name_ka || '') + ' ' + p.id).toLowerCase().indexOf(q) >= 0); });
+    var list = state.products.filter(function (p) { return (f.sport === 'all' || p.sport === f.sport) && (f.brand === 'all' || (p.brand || 'chidaoba') === f.brand) && (f.aud === 'any' || p.audience === f.aud) && (!q || (p.name + ' ' + (p.name_ka || '') + ' ' + p.id).toLowerCase().indexOf(q) >= 0); });
     var groups = META.sports.filter(function (s) { return f.sport === 'all' || s[0] === f.sport; }).map(function (s) {
       var ci = (META.cats[s[0]] || []).map(function (c) { return c[0]; });
       var items = list.filter(function (p) { return p.sport === s[0]; }).sort(function (a, b) { return ci.indexOf(a.category) - ci.indexOf(b.category) || a.sort - b.sort; });
       if (!items.length) return '';
-      return '<h2 class="sub-h">' + e(s[1]) + ' <em class="cnt">' + items.length + '</em></h2><div class="tbl-wrap"><table class="tbl prod-tbl"><thead><tr><th></th><th>Product</th><th>For</th><th>Sizes</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>' +
+      return '<h2 class="sub-h">' + e(s[1]) + ' <em class="cnt">' + items.length + '</em></h2><div class="tbl-wrap"><table class="tbl prod-tbl"><thead><tr><th></th><th>Product</th><th>For</th><th>Brand</th><th>Sizes</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>' +
         items.map(function (p) {
-          return '<tr data-id="' + e(p.id) + '"><td class="pt-art">' + artSvg(p) + '</td><td><a href="#product/' + encodeURIComponent(p.id) + '"><b>' + e(p.name) + '</b></a><span class="sub">' + e(catName(p.sport, p.category)) + (p.name_ka ? ' · ' + e(p.name_ka) : ' · <em class="warn">no Georgian name</em>') + '</span></td>' +
-            '<td>' + e(META.audience[p.audience] || p.audience) + '</td><td><span class="sub">' + e((p.sizes || []).length > 3 ? p.sizes[0] + ' to ' + p.sizes[p.sizes.length - 1] : (p.sizes || []).join(', ')) + '</span></td>' +
+          return '<tr data-id="' + e(p.id) + '"><td class="pt-art">' + (p.photo_url ? '<img src="' + e(p.photo_url) + '" alt="">' : artSvg(p)) + '</td><td><a href="#product/' + encodeURIComponent(p.id) + '"><b>' + e(p.name) + '</b></a><span class="sub">' + e(catName(p.sport, p.category)) + '' + '</span></td>' +
+            '<td>' + e(META.audience[p.audience] || p.audience) + '</td><td>' + ((p.brand || 'chidaoba') === 'chidaoba' ? '<span class="sub">None</span>' : '<b>' + e(brandName(p.brand)) + '</b>') + '</td><td><span class="sub">' + e((p.sizes || []).length > 3 ? p.sizes[0] + ' to ' + p.sizes[p.sizes.length - 1] : (p.sizes || []).join(', ')) + '</span></td>' +
             '<td>' + (p.price != null && p.price !== '' ? money(p.price, p.currency) : '<span class="sub">On request</span>') + '</td>' +
             '<td><select class="ps s-' + p.status + '">' + Object.keys(PSTATUS).map(function (k) { return '<option value="' + k + '"' + (p.status === k ? ' selected' : '') + '>' + PSTATUS[k] + '</option>'; }).join('') + '</select></td>' +
             '<td class="act"><a href="#product/' + encodeURIComponent(p.id) + '">Edit</a></td></tr>';
@@ -518,10 +521,16 @@
       '<div class="kpis"><div><span>Products</span><b>' + state.products.length + '</b></div><div><span>In the shop</span><b>' + act + '</b></div>' +
       '<div><span>Without a price</span><b>' + state.products.filter(function (p) { return p.price == null || p.price === ''; }).length + '</b></div>' +
       '<div><span>Hidden or sold out</span><b>' + (state.products.length - act) + '</b></div></div>' +
-      '<div class="adm-filters"><select id="sf">' + opts + '</select><input id="sq" type="search" placeholder="Search products…" value="' + e(f.q) + '"><span class="sub">' + list.length + ' shown</span></div>' +
+      '<p class="adm-help">Add a product with <b>New product</b>. Choose its section, who it is for and its brand, and the shop puts it in the right place and in the right filters. To take a product out of the shop for now, set its status to <b>Hidden</b> instead of deleting it.</p>' +
+      '<div class="adm-filters"><select id="sf" aria-label="Section">' + opts + '</select>' +
+      '<select id="sb" aria-label="Brand"><option value="all">All brands</option>' + Object.keys(META.brands || {}).map(function (k) { return '<option value="' + k + '"' + (f.brand === k ? ' selected' : '') + '>' + e(META.brands[k]) + '</option>'; }).join('') + '</select>' +
+      '<select id="sa" aria-label="For"><option value="any">Any group</option>' + Object.keys(META.audience).map(function (k) { return '<option value="' + k + '"' + (f.aud === k ? ' selected' : '') + '>' + e(META.audience[k]) + '</option>'; }).join('') + '</select>' +
+      '<input id="sq" type="search" placeholder="Search products…" value="' + e(f.q) + '"><span class="sub">' + list.length + ' shown</span></div>' +
       (groups || '<p class="body">No products found.</p>') +
       '<p class="note">Change the status here to hide a product or mark it sold out. Products without a price show “Price on request” and are ordered on WhatsApp.</p>', 'shop');
     $('#sf').addEventListener('change', function () { f.sport = this.value; drawShop(); });
+    $('#sb').addEventListener('change', function () { f.brand = this.value; drawShop(); });
+    $('#sa').addEventListener('change', function () { f.aud = this.value; drawShop(); });
     $('#sq').addEventListener('input', function () { f.q = this.value; clearTimeout(this._t); var v = this.value; this._t = setTimeout(function () { drawShop(); var i = $('#sq'); i.focus(); i.setSelectionRange(v.length, v.length); }, 250); });
     $$('.ps').forEach(function (s) {
       s.addEventListener('change', function () {
@@ -533,32 +542,39 @@
   }
   function productEditor(id) {
     if (!state.products) { H.api.adminProducts().then(function (l) { state.products = l || []; productEditor(id); }).catch(fail('Shop')); app.innerHTML = shell('<p class="adm-loading">Loading…</p>', 'shop'); return; }
-    var p = id ? state.products.filter(function (x) { return x.id === id; })[0] : { id: '', name: '', sport: 'train', category: 'rash', audience: 'adult', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], colours: ['Black'], size_guide: 'top', drawing: 'tshirt', price: null, currency: 'GEL', status: 'active', sort: (state.products.length + 1) * 10 };
+    var dup = !id && state.dup; state.dup = null;
+    var p = id ? state.products.filter(function (x) { return x.id === id; })[0] : dup ? dup : { id: '', name: '', sport: 'train', category: 'rash', audience: 'adult', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], colours: ['Black'], size_guide: 'top', drawing: 'tshirt', price: null, currency: 'GEL', status: 'active', sort: (state.products.length + 1) * 10 };
     if (!p) { location.hash = 'shop'; return; }
     p = JSON.parse(JSON.stringify(p));
     var so = {}; META.sports.forEach(function (s) { so[s[0]] = s[1]; });
     var swatches = Object.keys(META.colours).map(function (c) { return '<label class="sw-pick"><input type="checkbox" name="colour" value="' + c + '"' + ((p.colours || []).indexOf(c) >= 0 ? ' checked' : '') + '><i style="background:' + META.colours[c] + '"></i><span>' + c + '</span></label>'; }).join('');
     var sets = Object.keys(META.sizesets).map(function (k) { return '<button type="button" class="btn btn-ghost sz-set" data-set="' + e(k) + '">' + e(k) + '</button>'; }).join('');
-    var draws = {}; META.drawings.forEach(function (d) { draws[d] = d; });
+    var draws = {}; META.drawings.forEach(function (d) { draws[d] = DRAW_NAMES[d] || d; });
     app.innerHTML = shell('<form id="pf" class="adm-edit" novalidate>' +
       '<div class="adm-top"><div><a class="sub" href="#shop">← Shop</a><h1 class="display h-md">' + (id ? e(p.name) : 'New product') + '<span class="dot">.</span></h1></div>' +
       '<div class="row-btns"><button class="btn btn-primary" type="submit">Save product</button></div></div>' +
       '<div class="prod-ed"><div>' +
-      sec('Product', '<div class="g2">' + inp('name', 'Name', p.name, 'text', ' required') + inp('name_ka', 'Name in Georgian', p.name_ka) + '</div>' +
-        area('description', 'Short description', p.description) + area('description_ka', 'Short description in Georgian', p.description_ka) +
+      sec('Product', '<div class="g2">' + inp('name', 'Name', p.name, 'text', ' required') + inp('name_ka', 'Name in Georgian (optional)', p.name_ka) + '</div>' +
+        area('description', 'Short description', p.description, 'One or two sentences: material, fit, what it is for.') + area('description_ka', 'Short description in Georgian (optional)', p.description_ka) +
         '<div class="g3">' + sel('sport', 'Section', p.sport, so) + '<div class="field"><label for="e-category">Category</label><select id="e-category" name="category"></select></div>' + sel('audience', 'For', p.audience, META.audience) + '</div>' +
-        '<div class="g3">' + sel('brand', 'Brand', p.brand || 'chidaoba', META.brands || { chidaoba: 'CHIDAOBA' }) + '</div>') +
-      sec('Sizes & colours', inp('sizes', 'Sizes (comma separated)', (p.sizes || []).join(', '), 'text', ' placeholder="XS, S, M, L, XL"') + '<div class="sz-sets">' + sets + '</div>' +
-        '<div class="g2">' + sel('size_guide', 'Size guide shown to buyers', p.size_guide || '', META.guides) + '</div>' +
-        '<div class="field full"><label>Colours (first one is shown on the card)</label><div class="sw-picks">' + swatches + '</div></div>') +
+        hint('<b>Section</b> and <b>category</b> decide where it shows in the shop. <b>For</b> decides when it shows: when a visitor picks Men, Women or Kids.') +
+        '<div class="g3">' + sel('brand', 'Brand', p.brand || 'chidaoba', META.brands || { chidaoba: 'No brand' }) + '</div>' +
+        hint('Choose ABJARI or Sakura for partner gear, so it appears under that brand in the shop.')) +
       sec('Price & status', '<div class="g3">' + inp('price', 'Price (leave empty for “on request”)', p.price, 'number', ' min="0" step="any"') +
         sel('currency', 'Currency', p.currency || 'GEL', { GEL: 'GEL ₾', EUR: 'EUR €', USD: 'USD $' }) + sel('status', 'Status', p.status, PSTATUS) + '</div>' +
-        '<div class="g2">' + inp('id', 'Web address (auto)', p.id, 'text', ' pattern="[a-z0-9-]{2,80}"') + inp('sort', 'Order in its row (lower comes first)', p.sort, 'number') + '</div>') +
+        hint('<b>Hidden</b> takes it out of the shop but keeps it here. <b>Sold out</b> keeps it visible with a “Sold out” label.') +
+        '<div class="g2">' + inp('id', 'Web address (filled in for you)', p.id, 'text', ' pattern="[a-z0-9-]{2,80}"') + inp('sort', 'Order in its row (lower comes first)', p.sort, 'number') + '</div>') +
+      sec('Sizes & colours', inp('sizes', 'Sizes (comma separated)', (p.sizes || []).join(', '), 'text', ' placeholder="XS, S, M, L, XL"') + '<div class="sz-sets">' + sets + '</div>' +
+        hint('Tap a set to fill in the usual sizes, then remove any you do not have.') +
+        '<div class="g2">' + sel('size_guide', 'Size guide shown to buyers', p.size_guide || '', META.guides) + '</div>' +
+        hint('The size guide also lets <b>Find my size</b> pick the right size for the buyer. Choose the one that matches the sizes above.') +
+        '<div class="field full"><label>Colours (first one is shown on the card)</label><div class="sw-picks">' + swatches + '</div></div>') +
       sec('Picture', '<div class="g2">' + sel('drawing', 'Drawing (used when there is no photo)', p.drawing || 'tshirt', draws) + '</div>' +
         '<div class="ph-wrap"><div class="ph-cover"><span class="rf-l">Product photo (optional)</span><div class="ph-slot" id="pp-slot"></div>' +
-        '<label class="btn btn-ghost ph-btn">Upload photo<input type="file" accept="image/*" id="pp-in" hidden></label><p class="form-msg" id="pp-msg"></p></div></div>') +
+        '<label class="btn btn-ghost ph-btn">Upload photo<input type="file" accept="image/*" id="pp-in" hidden></label><p class="form-msg" id="pp-msg"></p></div></div>' +
+        hint('A square photo on a plain background looks best. Without a photo the drawing is shown.')) +
       '</div><aside class="prod-prev"><span class="rf-l">Preview</span><div class="pp-card"><div class="pp-art" id="pp-art"></div><b id="pp-name"></b><span id="pp-meta"></span></div></aside></div>' +
-      '<div class="adm-foot"><button class="btn btn-primary" type="submit">Save product</button>' + (id ? '<button type="button" class="btn btn-ghost danger" id="pdel">Delete product</button>' : '') + '<p class="form-msg"></p></div></form>', 'shop');
+      '<div class="adm-foot"><button class="btn btn-primary" type="submit">Save product</button>' + (id ? '<button type="button" class="btn btn-ghost" id="pdup">Duplicate</button><button type="button" class="btn btn-ghost danger" id="pdel">Delete product</button>' : '') + '<p class="form-msg"></p></div></form>', 'shop');
     var form = $('#pf'), E = form.elements, touched = !!p.id;
     setDirty(false); lastHash = location.hash; autoGrow(form);
     form.addEventListener('input', function () { setDirty(true); });
@@ -605,6 +621,10 @@
       H.api.saveProduct(o).then(function () {
         setDirty(false); toast('Product saved'); return H.api.adminProducts().then(function (l) { state.products = l || []; location.hash = 'product/' + encodeURIComponent(o.id); route(); });
       }).catch(function (err) { msg.className = 'form-msg err'; msg.textContent = err.message === 'NEEDS_UPDATE_005' ? 'The shop is not installed in the database yet.' : err.message; toast(msg.textContent, true); });
+    });
+    if (id) $('#pdup').addEventListener('click', function () {
+      var c = cur(); c.name = c.name + ' (copy)'; c.id = ''; c.status = 'hidden'; c.sort = (c.sort || 0) + 1; state.dup = c;
+      setDirty(false); location.hash = 'product-new'; toast('Copy made. Change what you need and save. It stays hidden until you set it to In the shop.');
     });
     if (id) $('#pdel').addEventListener('click', function () {
       if (!confirm('Delete “' + p.name + '”? This cannot be undone. Tip: set the status to Hidden instead.')) return;
