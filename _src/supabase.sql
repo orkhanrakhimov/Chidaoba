@@ -1420,7 +1420,7 @@ begin
  || '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#0A0A0A">'
  || '<tr><td style="background:#0A0A0A;border-radius:18px 18px 0 0;padding:22px 32px">'
  || '<a href="' || site || '/" style="color:#FFFFFF;text-decoration:none;font-size:20px;font-weight:bold;letter-spacing:3px">'
- || '<img src="https://chidaoba.com/assets/img/email-logo.png" width="201" height="44" alt="CHIDAOBA" style="display:block;border:0;width:201px;height:44px;color:#FFFFFF;font-size:20px;font-weight:bold;letter-spacing:3px"></a></td></tr>'
+ || '<img src="https://chidaoba.com/assets/img/email-logo.png?v=2" width="201" height="44" alt="CHIDAOBA" style="display:block;border:0;width:201px;height:44px;color:#FFFFFF;font-size:20px;font-weight:bold;letter-spacing:3px"></a></td></tr>'
  || '<tr><td style="background:#FFFFFF;border-radius:0 0 18px 18px;padding:34px 32px 24px">'
  || '<h1 style="margin:0 0 14px;font-size:28px;line-height:1.2;color:#0A0A0A">' || t_h || '</h1>'
  || '<p style="margin:0 0 28px;font-size:17px;line-height:1.6">' || t_p1 || '</p>'
