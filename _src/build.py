@@ -69,8 +69,10 @@ def og_img(path):
     return f"og-{k}" if k else "og.png"
 
 OG_ABS = {}   # event pages made from the data: their cover photo is the link preview
+OG_V = "2"  # bump when the preview images change, so WhatsApp, Facebook and Telegram fetch them again
 def og_url(path):
-    return OG_ABS.get(path) or f"https://chidaoba.com/assets/img/{og_img(path)}"
+    u = OG_ABS.get(path) or f"https://chidaoba.com/assets/img/{og_img(path)}"
+    return u + ("&" if "?" in u else "?") + "v=" + OG_V if u.startswith("https://chidaoba.com/") else u
 
 def org_ld():
     d = {"@context": "https://schema.org", "@graph": [
