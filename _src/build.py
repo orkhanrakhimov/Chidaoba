@@ -6,6 +6,7 @@ Writes index.html, culture/, camps/, community/, journal/, shop/, privacy/ and 4
 Folders starting with "_" are not published by GitHub Pages (Jekyll), so this source stays private to the repo.
 """
 import os, html, re, json
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYM = open(os.path.join(ROOT, "_src", "symbol_path.txt")).read().strip()
@@ -223,7 +224,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "174"
+ASSET_V = "175"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -1164,6 +1165,9 @@ def shop():
     <p class="shop-how-s">Choose items and sizes, send your bag on WhatsApp, and we confirm price, stock and delivery.</p></div>
   {depts}
   <div class="shop-empty" id="shop-empty" hidden><h3>No items found</h3><p>Try another category, sport or search.</p></div>
+  <div class="shop-note shop-partner"><img src="/assets/img/partners/abjari.webp" alt="ABJARI" width="360" height="260" loading="lazy" decoding="async">
+    <div><h3>ABJARI gear and custom Sakura sets</h3><p>We are an official partner of ABJARI, the Georgian gear brand. Order their judo and jiu-jitsu gis, rashguards, spats and sportswear through us. ABJARI is an official partner of Sakura, so you can also order a custom Sakura set for judo or BJJ.</p>
+    <a class="btn btn-primary" href="/wa/?text={quote('Hi CHIDAOBA, I would like to order ABJARI gear or a custom Sakura set.')}" rel="noopener">Order on WhatsApp {arrow()}</a></div></div>
   <div class="shop-note"><h3>Need something else?</h3><p>Team orders, custom prints for your club or a product we do not list yet. Contact us and we will help.</p>
     <a class="btn btn-primary" href="/contact/?about=Shop#ask">Contact us {arrow()}</a></div>
 </div></section>
@@ -1444,7 +1448,9 @@ PARTNER_FIT = [
      "Send us photos of your hall and rooms, and how many people you can host."),
 ]
 PARTNERS = [("ADCC Georgia", "/assets/img/partners/adcc-georgia.webp", "https://www.adcc.ge/", "adcc.ge",
-             "Submission grappling events in Georgia under ADCC rules. Home of the Caucasus Championship.")]
+             "Submission grappling events in Georgia under ADCC rules. Home of the Caucasus Championship."),
+            ("ABJARI", "/assets/img/partners/abjari.webp", "/wa/?text=" + quote("Hi CHIDAOBA, I would like to order ABJARI gear."), "Order on WhatsApp",
+             "Georgian combat sports gear: judo and jiu-jitsu gis, rashguards, spats and sportswear. Official partner of Sakura, so custom Sakura judo and BJJ sets can be ordered too.")]
 PAST_SEMINARS = [
     {"title": "Leg locks", "coach": "Muhammad Kurbanov", "ig": "kurbanovmuhammad92", "dir": "kurbanov-leg-locks",
      "bio": "Five-time world champion and black belt under Rousimar Palhares (Toquinho).",
@@ -1661,8 +1667,8 @@ PAGES = [
     ("/admin/", "admin/index.html", "Admin | CHIDAOBA", "Admin.", admin),
     ("/seminars/", "seminars/index.html", "BJJ, Wrestling and Judo Seminars in Georgia | CHIDAOBA",
      "One-day and weekend BJJ, wrestling and judo seminars with top coaches in Tbilisi and around Georgia. Host a seminar at your club or teach one in Georgia.", seminars),
-    ("/partners/", "partners/index.html", "Partners: ADCC Georgia | CHIDAOBA",
-     "The organisations we work with to grow CHIDAOBA, including ADCC Georgia, home of the Caucasus Championship.", partners),
+    ("/partners/", "partners/index.html", "Partners: ADCC Georgia and ABJARI | CHIDAOBA",
+     "The organisations we work with to grow CHIDAOBA, including ADCC Georgia, home of the Caucasus Championship, and ABJARI, our gear partner.", partners),
     ("/shop/", "shop/index.html", "BJJ Gis, Rashguards and Wrestling Gear | CHIDAOBA Shop", "BJJ gis and belts, judogi, wrestling singlets and shoes, rashguards, fight shorts and training gear for men, women and kids. Order on WhatsApp, delivery in Georgia.", shop),
     ("/camps/prepare/", "camps/prepare/index.html", "Before you go: steps to join a camp | CHIDAOBA",
      "Before a CHIDAOBA camp: the waiver every participant signs, what happens after you request a spot, getting to Georgia, a packing list and answers to common questions.", prepare_page),

@@ -2703,3 +2703,11 @@ ul.bring2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 .camp-card.st-cancelled .cc-state{border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;letter-spacing:.04em}
 .adm .btn.danger{color:#E0201B;box-shadow:inset 0 0 0 1.5px rgba(224,32,27,.45)}.adm .btn.danger:hover{background:#E0201B;color:#fff}
 #admin .btn.btn-ghost.danger,#admin .row-btns #cancel-ev{color:#E0201B!important;background:#fff!important;box-shadow:inset 0 0 0 1.5px #E0201B!important}#admin .row-btns #cancel-ev:hover{background:#E0201B!important;color:#fff!important}
+/* shop: ABJARI partner block */
+.shop-note.shop-partner{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:center;background:#F2F2F2;border:0;border-radius:18px;padding:28px}
+.shop-partner img{width:100%;height:auto;border-radius:12px;background:#fff}
+.shop-partner h3{margin:0 0 10px}
+.shop-partner p{margin:0 0 18px;max-width:62ch;color:var(--carbon)}
+.shop-partner .btn{grid-row:auto;grid-column:auto;justify-self:start}
+.shop-partner+.shop-note{margin-top:16px}
+@media (max-width:700px){.shop-note.shop-partner{grid-template-columns:1fr;gap:18px;padding:20px}.shop-partner img{max-width:200px}}
