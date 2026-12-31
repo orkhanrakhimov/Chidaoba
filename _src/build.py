@@ -224,7 +224,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "175"
+ASSET_V = "177"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -1165,7 +1165,7 @@ def shop():
     <p class="shop-how-s">Choose items and sizes, send your bag on WhatsApp, and we confirm price, stock and delivery.</p></div>
   {depts}
   <div class="shop-empty" id="shop-empty" hidden><h3>No items found</h3><p>Try another category, sport or search.</p></div>
-  <div class="shop-note shop-partner"><img src="/assets/img/partners/abjari.webp" alt="ABJARI" width="360" height="260" loading="lazy" decoding="async">
+  <div class="shop-note shop-partner" id="abjari"><img src="/assets/img/partners/abjari.webp" alt="ABJARI" width="360" height="260" loading="lazy" decoding="async">
     <div><h3>ABJARI gear and custom Sakura sets</h3><p>We are an official partner of ABJARI, the Georgian gear brand. Order their judo and jiu-jitsu gis, rashguards, spats and sportswear through us. ABJARI is an official partner of Sakura, so you can also order a custom Sakura set for judo or BJJ.</p>
     <a class="btn btn-primary" href="/wa/?text={quote('Hi CHIDAOBA, I would like to order ABJARI gear or a custom Sakura set.')}" rel="noopener">Order on WhatsApp {arrow()}</a></div></div>
   <div class="shop-note"><h3>Need something else?</h3><p>Team orders, custom prints for your club or a product we do not list yet. Contact us and we will help.</p>
@@ -1449,7 +1449,7 @@ PARTNER_FIT = [
 ]
 PARTNERS = [("ADCC Georgia", "/assets/img/partners/adcc-georgia.webp", "https://www.adcc.ge/", "adcc.ge",
              "Submission grappling events in Georgia under ADCC rules. Home of the Caucasus Championship."),
-            ("ABJARI", "/assets/img/partners/abjari.webp", "/wa/?text=" + quote("Hi CHIDAOBA, I would like to order ABJARI gear."), "Order on WhatsApp",
+            ("ABJARI", "/assets/img/partners/abjari.webp", "/shop/#abjari", "See it in our shop",
              "Georgian combat sports gear: judo and jiu-jitsu gis, rashguards, spats and sportswear. Official partner of Sakura, so custom Sakura judo and BJJ sets can be ordered too.")]
 PAST_SEMINARS = [
     {"title": "Leg locks", "coach": "Muhammad Kurbanov", "ig": "kurbanovmuhammad92", "dir": "kurbanov-leg-locks",
@@ -1521,7 +1521,7 @@ def seminars():
 
 def partners():
     ext = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5"/></svg>'
-    cards = "".join(f'<a class="pc" href="{u}" target="_blank" rel="noopener"><span class="pc-logo"><img src="{img}" alt="" loading="lazy" decoding="async"></span>'
+    cards = "".join(f'<a class="pc" href="{u}"{"" if u.startswith("/") else ' target="_blank" rel="noopener"'}><span class="pc-logo"><img src="{img}" alt="" loading="lazy" decoding="async"></span>'
                     f'<span class="pc-t"><b>{n}</b><span>{d}</span><em>{dom} {ext}</em></span></a>' for n, img, u, dom, d in PARTNERS)
     tabs = "".join(f'<button type="button" role="tab" id="pw-t-{k}" aria-controls="pw-{k}" aria-selected="{"true" if i == 0 else "false"}">{t}</button>' for i, (k, t, _, _, _) in enumerate(PARTNER_FIT))
     pans = "".join(f'<div class="pw-p" role="tabpanel" id="pw-{k}" aria-labelledby="pw-t-{k}"><h3>{h}</h3><ul>' + "".join(f"<li>{x}</li>" for x in pts) +

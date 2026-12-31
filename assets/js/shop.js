@@ -409,7 +409,8 @@
   if (sp && $('.shop-tabs [data-sport="' + sp + '"]')) state.sport = sp;
   if (au === 'adult') au = 'men';
   if (au && AUD.hasOwnProperty(au)) state.aud = au;
-  apply(); count();
   var h = location.hash.slice(1);
+  apply(); count();
   loadLive().then(function () { if (h === 'bag') openBag(); else if (h === 'fit') openFit(); else if (P[h]) open(h); });
+  if (h === 'abjari') { var ab = document.getElementById('abjari'); if (ab) setTimeout(function () { ab.scrollIntoView({ block: 'center' }); try { history.replaceState(null, '', location.pathname + location.search + '#abjari'); } catch (e) { } }, 60); }
 })();
