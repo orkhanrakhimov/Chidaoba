@@ -369,14 +369,18 @@
   function clampSize(g, ci, v) { var first = rng(g[1][ci]), lastR = rng(g[g.length - 1][ci]); return v < first[0] ? g[1][0] : (v > lastR[1] ? g[g.length - 1][0] : null); }
   function giSize(key, h, w) { var g = GUIDES[key]; return g ? (findSize(g, h, w) || clampSize(g, col(g, H), h)) : null; }
   // tops, rashguards, spats, singlets: height gives a size, a heavier build moves it up
+  // weight sets the width, height the length: a heavier build moves the size up, a tall slim build lands halfway between the two
   function topSize(women, h, w) {
-    var byH = women ? byLimits(h, [158, 164, 169, 174], LETTERS.slice(0, 5)) : byLimits(h, [166, 171, 176, 181, 186], LETTERS);
+    var byH = women ? byLimits(h, [158, 164, 169, 174], LETTERS.slice(0, 5)) : byLimits(h, [166, 172, 178, 184, 189], LETTERS);
     if (!w) return byH;
     var byW = women ? byLimits(w, [52, 58, 65, 73], LETTERS.slice(0, 5)) : byLimits(w, [60, 68, 77, 87, 98], LETTERS);
-    return bigger(byH, byW, LETTERS);
+    var iH = LETTERS.indexOf(byH), iW = LETTERS.indexOf(byW);
+    return LETTERS[iW >= iH ? iW : iW + Math.ceil((iH - iW) / 2)];
   }
+  // shorts go by the waist, so by weight; height only when no weight is given
+  function shortsByBuild(h, w) { return w ? byLimits(w, [60, 68, 77, 87, 98], LETTERS) : topSize(false, h, 0); }
   function kidsSize(h) { return byLimits(h, [116, 128, 140, 152], ['4-5 y', '6-7 y', '8-9 y', '10-11 y', '12-13 y']); }
-  function judogiCm(h, kids) { var c = Math.round(h / 10) * 10; return Math.max(kids ? 110 : 150, Math.min(kids ? 160 : 200, c)) + ' cm'; }
+  function judogiCm(h, kids, w) { var c = Math.round(h / 10) * 10; if (!kids && w && w > h - 100 + 10) c += 10; return Math.max(kids ? 110 : 150, Math.min(kids ? 160 : 200, c)) + ' cm'; }   // a heavier build takes the next size up
   function judoBelt(j) { var c = parseInt(j); return c <= 120 ? '180 cm' : c <= 140 ? '200 cm' : c <= 150 ? '220 cm' : c <= 160 ? '240 cm' : c <= 180 ? '260 cm' : c <= 190 ? '280 cm' : '300 cm'; }
   function bjjBelt(gi) { return { A0: 'A1', A1: 'A1', A2: 'A2', A3: 'A3', A4: 'A4', A5: 'A4', F1: 'A1', F2: 'A1', F3: 'A2', F4: 'A2', M000: 'M0', M00: 'M0', M0: 'M0', M1: 'M1', M2: 'M2', M3: 'M3', M4: 'M4' }[gi] || null; }
   function shortsSize(top) { return { XS: '28', S: '30', M: '32', L: '34', XL: '36', XXL: '38' }[top] || null; }
@@ -389,12 +393,12 @@
       case 'gi_k': return giSize('gi_k', h, w);
       case 'belt': return bjjBelt(giSize(f.fw === 'women' ? 'gi_w' : 'gi', h, w));
       case 'belt_k': return bjjBelt(giSize('gi_k', h, w));
-      case 'judogi': return judogiCm(h, kids || h < 150);
-      case 'jbelt': return judoBelt(judogiCm(h, kids || h < 150));
+      case 'judogi': return judogiCm(h, kids || h < 150, w);
+      case 'jbelt': return judoBelt(judogiCm(h, kids || h < 150, w));
       case 'top': return topSize(false, h, w);
       case 'top_w': return topSize(true, h, w);
       case 'kids': return kidsSize(h);
-      case 'shorts': return shortsSize(topSize(false, h, w));
+      case 'shorts': return shortsSize(shortsByBuild(h, w));
     }
     return null;
   }
