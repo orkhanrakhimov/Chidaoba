@@ -16,6 +16,7 @@ FB = "https://www.facebook.com/chidaoba"
 YT = "https://www.youtube.com/@chidaobaculture"
 XT = "https://x.com/chidaobaculture"
 TT = "https://www.tiktok.com/@chidaobaculture"
+RD = "https://www.reddit.com/r/Chidaoba/"
 EMAIL = "chidaobaculture@gmail.com"
 WA_NUM = "995595606670"
 WA_SHOW = "+995 595 606 670"
@@ -81,7 +82,7 @@ def og_url(path):
 ORG_DESC = ("CHIDAOBA runs BJJ, grappling, wrestling and judo training camps and seminars in Georgia (the country), "
             "with local coaches, accommodation and meals, and sells gear from its partners ABJARI and Sakura. "
             "It is named after chidaoba, the traditional Georgian wrestling listed by UNESCO.")
-SAME_AS = [IG, FB, YT, XT, TT]
+SAME_AS = [IG, FB, YT, XT, TT, RD]
 
 def org_ld():
     d = {"@context": "https://schema.org", "@graph": [
@@ -184,8 +185,21 @@ FLAG = ('<svg class="flag" viewBox="0 0 30 20" width="21" height="14" role="img"
 YT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>')
 XT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.8-6 6.8H1.3l7.7-8.8L.9 2.5h6.8l4.7 6.2zm-1.2 17.1h1.8L6.6 4.3H4.6z"/></svg>')
 TT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7a4.8 4.8 0 0 1-4.8-4.7z"/></svg>')
+RD_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.8 10.8 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.9 10.9 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6 4.3 4.3 0 0 0 0 .6c0 3.2 3.7 5.8 8.3 5.8s8.3-2.6 8.3-5.8v-.6a2.2 2.2 0 0 0 2.1-2zM7.8 13.7a1.5 1.5 0 1 1 1.5 1.5 1.5 1.5 0 0 1-1.5-1.5zm8.5 4c-1 .8-2.6 1.2-4.3 1.2s-3.3-.4-4.3-1.2a.5.5 0 0 1 .7-.7c.8.6 2.1.9 3.6.9s2.8-.3 3.6-.9a.5.5 0 0 1 .7.7zm-.3-2.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5z"/></svg>')
+def reviews_band(tone="alt", what="camp or seminar"):
+    """Reviews live on the CHIDAOBA Reddit community, where anyone can read them."""
+    return f"""
+<section class="section {tone} reviews-sec" aria-labelledby="rv-t-{tone}">
+  <div class="wrap rv-in">
+    <div class="rv-txt"><h2 id="rv-t-{tone}" class="display h-md">Reviews</h2>
+      <p class="body">Trained with us? Tell others how your {what} went. Reviews of CHIDAOBA camps and seminars are on our Reddit community, where anyone can read them, the good and the bad.</p></div>
+    <div class="rv-act"><a class="btn btn-primary" href="{RD}submit" rel="noopener">{RD_ICON}<span>Leave a review</span></a>
+      <a class="btn btn-ghost" href="{RD}" rel="noopener">Read reviews</a></div>
+  </div>
+</section>"""
+
 def socials(cls="socials"):
-    items = [(WA, "WhatsApp", WA_ICON), (IG, "Instagram", IG_ICON), (FB, "Facebook", FB_ICON), (YT, "YouTube", YT_ICON), (TT, "TikTok", TT_ICON), (XT, "X", XT_ICON), (f"mailto:{EMAIL}", "Email", MAIL_ICON)]
+    items = [(WA, "WhatsApp", WA_ICON), (IG, "Instagram", IG_ICON), (FB, "Facebook", FB_ICON), (YT, "YouTube", YT_ICON), (TT, "TikTok", TT_ICON), (XT, "X", XT_ICON), (RD, "Reddit", RD_ICON), (f"mailto:{EMAIL}", "Email", MAIL_ICON)]
     return f'<div class="{cls}">' + "".join(
         f'<a href="{u}"{"" if u.startswith("mailto") else " rel=\"noopener\""} aria-label="{n}" title="{n}">{i}</a>' for u, n, i in items) + "</div>"
 
@@ -239,7 +253,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "181"
+ASSET_V = "182"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -687,6 +701,7 @@ def camps():
   </div>
 </section>
 
+{reviews_band("alt", "camp")}
 <section class="section dark cz cz-int-sec" id="interest" aria-labelledby="cz-int">
   <div class="wrap">
     <div class="cz-interest">
@@ -874,7 +889,7 @@ def next_camps(lang):
     return out
 
 def camp_detail():
-    return '<div id="camp-root"><!--CAMPSTATIC--></div>' + \
+    return '<div id="camp-root"><!--CAMPSTATIC--></div>' + reviews_band("alt", "camp") + \
         f'<section class="section dark notify-sec" id="notify"><div class="wrap notify-in">{newsletter_form("camp", interests=("bjj", "wrestling", "judo"), title="Hear about the next camps", sub="We email you when new dates open for your sports.", btn="Notify me", hidden=("camps",))}</div></section>'
 
 def venue_page():
@@ -1577,6 +1592,7 @@ def seminars():
     </div>
   </div>
 </section>
+{reviews_band("light", "seminar")}
 """
 
 def partners():
@@ -1730,6 +1746,7 @@ Past seminars:
 - YouTube (podcast and technique videos): {YT}
 - TikTok: {TT}
 - X: {XT}
+- Reddit (reviews of camps and seminars): {RD}
 """
 
 PAGES = [
