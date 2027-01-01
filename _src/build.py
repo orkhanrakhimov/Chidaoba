@@ -1445,20 +1445,28 @@ def privacy():
 <section class="page-hero dark">{hero_draw("hero-draw pg-draw")}<div class="wrap" style="position:relative">
 <h1 class="display h-lg">Privacy<span class="dot">.</span></h1></div></section>
 <section class="section light"><div class="wrap prose">
-<p class="label muted">Last updated: November 2026</p>
+<p class="label muted">Last updated: January 2027</p>
 <h2>What this website collects</h2>
 <p>We only collect what you choose to send us through the forms on this site:</p>
-<p><b>Camp request form</b>: name, email, country, age, training experience and the optional details you add (phone or WhatsApp, level, club, accommodation needs, message). Used to arrange your place at a camp.</p>
-<p><b>Email signups</b> (The Culture Letter and “Get new camp dates”): your email and the topics you choose, such as camp dates for your sport, shop news or stories. Used to send you those emails. You can unsubscribe at any time with the link at the bottom of every email, or by writing to us.</p>
+<p><b>Camp request form</b>: name, email, country, age, training experience and the optional details you add (phone or WhatsApp, level, club, accommodation needs, message). Used to arrange your place at a camp. For participants under 18, a parent or guardian should send the request.</p>
+<p><b>Email signups</b> (The Culture Letter and “Hear about the next camps”): your email and the topics you choose. Used to send you those emails. You can unsubscribe at any time with the link at the bottom of every email, or by writing to us.</p>
 <p><b>Contact form</b>: name, email, topic, message and optional phone. Used to reply to you.</p>
-<p><b>Shop orders</b> are sent by you on WhatsApp. Your bag is saved only in your own browser until you send it.</p>
-<p><b>Visitor counts</b>: we count page views anonymously (the page, language, phone or computer, and which site you came from) to see how the site is used. No cookies, no IP addresses and nothing that identifies you is stored.</p>
-<p>We don’t sell or share your details, and there are no accounts or advertising cookies on this site.</p>
+<p><b>Shop orders</b> are sent by you on WhatsApp.</p>
+<p><b>Visitor counts</b>: we count page views anonymously (the page, language, phone or computer, and which site you came from) to see how the site is used. No IP addresses and nothing that identifies you is stored.</p>
+<p>We don’t sell your details, and there are no accounts, advertising or tracking cookies on this site.</p>
+<h2>Stored in your browser</h2>
+<p>A few things are kept only in your own browser, never sent to us: your shop bag until you send it on WhatsApp, the sizes you entered in Find my size, and whether a visit has already been counted. You can clear them at any time by clearing your browser’s site data.</p>
 <h2>Where your details are kept</h2>
-<p>Form submissions are stored in our database at Supabase, a hosting service for databases. Only the CHIDAOBA team can see them, through a password-protected admin page. If a form cannot reach the database, it opens your email app instead and the message is sent from your own email account. We keep your details only as long as needed. To see, correct or delete what we hold about you, email us and we’ll do it.</p>
-<p>WhatsApp, Instagram and Facebook links open those services; their own privacy policies apply when you use them.</p>
-<h2>Third-party services</h2>
-<p>The site is hosted on GitHub Pages, stores form data with Supabase and loads its typefaces from Google Fonts. Like any web server, these services receive technical information such as your IP address. Their own privacy policies apply.</p>
+<p>Form submissions are stored in our database. Only the CHIDAOBA team can see them, through a password-protected admin page. If a form cannot reach the database, it opens your email app instead and the message is sent from your own email account. We keep your details only as long as needed for the camp, the emails you asked for or your question. To see, correct or delete what we hold about you, email us and we’ll do it.</p>
+<h2>Services that help run the site</h2>
+<p>We use a small number of services to run the site. Each one receives only what it needs to do its job:</p>
+<p><b>GitHub Pages</b> hosts the website.</p>
+<p><b>Supabase</b> stores the form submissions and email signups.</p>
+<p><b>Resend</b> sends our emails, such as the welcome email and camp news.</p>
+<p><b>Cloudflare Turnstile</b> checks that a form is sent by a person and not a spam bot.</p>
+<p><b>Google Maps</b> loads only when you press “Show the map here” on a camp page.</p>
+
+<p>Like any website, these services see technical details such as your IP address when your browser connects to them. Links to WhatsApp, Instagram, Facebook, YouTube, TikTok, X and Reddit open those services, and their own privacy policies apply there.</p>
 <h2>Contact</h2>
 <p>Questions: email <a href="mailto:{EMAIL}">{EMAIL}</a> or message us on Instagram at <a href="{IG}" rel="noopener">{IG_HANDLE}</a>.</p>
 </div></section>"""
