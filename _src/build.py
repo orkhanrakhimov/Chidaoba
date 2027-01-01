@@ -83,6 +83,11 @@ ORG_DESC = ("CHIDAOBA runs BJJ, grappling, wrestling and judo training camps and
             "with local coaches, accommodation and meals, and sells gear from its partners ABJARI and Sakura. "
             "It is named after chidaoba, the traditional Georgian wrestling listed by UNESCO.")
 SAME_AS = [IG, FB, YT, XT, TT, RD]
+EUR_PER_GEL = 0.34  # rough rate for "about €" next to lari prices (Jan 2027); keep in step with assets/js/data.js
+def eur(n, cur="GEL"):
+    """'about €310' for a lari price, so visitors from abroad see what it costs them."""
+    if cur != "GEL" or not n: return ""
+    return f"about €{int(round(float(n) * EUR_PER_GEL / 10.0) * 10):,}"
 
 def org_ld():
     d = {"@context": "https://schema.org", "@graph": [
@@ -253,7 +258,7 @@ def footer(path=""):
 </html>
 """
 
-ASSET_V = "182"
+ASSET_V = "183"
 # Georgian pages are switched off while the site is being built (owner, 13 Dec 2026).
 # The translations stay in _src/i18n/ka.json; set True to publish /ka/ again.
 KA_ON = False
@@ -570,15 +575,18 @@ SPORT_PAGES = {
     empty_h="No judo camp dates yet", interest="Future judo camps",
     when="Dates are not set yet. Leave your details and we write to you first when registration opens."),
   "bjj": dict(path="/camps/bjj-grappling-georgia/", disc="bjj",
-    title="BJJ and Grappling Camps in Georgia | Jiu-Jitsu Camp | CHIDAOBA",
-    desc="Brazilian jiu-jitsu and no-gi grappling camps in Georgia: a winter camp in Bakuriani from 19 to 24 January 2027, and a spring 2027 camp in the mountains of Svaneti.",
-    h1="BJJ and grappling camps in Georgia",
-    lead="Brazilian jiu-jitsu and no-gi grappling camps in Georgia. The next camp is in Bakuriani from 19 to 24 January 2027, followed by a spring camp in the mountains of Svaneti.",
+    title="BJJ Camps in Georgia 2027: Jiu-Jitsu Camp in Bakuriani | CHIDAOBA",
+    desc="BJJ camps in Georgia (the country). Winter camp in Bakuriani, 19 to 24 January 2027: six days, three sessions and three meals a day, 900 GEL (about €310), 2.5 hours from Tbilisi. Spring camp in Svaneti.",
+    h1="BJJ camps in Georgia",
+    lead="Brazilian jiu-jitsu and no-gi grappling camps in Georgia, the country in the Caucasus. The next camp is in Bakuriani, a ski resort about 2.5 hours from Tbilisi, from 19 to 24 January 2027: 900 GEL (about €310) with hotel, meals and training. A spring camp in the mountains of Svaneti follows.",
     why_h="Why train jiu-jitsu in Georgia",
     why=[("A growing BJJ community", "Brazilian jiu-jitsu and no-gi grappling are growing quickly in Georgia. New academies are opening in Tbilisi, and international tournaments are now held in the city."),
          ("Wrestlers and judoka", "Many Georgian grapplers come from wrestling or judo, so training is technical and physically demanding, with strong takedowns."),
-         ("A camp in the mountains", "The spring camp venue in Svaneti has an 800 m² hall with tatami, a gym, sauna and pool, with rooms and 3-4 meals a day on site.")],
+         ("Two mountain venues", "The winter camp is at Hotel Eurika in Bakuriani, with the tatami hall inside the hotel. The spring camp venue in Svaneti has an 800 m² hall with tatami, a gym, sauna and pool, with rooms and 3-4 meals a day on site.")],
     champ_h="", champs=[],
+    faq_extra=[("How much does a BJJ camp in Georgia cost?", "The Bakuriani winter camp costs 900 GEL (about €310) for six days: five nights at the hotel, three meals a day, three training sessions a day and the bus. Ski passes are not included. The spring camp price is published on its page when registration opens."),
+               ("How far is the camp from Tbilisi?", "Bakuriani is about 170 km from Tbilisi, roughly 2.5 hours by road. The camp bus leaves from Rustavi, next to Tbilisi, and brings the group back at the end. Flying in? Fly to Tbilisi and message us; we help you get to the bus."),
+               ("Is there a BJJ camp in Tbilisi?", "Our camps are in the mountains, in Bakuriani in winter and Svaneti in spring, with Tbilisi as the arrival city. Tbilisi also has several BJJ academies that welcome visitors for drop-in classes.")],
     empty_h="No BJJ camp dates yet", interest="Future BJJ and grappling camps",
     when="The next camp is in Bakuriani from 19 to 24 January 2027. The spring camp in Svaneti follows; its dates are published on the camp page as soon as they are set."),
 }
@@ -592,7 +600,7 @@ def sport_page(key):
     if s["champs"]:
         li = "".join(f'<li><b>{n}</b><span>{w}</span><em>{y}</em></li>' for n, w, y in s["champs"])
         champs = f'<div class="sp-champs"><h3 class="display h-md">{s["champ_h"]}</h3><ul>{li}</ul><a class="link link-go" href="/georgia/#champions">All Georgian champions</a></div>'
-    faqs = [("When are the camps?", s["when"]),
+    faqs = s.get("faq_extra", []) + [("When are the camps?", s["when"]),
             ("Where do the camps take place?", "Each camp page shows where the camp takes place. The January camp is at Hotel Eurika in Bakuriani, and the spring camp is at a sports complex in Svaneti, in the mountains of north-west Georgia."),
             CAMP_FAQS[3], CAMP_FAQS[4],
             ("Is Georgia safe to visit?", "Yes. The US State Department rates Georgia Level 1, the lowest of its four risk levels. Visas, insurance and flights are covered on the Why Georgia page."),
@@ -658,8 +666,8 @@ def camps():
 <section class="page-hero dark camps-hero">
   {hero_draw("hero-draw pg-draw")}
   <div class="wrap" style="position:relative">
-    <h1 class="display h-xl"><span class="ln"><span>Training camps</span></span></h1>
-    <p class="lead soft fade-load">Training camps in Georgia for BJJ and grappling, freestyle and Greco-Roman wrestling, and judo, with experienced local coaches.</p>
+    <h1 class="display h-xl"><span class="ln"><span>Camps in Georgia</span></span></h1>
+    <p class="lead soft fade-load">Training camps for BJJ and grappling, freestyle and Greco-Roman wrestling, and judo, with experienced local coaches.</p>
     <a class="hero-story fade-load" href="/georgia/" style="margin-top:22px">Why train in Georgia {arrow()}</a>
   </div>
 </section>
@@ -876,6 +884,7 @@ def next_camps(lang):
                 days = f"{n} {L['days']}"
             prices = [p.get("price") for p in (c.get("packages") or []) if p.get("price")]
             price = f"{L['from']} {min(prices):g} {c.get('currency') or ''}".strip() if prices else ""
+            if prices and lang == "en" and eur(min(prices), c.get("currency")): price += f" ({eur(min(prices), c.get('currency'))})"
             where = ", ".join(x for x in (c.get("venue"), c.get("city")) if x)
             meta = " · ".join(x for x in (where, days, price) if x)
             more = "".join(f'<a class="nx-more" href="{_url(o, lang)}">{L["also"]}: {_e(o.get("title"))}</a>' for o in cs[1:3])
@@ -1697,7 +1706,7 @@ def llms_txt():
         where = ", ".join(x for x in (c.get("venue"), c.get("city"), c.get("country")) if x)
         when = _dates(c, "en") if c.get("start_date") else (c.get("dates_note") or "dates to be announced")
         pr = [p["price"] for p in (c.get("packages") or []) if p.get("price") not in (None, "")]
-        price = f', from {min(pr)} {c.get("currency") or "GEL"}' if pr else ""
+        price = f', from {min(pr)} {c.get("currency") or "GEL"}' + (f' ({eur(min(pr), c.get("currency") or "GEL")})' if eur(min(pr), c.get("currency") or "GEL") else "") if pr else ""
         when = when.replace(" – ", " to ").replace("–", " to ")
         return f'- [{c.get("title")}]({SITE}{CAMP_URLS.get(c.get("slug"), "/camps/")}): {when}{", " + where if where else ""}{price}. {c.get("summary") or ""}'.rstrip()
     live = [c for c in _camps() if c.get("status") == "published"]
@@ -1763,8 +1772,8 @@ PAGES = [
     ("/camps/spring-2027/", "camps/spring-2027/index.html", "BJJ and Grappling Camp in Svaneti, Spring 2027 | CHIDAOBA",
      "BJJ and no-gi grappling in the mountains of Svaneti, Georgia, in spring 2027. Training, accommodation and meals in one sports complex.",
      lambda: '<script>window.CHD_CAMP_SLUG="bjj-grappling-spring-2027"</script>' + camp_detail()),
-    ("/camps/bakuriani-winter-2027/", "camps/bakuriani-winter-2027/index.html", "BJJ Winter Camp in Bakuriani, 19 to 24 January 2027 | CHIDAOBA",
-     "Six-day Brazilian jiu-jitsu winter camp in Bakuriani, Georgia, run by Black Eagle BJJ. For kids from 7, teenagers and adults. Three sessions and three meals a day, 900 GEL.",
+    ("/camps/bakuriani-winter-2027/", "camps/bakuriani-winter-2027/index.html", "BJJ Winter Camp in Bakuriani, Georgia: 19 to 24 January 2027 | CHIDAOBA",
+     "Six-day Brazilian jiu-jitsu winter camp in Bakuriani, Georgia, run by Black Eagle BJJ. For kids from 7, teenagers and adults. Three sessions and three meals a day, 900 GEL (about €310). 2.5 hours from Tbilisi.",
      lambda: '<script>window.CHD_CAMP_SLUG="bakuriani-winter-2027"</script>' + camp_detail()),
     ("/seminars/andre-galvao-tbilisi/", "seminars/andre-galvao-tbilisi/index.html", "Andre Galvão No-Gi Seminar in Tbilisi, 26 December 2026 | CHIDAOBA",
      "Two-hour no-gi seminar with Andre Galvão, 6x ADCC and 6x IBJJF world champion, at Grapple Street, Tbilisi. Saturday 26 December 2026, 9:00 to 11:00 AM. All levels, 100 USD.",

@@ -29,6 +29,11 @@
     if (cur === 'GEL') return s + ' ₾';
     return ({ USD: '$', EUR: '€' })[cur] ? ({ USD: '$', EUR: '€' })[cur] + s : cur + ' ' + s;
   }
+  var EUR_PER_GEL = 0.34;   // rough rate, keep in step with EUR_PER_GEL in _src/build.py
+  function approx(n, cur) {   // 'about €310' next to a lari price, English pages only
+    if (cur !== 'GEL' || !+n || LOC === 'ka-GE') return '';
+    return 'about €' + (Math.round(+n * EUR_PER_GEL / 10) * 10).toLocaleString('en');
+  }
   function d(s) { return s ? new Date(s + 'T00:00:00') : null; }
   function dateRange(a, b) {
     var A = d(a), B = d(b);
@@ -312,7 +317,7 @@
     mode: useDemo ? (demoOn ? 'demo' : 'empty') : 'live',
     venue: function (c) { return (window.CHD_VENUES || {})[c && c.venue_key] || null; },
     cover: function (c) { var v = (window.CHD_VENUES || {})[c && c.venue_key]; return c && c.cover_url ? { url: c.cover_url, thumb: c.cover_url, alt: c.title } : (v ? v.cover : null); },
-    live: live, DISC: DISC, money: money, dateRange: dateRange, days: days, isEarly: isEarly, fromPrice: fromPrice, quote: quote, esc: esc, d: d, today: today
+    live: live, DISC: DISC, money: money, approx: approx, dateRange: dateRange, days: days, isEarly: isEarly, fromPrice: fromPrice, quote: quote, esc: esc, d: d, today: today
   };
   // Without Supabase and without ?demo=1, the public site shows no camps (never sample data).
   if (!live && !demoOn) {

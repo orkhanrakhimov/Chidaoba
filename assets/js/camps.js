@@ -79,7 +79,7 @@
       '<dl class="cc-meta"><div><dt>Dates</dt><dd>' + e(when) + (n === 1 ? (firstTime(c) ? ', ' + firstTime(c) : '') : n ? ', ' + n + (KA ? ' დღე' : ' days') : '') + '</dd></div>' +
       '<div><dt>Where</dt><dd>' + e(where) + '</dd></div>' +
       (c.age_min ? '<div><dt>Who</dt><dd>' + e((c.level || 'All levels') + ', ' + c.age_min + '+') + '</dd></div>' : (c.level ? '<div><dt>Level</dt><dd>' + e(c.level) + '</dd></div>' : '')) + '</dl>' +
-      '<div class="cc-foot"><div class="cc-price">' + (from != null ? '<span>From</span><b>' + H.money(from, c.currency) + '</b>' + (early ? '<em>Early-bird</em>' : '') : '<b>Price coming soon</b>') + '</div>' +
+      '<div class="cc-foot"><div class="cc-price">' + (from != null ? '<span>From</span><b>' + H.money(from, c.currency) + '</b>' + (H.approx(from, c.currency) ? '<i class="eur">' + H.approx(from, c.currency) + '</i>' : '') + (early ? '<em>Early-bird</em>' : '') : '<b>Price coming soon</b>') + '</div>' +
       (s && open ? '<div class="cc-spots"><span>' + s.left + ' of ' + c.capacity + ' spots left</span><i><b style="width:' + s.pct + '%"></b></i></div>' : '') +
       '<span class="btn ' + (open ? 'btn-primary' : 'btn-ghost') + ' cc-btn">' + (c.kind === 'seminar' ? (open ? 'See seminar and book' : 'See seminar') : (open ? 'See camp and book' : 'See camp')) + '</span></div></div></a>';
   }
@@ -367,7 +367,7 @@
     if ((c.packages || []).length > 1) {
       var feats = [];
       c.packages.forEach(function (p) { (p.features || []).forEach(function (f) { if (feats.indexOf(f) < 0) feats.push(f); }); });
-      var price = function (p) { var ep = early && p.early_price !== '' && p.early_price != null; return (ep ? '<s>' + H.money(p.price, c.currency) + '</s>' : '') + '<b>' + H.money(ep ? p.early_price : p.price, c.currency) + '</b>'; };
+      var price = function (p) { var ep = early && p.early_price !== '' && p.early_price != null; var v = ep ? p.early_price : p.price; return (ep ? '<s>' + H.money(p.price, c.currency) + '</s>' : '') + '<b>' + H.money(v, c.currency) + '</b>' + (H.approx(v, c.currency) ? '<i class="eur">' + H.approx(v, c.currency) + '</i>' : ''); };
       var one = c.packages.length === 1 && feats.length;   // one package: a simple card, no table to scroll on a phone
       var p1 = c.packages[0];
       var body = one
@@ -464,7 +464,7 @@
     html += '<a class="book-wa" href="/contact/?about=' + encodeURIComponent(c.title) + '#ask">Questions? Contact us</a></div></aside>';
     if (tail) html += '<div class="camp-main camp-tail">' + tail + '</div>';
     html += '</div></section>';
-    if (canBook && (c.packages || []).length) html += '<div class="book-bar dark" id="book-bar"><div><span>From</span><b>' + H.money(H.fromPrice(c), c.currency) + '</b></div><a class="btn btn-primary" href="#book">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + '</a></div>';
+    if (canBook && (c.packages || []).length) html += '<div class="book-bar dark" id="book-bar"><div><span>From</span><b>' + H.money(H.fromPrice(c), c.currency) + '</b>' + (H.approx(H.fromPrice(c), c.currency) ? '<i class="eur">' + H.approx(H.fromPrice(c), c.currency) + '</i>' : '') + '</div><a class="btn btn-primary" href="#book">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + '</a></div>';
     html += modal(c, st);
     root.innerHTML = html;
     // section menu under the photo: one link per section of this page, built from the headings
