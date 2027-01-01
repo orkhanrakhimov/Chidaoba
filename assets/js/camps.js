@@ -78,6 +78,7 @@
       '<h3>' + e(c.title) + '</h3>' +
       '<dl class="cc-meta"><div><dt>Dates</dt><dd>' + e(when) + (n === 1 ? (firstTime(c) ? ', ' + firstTime(c) : '') : n ? ', ' + n + (KA ? ' დღე' : ' days') : '') + '</dd></div>' +
       '<div><dt>Where</dt><dd>' + e(where) + '</dd></div>' +
+      (incShort(c) ? '<div><dt>Included</dt><dd>' + e(incShort(c)) + '</dd></div>' : '') +
       (c.age_min ? '<div><dt>Who</dt><dd>' + e((c.level || 'All levels') + ', ' + c.age_min + '+') + '</dd></div>' : (c.level ? '<div><dt>Level</dt><dd>' + e(c.level) + '</dd></div>' : '')) + '</dl>' +
       '<div class="cc-foot"><div class="cc-price">' + (from != null ? '<span>From</span><b>' + H.money(from, c.currency) + '</b>' + (H.approx(from, c.currency) ? '<i class="eur">' + H.approx(from, c.currency) + '</i>' : '') + (early ? '<em>Early-bird</em>' : '') : '<b>Price coming soon</b>') + '</div>' +
       (s && open ? '<div class="cc-spots"><span>' + s.left + ' of ' + c.capacity + ' spots left</span><i><b style="width:' + s.pct + '%"></b></i></div>' : '') +
@@ -343,7 +344,8 @@
       '<h1 class="display h-lg">' + e(c.title) + '</h1>' +
       '<div class="facts-row">' +
       fact('Dates', (c.start_date ? H.dateRange(c.start_date, c.end_date) : (c.dates_note || H.dateRange()))) + (n === 1 ? (firstTime(c) ? fact('Time', firstTime(c)) : '') : n ? fact('Duration', n + ' days') : '') +
-      fact('Where', [c.venue, c.city, c.country].filter(Boolean).join(', ') || 'TBA') + (c.level ? fact('Level', c.level) : '') + (c.kind === 'seminar' && H.fromPrice(c) != null ? fact('Price', H.money(H.fromPrice(c), c.currency)) : '') +
+      fact('Where', [c.venue, c.city, c.country].filter(Boolean).join(', ') || 'TBA') + (c.level ? fact('Level', c.level) : '') + (H.fromPrice(c) != null ? fact('Price', (c.kind !== 'seminar' && (c.packages || []).length > 1 ? 'From ' : '') + H.money(H.fromPrice(c), c.currency) + (H.approx(H.fromPrice(c), c.currency) ? ', ' + H.approx(H.fromPrice(c), c.currency) : '')) : '') +
+      (c.kind !== 'seminar' && incShort(c) ? fact('Included', incShort(c)) : '') +
       (s ? fact('Spots', s.left ? s.left + ' of ' + c.capacity + ' left' : 'Full (waitlist open)') : '') +
       '</div><div class="hero-row">' + (canBook && (c.packages || []).length ? '<a class="btn btn-primary hero-book" href="#book">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + ' <span class="arr">→</span></a>' : '<span class="hero-status-text">' + e(st.label) + '</span>') + shareHtml() + '</div>' + (canBook ? urgency(c, s) : '') + '</div></section>';
 
@@ -447,7 +449,8 @@
         urgency(c, s) +
         '<div class="b-sum" id="b-sum"></div>' +
         '<button class="btn btn-primary b-go" type="button" id="b-go">' + (st.key === 'full' ? 'Join waitlist' : 'Request a spot') + ' <span class="arr">→</span></button>' +
-        '<p class="note">Free and takes a minute. No payment now. ' + (st.key === 'full' ? 'We’ll contact you if a spot opens.' : 'We confirm your spot on WhatsApp or email within 24 hours.') + '</p>';
+        (st.key === 'full' ? '<p class="note">Free and takes a minute. No payment now. We’ll contact you if a spot opens.</p>' :
+        '<ol class="b-steps"><li><b>Send a request</b><span>Free, takes a minute, no payment.</span></li><li><b>We confirm within 24 hours</b><span>On WhatsApp or email, with the payment details.</span></li><li><b>Your spot is held</b><span>Pay as agreed with us before the camp.</span></li></ol>');
     } else {
       if (canBook) {
         html += '<h3 class="book-h">Dates and prices coming soon</h3><p class="body">Leave your email and we will tell you first when registration opens.</p>' +
@@ -612,6 +615,15 @@
     var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); l.download = (c.slug || 'camp') + '.ics';
     document.body.appendChild(l); l.click(); l.remove();
   }
+  function incShort(c) {   // 'Hotel, meals, training, bus' from the camp's own included list
+    if (KA) return '';
+    var t = (c.included || []).join(' ').toLowerCase(), o = [];
+    if (/night|hotel|accommodation|room/.test(t)) o.push('Hotel');
+    if (/meal|breakfast|food/.test(t)) o.push('meals');
+    if (/training|session/.test(t)) o.push('training');
+    if (/bus|transfer|transport/.test(t)) o.push('bus');
+    return o.length ? (o[0].charAt(0).toUpperCase() + o[0].slice(1) + (o.length > 1 ? ', ' + o.slice(1).join(', ') : '')) : '';
+  }
   function fact(k, v) { return '<div><span class="label muted">' + k + '</span><b>' + e(v) + '</b></div>'; }
   function wvPdf(k) { return '/assets/docs/chidaoba-waiver-' + k + (KA ? '-ka' : '') + '.pdf'; }
   // ---------- share a camp: native share on phones, otherwise copy and apps ----------
@@ -687,7 +699,7 @@
       q.addons.forEach(function (a) { rows += '<div><span>' + e(a.name) + '</span><b>' + m(a.price) + '</b></div>'; });
       if (q.people > 1) rows += '<div><span>× ' + q.people + ' people</span><b>' + m((q.unit + q.extras) * q.people) + '</b></div>';
       if (q.discount) rows += '<div class="disc"><span>Group discount −' + c.group_discount_pct + '%</span><b>−' + m(q.discount) + '</b></div>';
-      rows += '<div class="tot"><span>Estimated total</span><b>' + m(q.total) + '</b></div>';
+      rows += '<div class="tot"><span>Estimated total</span><b>' + m(q.total) + (H.approx(q.total, c.currency) ? '<i class="eur">' + H.approx(q.total, c.currency) + '</i>' : '') + '</b></div>';
       $('#b-sum').innerHTML = rows;
       return q;
     }
