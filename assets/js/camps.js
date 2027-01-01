@@ -437,7 +437,7 @@
         '<fieldset class="b-pk"' + (c.packages.length === 1 ? ' hidden' : '') + '><legend>Package</legend>' + c.packages.map(function (p, i) {
           var ep = early && p.early_price !== '' && p.early_price != null;
           return '<label class="b-opt"><input type="radio" name="package" value="' + e(p.id) + '"' + (i === 0 ? ' checked' : '') + '>' +
-            '<span><b>' + e(p.name) + '</b><em>' + H.money(ep ? p.early_price : p.price, c.currency) + (ep ? ' <s>' + H.money(p.price, c.currency) + '</s>' : '') + '</em></span></label>';
+            '<span><b>' + e(p.name) + '</b><em>' + H.money(ep ? p.early_price : p.price, c.currency) + (ep ? ' <s>' + H.money(p.price, c.currency) + '</s>' : '') + (H.approx(ep ? p.early_price : p.price, c.currency) ? ' <i class="eur">(' + H.approx(ep ? p.early_price : p.price, c.currency) + ')</i>' : '') + '</em></span></label>';
         }).join('') + '</fieldset>' +
         ((c.addons || []).length ? '<fieldset class="b-ad"><legend>Add-ons</legend>' + c.addons.map(function (a) {
           return '<label class="b-chk"><input type="checkbox" name="addon" value="' + e(a.id) + '"><span>' + e(a.name) + '</span><em>+' + H.money(a.price, c.currency) + '</em></label>';
