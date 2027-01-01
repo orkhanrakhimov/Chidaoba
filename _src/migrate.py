@@ -74,6 +74,8 @@ def report():
         "welcome email trigger on signups": "select coalesce(string_agg(tgname || case when tgenabled = 'D' then ' (off)' else '' end, ', '), 'none') as x from pg_trigger where tgrelid = 'public.subscribers'::regclass and not tgisinternal",
         "email sending setting": "select 'enabled=' || enabled || ', from ' || from_addr as x from public.mail_settings",
         "latest signups (no addresses)": "select to_char(created_at, 'MM-DD HH24:MI') || ' ' || status || ' source=' || coalesce(source, '-') || ' welcomed=' || coalesce(to_char(welcomed_at, 'MM-DD HH24:MI'), 'no') || ' error=' || coalesce(welcome_error, '-') as x from public.subscribers order by created_at desc limit 8",
+        "form emails (requests, messages, interest)": "select coalesce(string_agg(x, '; '), 'none yet') as x from (select kind || ': ' || count(*) filter (where error is null) || ' sent' || coalesce(', not sent: ' || string_agg(distinct error, ', '), '') as x from public.mail_log where to_regclass('public.mail_log') is not null group by kind) q",
+        "last form email replies from Resend": "select to_char(l.at, 'MM-DD HH24:MI') || ' ' || l.kind || ' ' || coalesce(r.status_code::text, 'waiting') || ' ' || left(regexp_replace(coalesce(r.error_msg, case when r.status_code >= 300 then r.content end, ''), '[^@\\s\"]+@[^@\\s\"]+', '(address)', 'g'), 140) as x from public.mail_log l left join net._http_response r on r.id = l.req where l.req is not null order by l.at desc limit 6",
         "admin sign-in": "select count(*) || ' admin login(s), password last changed ' || to_char(max(updated_at), 'YYYY-MM-DD') as x from public.admin_users",
     }
     for label, sql in q.items():
