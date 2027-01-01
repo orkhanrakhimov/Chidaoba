@@ -1400,8 +1400,8 @@ def prepare_page():
 <section class="section light" style="padding-top:0" id="faq"><div class="wrap prep-wrap">
   <div class="sec-head" style="margin-bottom:24px"><h2 class="display h-md">Questions</h2></div>
   <div class="faq">{fq}</div>{faq_ld}
-  <div class="prep-ask"><div><h3 class="display h-md">Still have a question?</h3><p class="body">Send it to us, or write on WhatsApp. We usually reply the same day.</p></div>
-  <div class="row-btns"><a class="btn btn-primary" href="/contact/#ask">Contact us</a><a class="btn btn-ghost" href="{ask}" rel="noopener">WhatsApp</a></div></div>
+  <div class="prep-ask"><div><h3 class="display h-md">Still have a question?</h3><p class="body">Send it to us and we usually reply the same day.</p></div>
+  <div class="row-btns"><a class="btn btn-primary" href="/contact/#ask">Contact us</a></div></div>
 </div></section>
 <script>(function(){{
 var stops=[].slice.call(document.querySelectorAll('.jr-stop'));
