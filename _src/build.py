@@ -807,7 +807,14 @@ def camp_static(slug, lang):
         if c.get("age_min"): ev["typicalAgeRange"] = str(c["age_min"]) + "-"
         if c.get("cover_url"): ev["image"] = [c["cover_url"]]
         pr = [p.get("price") for p in (c.get("packages") or []) if p.get("price") is not None]
-        if pr: ev["offers"] = [{"@type": "Offer", "name": p.get("name"), "price": p["price"], "priceCurrency": c.get("currency") or "EUR", "availability": "https://schema.org/InStock", "url": SITE + _url(c, lang)}
+        # when booking opened: the first day the camp page was published (kept in first_seen.json), so the date stays fixed
+        try: _first = json.load(open(os.path.join(ROOT, "_src", "data", "first_seen.json"), encoding="utf-8"))
+        except Exception: _first = {}
+        _vf = _first.get(c.get("slug"))
+        if not _vf:
+            _vf = str(__import__("datetime").date.today()); _first[c.get("slug")] = _vf
+            json.dump(_first, open(os.path.join(ROOT, "_src", "data", "first_seen.json"), "w", encoding="utf-8"), indent=1, sort_keys=True)
+        if pr: ev["offers"] = [{"@type": "Offer", "name": p.get("name"), "price": p["price"], "priceCurrency": c.get("currency") or "EUR", "availability": "https://schema.org/InStock", "url": SITE + _url(c, lang), "validFrom": _vf}
                                for p in (c.get("packages") or []) if p.get("price") is not None]
         co = [k.get("name") for k in (c.get("coaches") or []) if k.get("name")]
         if co: ev["performer"] = [{"@type": "Person", "name": n} for n in co]
@@ -1286,6 +1293,10 @@ def shop_ld(data):
                  "currency": "GEL", "photo": None, "sold": False, "cat": v["catName"]} for k, v in data.items()]
     items = []
     for i, r in enumerate(rows, 1):
+        if r["price"] in (None, ""):
+            # no price yet ("on request"): listed by name and link only, since Google needs a price, review or rating for a Product
+            items.append({"@type": "ListItem", "position": i, "name": r["name"], "url": f"{SITE}/shop/#{r['id']}"})
+            continue
         img = r["photo"] or (f"{SITE}/assets/img/products/{r['id']}.png" if os.path.exists(os.path.join(ROOT, "assets", "img", "products", r["id"] + ".png")) else None)
         prod = {"@type": "Product", "name": r["name"], "description": r["desc"], "sku": r["id"], "url": f"{SITE}/shop/#{r['id']}",
                 }
